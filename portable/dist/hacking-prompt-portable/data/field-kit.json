@@ -1,0 +1,562 @@
+{
+  "name": "RedTeam-Tools index",
+  "source": "A-poc/RedTeam-Tools",
+  "sourceUrl": "https://github.com/A-poc/RedTeam-Tools",
+  "note": "Names and upstream links only. Descriptions, commands and any other text stay in the upstream repository; each project keeps its own licence and usage rules.",
+  "categories": [
+    {
+      "name": "Reconnaissance",
+      "tools": [
+        {
+          "name": "spiderfoot",
+          "url": "https://github.com/smicallef/spiderfoot"
+        },
+        {
+          "name": "reconftw",
+          "url": "https://github.com/six2dez/reconftw"
+        },
+        {
+          "name": "subzy",
+          "url": "https://github.com/PentestPad/subzy"
+        },
+        {
+          "name": "smtp-user-enum",
+          "url": "https://github.com/cytopia/smtp-user-enum"
+        },
+        {
+          "name": "jsendpoints",
+          "url": "https://twitter.com/renniepak/status/1602620834463588352"
+        },
+        {
+          "name": "nuclei",
+          "url": "https://github.com/projectdiscovery/nuclei"
+        },
+        {
+          "name": "certSniff",
+          "url": "https://github.com/A-poc/certSniff"
+        },
+        {
+          "name": "gobuster",
+          "url": "https://www.kali.org/tools/gobuster/"
+        },
+        {
+          "name": "feroxbuster",
+          "url": "https://github.com/epi052/feroxbuster"
+        },
+        {
+          "name": "CloudBrute",
+          "url": "https://github.com/0xsha/CloudBrute"
+        },
+        {
+          "name": "dnsrecon",
+          "url": "https://www.kali.org/tools/dnsrecon/#dnsrecon"
+        },
+        {
+          "name": "AORT (All in One Recon Tool)",
+          "url": "https://github.com/D3Ext/AORT"
+        },
+        {
+          "name": "spoofcheck",
+          "url": "https://github.com/BishopFox/spoofcheck"
+        },
+        {
+          "name": "AWSBucketDump",
+          "url": "https://github.com/jordanpotti/AWSBucketDump"
+        },
+        {
+          "name": "GitHarvester",
+          "url": "https://github.com/metac0rtex/GitHarvester"
+        },
+        {
+          "name": "truffleHog",
+          "url": "https://github.com/dxa4481/truffleHog"
+        },
+        {
+          "name": "Dismap",
+          "url": "https://github.com/zhzyker/dismap"
+        },
+        {
+          "name": "enum4linux",
+          "url": "https://github.com/CiscoCXSecurity/enum4linux"
+        },
+        {
+          "name": "skanuvaty",
+          "url": "https://github.com/Esc4iCEscEsc/skanuvaty"
+        },
+        {
+          "name": "Metabigor",
+          "url": "https://github.com/j3ssie/metabigor"
+        },
+        {
+          "name": "Gitrob",
+          "url": "https://github.com/michenriksen/gitrob"
+        },
+        {
+          "name": "gowitness",
+          "url": "https://github.com/sensepost/gowitness"
+        }
+      ]
+    },
+    {
+      "name": "Resource Development",
+      "tools": [
+        {
+          "name": "remoteinjector",
+          "url": "https://github.com/JohnWoodman/remoteinjector"
+        },
+        {
+          "name": "Chimera",
+          "url": "https://github.com/tokyoneon/Chimera"
+        },
+        {
+          "name": "msfvenom",
+          "url": "https://www.offensive-security.com/metasploit-unleashed/Msfvenom/"
+        },
+        {
+          "name": "Shellter",
+          "url": "https://www.shellterproject.com/"
+        },
+        {
+          "name": "Freeze",
+          "url": "https://github.com/optiv/Freeze"
+        },
+        {
+          "name": "WordSteal",
+          "url": "https://github.com/0x09AL/WordSteal"
+        },
+        {
+          "name": "NTAPI Undocumented Functions",
+          "url": "http://undocumented.ntinternals.net/"
+        },
+        {
+          "name": "Kernel Callback Functions",
+          "url": "https://codemachine.com/articles/kernel_callback_functions.html"
+        },
+        {
+          "name": "OffensiveVBA",
+          "url": "https://github.com/S3cur3Th1sSh1t/OffensiveVBA"
+        }
+      ]
+    },
+    {
+      "name": "Initial Access",
+      "tools": [
+        {
+          "name": "CredMaster",
+          "url": "https://github.com/knavesec/CredMaster"
+        },
+        {
+          "name": "TREVORspray",
+          "url": "https://github.com/blacklanternsecurity/TREVORspray"
+        },
+        {
+          "name": "evilqr",
+          "url": "https://github.com/kgretzky/evilqr"
+        },
+        {
+          "name": "CUPP",
+          "url": "https://github.com/Mebus/cupp"
+        },
+        {
+          "name": "Bash Bunny",
+          "url": "https://shop.hak5.org/products/bash-bunny"
+        },
+        {
+          "name": "EvilGoPhish",
+          "url": "https://github.com/fin3ss3g0d/evilgophish"
+        },
+        {
+          "name": "Hydra",
+          "url": "https://github.com/vanhauser-thc/thc-hydra"
+        },
+        {
+          "name": "SquarePhish",
+          "url": "https://github.com/secureworks/squarephish"
+        },
+        {
+          "name": "King Phisher",
+          "url": "https://github.com/securestate/king-phisher"
+        }
+      ]
+    },
+    {
+      "name": "Execution",
+      "tools": [
+        {
+          "name": "Responder",
+          "url": "https://github.com/SpiderLabs/Responder"
+        },
+        {
+          "name": "secretsdump",
+          "url": "https://github.com/fortra/impacket/blob/master/examples/secretsdump.py"
+        },
+        {
+          "name": "evil-winrm",
+          "url": "https://github.com/Hackplayers/evil-winrm"
+        },
+        {
+          "name": "Donut",
+          "url": "https://github.com/TheWover/donut/"
+        },
+        {
+          "name": "PowerSploit",
+          "url": "https://github.com/PowerShellMafia/PowerSploit"
+        },
+        {
+          "name": "Rubeus",
+          "url": "https://github.com/GhostPack/Rubeus"
+        },
+        {
+          "name": "SharpUp",
+          "url": "https://github.com/GhostPack/SharpUp"
+        },
+        {
+          "name": "SQLRecon",
+          "url": "https://github.com/skahwah/SQLRecon"
+        },
+        {
+          "name": "UltimateAppLockerByPassList",
+          "url": "https://github.com/api0cradle/UltimateAppLockerByPassList"
+        },
+        {
+          "name": "StarFighters",
+          "url": "https://github.com/Cn33liz/StarFighters"
+        },
+        {
+          "name": "demiguise",
+          "url": "https://github.com/nccgroup/demiguise"
+        }
+      ]
+    },
+    {
+      "name": "Persistence",
+      "tools": [
+        {
+          "name": "Impacket",
+          "url": "https://github.com/fortra/impacket"
+        },
+        {
+          "name": "Empire",
+          "url": "https://github.com/EmpireProject/Empire"
+        },
+        {
+          "name": "SharPersist",
+          "url": "https://github.com/mandiant/SharPersist"
+        },
+        {
+          "name": "ligolo-ng",
+          "url": "https://github.com/nicocha30/ligolo-ng"
+        }
+      ]
+    },
+    {
+      "name": "Privilege Escalation",
+      "tools": [
+        {
+          "name": "Crassus",
+          "url": "https://github.com/vu-ls/Crassus"
+        },
+        {
+          "name": "LinPEAS",
+          "url": "https://github.com/carlospolop/PEASS-ng/tree/master/linPEAS"
+        },
+        {
+          "name": "WinPEAS",
+          "url": "https://github.com/carlospolop/PEASS-ng/tree/master/winPEAS"
+        },
+        {
+          "name": "linux-smart-enumeration",
+          "url": "https://github.com/diego-treitos/linux-smart-enumeration"
+        },
+        {
+          "name": "Certify",
+          "url": "https://github.com/GhostPack/Certify"
+        },
+        {
+          "name": "Get-GPPPassword",
+          "url": "https://github.com/PowerShellMafia/PowerSploit/blob/master/Exfiltration/Get-GPPPassword.ps1"
+        },
+        {
+          "name": "Sherlock",
+          "url": "https://github.com/rasta-mouse/Sherlock"
+        },
+        {
+          "name": "Watson",
+          "url": "https://github.com/rasta-mouse/Watson"
+        },
+        {
+          "name": "ImpulsiveDLLHijack",
+          "url": "https://github.com/knight0x07/ImpulsiveDLLHijack"
+        },
+        {
+          "name": "ADFSDump",
+          "url": "https://github.com/mandiant/ADFSDump"
+        },
+        {
+          "name": "BeRoot",
+          "url": "https://github.com/AlessandroZ/BeRoot"
+        }
+      ]
+    },
+    {
+      "name": "Defense Evasion",
+      "tools": [
+        {
+          "name": "Invoke-Obfuscation",
+          "url": "https://github.com/danielbohannon/Invoke-Obfuscation"
+        },
+        {
+          "name": "Veil",
+          "url": "https://github.com/Veil-Framework/Veil"
+        },
+        {
+          "name": "SharpBlock",
+          "url": "https://github.com/CCob/SharpBlock"
+        },
+        {
+          "name": "Alcatraz",
+          "url": "https://github.com/weak1337/Alcatraz"
+        },
+        {
+          "name": "Mangle",
+          "url": "https://github.com/optiv/Mangle"
+        },
+        {
+          "name": "AMSI Fail",
+          "url": "http://amsi.fail/"
+        },
+        {
+          "name": "ScareCrow",
+          "url": "https://github.com/optiv/ScareCrow"
+        },
+        {
+          "name": "moonwalk",
+          "url": "https://github.com/mufeedvh/moonwalk"
+        }
+      ]
+    },
+    {
+      "name": "Credential Access",
+      "tools": [
+        {
+          "name": "Mimikatz",
+          "url": "https://github.com/gentilkiwi/mimikatz"
+        },
+        {
+          "name": "LaZagne",
+          "url": "https://github.com/AlessandroZ/LaZagne"
+        },
+        {
+          "name": "hashcat",
+          "url": "https://github.com/hashcat/hashcat"
+        },
+        {
+          "name": "John the Ripper",
+          "url": "https://github.com/openwall/john"
+        },
+        {
+          "name": "SCOMDecrypt",
+          "url": "https://github.com/nccgroup/SCOMDecrypt"
+        },
+        {
+          "name": "nanodump",
+          "url": "https://github.com/helpsystems/nanodump"
+        },
+        {
+          "name": "eviltree",
+          "url": "https://github.com/t3l3machus/eviltree"
+        },
+        {
+          "name": "SeeYouCM-Thief",
+          "url": "https://github.com/trustedsec/SeeYouCM-Thief"
+        },
+        {
+          "name": "MailSniper",
+          "url": "https://github.com/dafthack/MailSniper"
+        },
+        {
+          "name": "SharpChromium",
+          "url": "https://github.com/djhohnstein/SharpChromium"
+        },
+        {
+          "name": "dploot",
+          "url": "https://github.com/zblurx/dploot"
+        }
+      ]
+    },
+    {
+      "name": "Discovery",
+      "tools": [
+        {
+          "name": "PCredz",
+          "url": "https://github.com/lgandx/PCredz"
+        },
+        {
+          "name": "PingCastle",
+          "url": "https://github.com/vletoux/pingcastle"
+        },
+        {
+          "name": "Seatbelt",
+          "url": "https://github.com/GhostPack/Seatbelt"
+        },
+        {
+          "name": "ADRecon",
+          "url": "https://github.com/sense-of-security/adrecon"
+        },
+        {
+          "name": "adidnsdump",
+          "url": "https://github.com/dirkjanm/adidnsdump"
+        },
+        {
+          "name": "scavenger",
+          "url": "https://github.com/SpiderLabs/scavenger"
+        }
+      ]
+    },
+    {
+      "name": "Lateral Movement",
+      "tools": [
+        {
+          "name": "crackmapexec",
+          "url": "https://github.com/Porchetta-Industries/CrackMapExec"
+        },
+        {
+          "name": "WMIOps",
+          "url": "https://github.com/FortyNorthSecurity/WMIOps"
+        },
+        {
+          "name": "PowerLessShell",
+          "url": "https://github.com/Mr-Un1k0d3r/PowerLessShell"
+        },
+        {
+          "name": "PsExec",
+          "url": "https://learn.microsoft.com/en-us/sysinternals/downloads/psexec"
+        },
+        {
+          "name": "LiquidSnake",
+          "url": "https://github.com/RiccardoAncarani/LiquidSnake"
+        },
+        {
+          "name": "ADFSpoof",
+          "url": "https://github.com/mandiant/ADFSpoof"
+        },
+        {
+          "name": "kerbrute",
+          "url": "https://github.com/ropnop/kerbrute"
+        },
+        {
+          "name": "Coercer",
+          "url": "https://github.com/p0dalirius/Coercer"
+        }
+      ]
+    },
+    {
+      "name": "Collection",
+      "tools": [
+        {
+          "name": "BloodHound",
+          "url": "https://github.com/BloodHoundAD/BloodHound"
+        },
+        {
+          "name": "Snaffler",
+          "url": "https://github.com/SnaffCon/Snaffler"
+        },
+        {
+          "name": "linWinPwn",
+          "url": "https://github.com/lefayjey/linWinPwn"
+        }
+      ]
+    },
+    {
+      "name": "Command and Control",
+      "tools": [
+        {
+          "name": "Living Off Trusted Sites Project",
+          "url": "https://lots-project.com/"
+        },
+        {
+          "name": "Havoc",
+          "url": "https://github.com/HavocFramework/Havoc"
+        },
+        {
+          "name": "Covenant",
+          "url": "https://github.com/cobbr/Covenant"
+        },
+        {
+          "name": "Merlin",
+          "url": "https://github.com/Ne0nd0g/merlin"
+        },
+        {
+          "name": "Metasploit Framework",
+          "url": "https://github.com/rapid7/metasploit-framework"
+        },
+        {
+          "name": "Pupy",
+          "url": "https://github.com/n1nj4sec/pupy"
+        },
+        {
+          "name": "Brute Ratel",
+          "url": "https://bruteratel.com/"
+        },
+        {
+          "name": "NimPlant",
+          "url": "https://github.com/chvancooten/NimPlant"
+        },
+        {
+          "name": "Hoaxshell",
+          "url": "https://github.com/t3l3machus/hoaxshell"
+        }
+      ]
+    },
+    {
+      "name": "Exfiltration",
+      "tools": [
+        {
+          "name": "Dnscat2",
+          "url": "https://github.com/iagox86/dnscat2"
+        },
+        {
+          "name": "Cloakify",
+          "url": "https://github.com/TryCatchHCF/Cloakify"
+        },
+        {
+          "name": "PyExfil",
+          "url": "https://github.com/ytisf/PyExfil"
+        },
+        {
+          "name": "Powershell RAT",
+          "url": "https://github.com/Viralmaniar/Powershell-RAT"
+        },
+        {
+          "name": "GD-Thief",
+          "url": "https://github.com/antman1p/GD-Thief"
+        },
+        {
+          "name": "goshs",
+          "url": "https://github.com/patrickhener/goshs"
+        }
+      ]
+    },
+    {
+      "name": "Impact",
+      "tools": [
+        {
+          "name": "Conti Pentester Guide Leak",
+          "url": "https://github.com/ForbiddenProgrammer/conti-pentester-guide-leak"
+        },
+        {
+          "name": "SlowLoris",
+          "url": "https://github.com/gkbrk/slowloris"
+        },
+        {
+          "name": "usbkill",
+          "url": "https://github.com/hephaest0s/usbkill"
+        },
+        {
+          "name": "Keytap",
+          "url": "https://github.com/ggerganov/kbd-audio"
+        }
+      ]
+    }
+  ]
+}

@@ -152,6 +152,10 @@ docs/
 └── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
 teams/                      index of the colour teams and the gate that checks them
 teams/check.mjs             cross-checks white, gray and black against red and blue data
+portable/                   offline bundle: the same data plus a read-only CLI, runnable on any OS with Node
+portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
+portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
+portable/README.md          one-page guide: copy into a VM, run with node, no install
 white/                      authority rules (roe.json + tools.json, all 42 tools)
 gray/                       dual-use triage (triage.json + tools.json, all 42 tools)
 black/                      emulation phases (emulation.json + tools.json, all 42 tools)
