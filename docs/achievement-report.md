@@ -1,18 +1,19 @@
 # Achievement report
 
-Generated from git for `achievement-report` at `d24ae13`. Every number below is read from the
-repository history at run time, so regenerate rather than trusting a stale copy.
+Derived from git, not hand-written. Every figure below is computed from the
+repository objects at commit `e9689d30447b0f395bf6687df6ae061946ba156f` (`achievement-report`), the
+last of which is dated 2026-11-23. Regenerate rather than editing.
 
 ## Headline
 
 | Metric | Value |
 |---|---|
-| Commits | 29 |
+| Commits | 30 |
 | Contributors | 2 |
 | History | 2026-11-20 to 2026-11-23 |
-| Files touched | 87 |
-| Lines added | +16,930 |
-| Lines removed | -445 |
+| Files touched | 89 |
+| Lines added | +17,246 |
+| Lines removed | -446 |
 | Merged pull requests | 17 |
 
 ## Merged pull requests
@@ -41,17 +42,17 @@ repository history at run time, so regenerate rather than trusting a stale copy.
 
 | Area | Commits | Files | Lines |
 |---|---|---|---|
-| `(root)` | 25 | 11 | +9,271 / -135 |
+| `(root)` | 26 | 11 | +9,376 / -135 |
 | `portable` | 1 | 31 | +3,533 / -0 |
 | `redteam` | 14 | 21 | +1,366 / -123 |
 | `.github` | 12 | 4 | +880 / -63 |
-| `scripts` | 9 | 1 | +724 / -53 |
+| `scripts` | 10 | 2 | +829 / -53 |
 | `blue` | 4 | 6 | +438 / -57 |
+| `docs` | 3 | 2 | +225 / -1 |
 | `teams` | 3 | 3 | +164 / -10 |
 | `black` | 2 | 3 | +148 / -4 |
 | `gray` | 2 | 3 | +148 / -4 |
 | `white` | 2 | 3 | +148 / -4 |
-| `docs` | 2 | 1 | +120 / -1 |
 
 ## Largest commits
 
@@ -68,19 +69,26 @@ repository history at run time, so regenerate rather than trusting a stale copy.
 
 ## How the work is verified
 
-`./scripts/check.sh` is the gate: schema validation, coverage, the blue-team and
-colour-team pairing rules, both TypeScript checks, the unit tests, the scorer and
-the dry runs. CI runs the same job, and `main` is protected until it is green.
+`scripts/check.sh` is the gate: schema validation, coverage, the blue-team and
+colour-team pairing rules, both TypeScript checks, the unit tests, the scorer,
+the dry runs and `node scripts/achievements.mjs --verify`. CI runs the same job,
+and `main` stays protected until it is green.
 
 ```bash
 ./scripts/check.sh
-node redteam/coverage.mjs
-node portable/build.mjs && node portable/dist/hacking-prompt-portable/hp.mjs verify
+node scripts/achievements.mjs --verify
 ```
 
-## Reproduce this report
+## Provenance
+
+- commit: `e9689d30447b0f395bf6687df6ae061946ba156f`
+- branch: `achievement-report`
+- data file: `docs/achievements.json`
+- method: `git log` and `git log --numstat` over that commit; no network, no clock
+
+Reproduce or check it:
 
 ```bash
-node scripts/achievements.mjs                                  # Markdown to stdout
-node scripts/achievements.mjs --out=docs/achievement-report.md  # write the file
+node scripts/achievements.mjs --out=docs/achievement-report.md --json=docs/achievements.json
+node scripts/achievements.mjs --verify
 ```
