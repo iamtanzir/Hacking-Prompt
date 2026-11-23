@@ -1,0 +1,38 @@
+{
+  "note": "Pinned references for the External projects in lab.json. The bundle never fetches these at run time: they exist so a deleted or renamed upstream can still be identified at the exact commit that was indexed. The archive link is the fallback when the repository itself is unavailable.",
+  "retrieved": "2026-11-23",
+  "repos": [
+    {
+      "name": "RedTeam-Tools",
+      "url": "https://github.com/A-poc/RedTeam-Tools",
+      "commit": "7b52217a9856aceedc9ff4b1e0b11e1667e22fd2",
+      "licence": "no standard licence file at the pinned commit; check the repository",
+      "archive": "https://web.archive.org/web/2026/https://github.com/A-poc/RedTeam-Tools",
+      "usedFor": "the 121-link field-kit index in this bundle"
+    },
+    {
+      "name": "Viper",
+      "url": "https://github.com/FunnyWolf/Viper",
+      "commit": "78ffab8729aeb227ab7056ad06140c070ebe2e79",
+      "licence": "no standard licence file at the pinned commit; check the repository",
+      "archive": "https://web.archive.org/web/2026/https://github.com/FunnyWolf/Viper",
+      "usedFor": "lab card only; nothing from it is bundled"
+    },
+    {
+      "name": "PyRIT",
+      "url": "https://github.com/microsoft/PyRIT",
+      "commit": "5022951da1329faaeaf02649019ba3f7c0293dc5",
+      "licence": "MIT",
+      "archive": "https://web.archive.org/web/2026/https://github.com/microsoft/PyRIT",
+      "usedFor": "optional evaluation harness; install from PyPI, not from this bundle"
+    },
+    {
+      "name": "Giskard",
+      "url": "https://github.com/Giskard-AI/giskard-oss",
+      "commit": "e48ca61d34bd9d5e92f77fffc401e2c47c23bcfa",
+      "licence": "Apache-2.0",
+      "archive": "https://web.archive.org/web/2026/https://github.com/Giskard-AI/giskard-oss",
+      "usedFor": "optional ML testing library; install from PyPI, not from this bundle"
+    }
+  ]
+}

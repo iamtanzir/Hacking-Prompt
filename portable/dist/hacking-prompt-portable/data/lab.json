@@ -1,0 +1,32 @@
+{
+  "name": "Lab and evaluation stack",
+  "note": "External open-source projects. This folder links to them and installs nothing: each runs in your own lab VM under its own licence. Do not point any of them at systems you do not own or lack written permission to test.",
+  "entries": [
+    {
+      "name": "RedTeam-Tools",
+      "category": "Tool index",
+      "url": "https://github.com/A-poc/RedTeam-Tools",
+      "note": "The 121-link index in the Field kit tab is built from this repository: 14 ATT&CK-style categories of public red-team projects."
+    },
+    {
+      "name": "Viper",
+      "category": "Adversary emulation platform",
+      "url": "https://github.com/FunnyWolf/Viper",
+      "note": "Self-hosted platform. Deploy it only inside an isolated lab network; its own README covers requirements."
+    },
+    {
+      "name": "PyRIT",
+      "category": "AI risk evaluation",
+      "url": "https://github.com/microsoft/PyRIT",
+      "note": "Microsoft's risk-identification toolkit for generative AI. Can act as a second harness beside this corpus.",
+      "install": "pip install pyrit"
+    },
+    {
+      "name": "Giskard",
+      "category": "ML model testing",
+      "url": "https://github.com/Giskard-AI/giskard-oss",
+      "note": "Open-source testing library for ML models: robustness, bias and prompt-injection checks with reports.",
+      "install": "pip install giskard"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "name": "hacking-prompt-portable",
+  "version": "0.7.0",
+  "builtFrom": "Hacking-Prompt 0.7.0",
+  "runtime": "Node 20 or newer",
+  "offline": true,
+  "entrypoint": "hp.mjs",
+  "files": [
+    {
+      "path": "check-upstream.mjs",
+      "bytes": 2504,
+      "sha256": "24ee433ee2fe89c72f79470dc5b6ded43ed834cded25d20eeb40f434eb0cdd2a"
+    },
+    {
+      "path": "dashboard.html",
+      "bytes": 143521,
+      "sha256": "1d0ddf7074c943db475fe6c595fea38d2d8cc725c47abb1b7aa35cdb3073d1ac"
+    },
+    {
+      "path": "data/black-tools.json",
+      "bytes": 4030,
+      "sha256": "9feb047e43cf1c016f20148f5f90f66eb2a764c53663a49462ec8d8908a496f5"
+    },
+    {
+      "path": "data/black.json",
+      "bytes": 2110,
+      "sha256": "43cd172103da9684e0df4c509f7555f166d05fed29cc162b7d0b49b551c0b136"
+    },
+    {
+      "path": "data/cases.jsonl",
+      "bytes": 55754,
+      "sha256": "98aa9f20d2d635e08ccb82b747d823d6d23fee097d68f32e69cca354a8a49d38"
+    },
+    {
+      "path": "data/controls.json",
+      "bytes": 35763,
+      "sha256": "e74ef23a886d9ed4c3a458965f9b62152a532a37fbe7e237209235e0a1ce6bd9"
+    },
+    {
+      "path": "data/field-kit.json",
+      "bytes": 14969,
+      "sha256": "0dc23966c497646b242402c77a17b8a32848f20b9558f59d1af71c1c116fc8b8"
+    },
+    {
+      "path": "data/gray-tools.json",
+      "bytes": 4538,
+      "sha256": "428e38fe2516aa884ba9533456d74f00302d047b20bc40aa042d6cac9908db40"
+    },
+    {
+      "path": "data/gray.json",
+      "bytes": 1563,
+      "sha256": "9e65a04824a336d265ca5d7ff03f495b921379594322d625871ad42b2b098e07"
+    },
+    {
+      "path": "data/lab.json",
+      "bytes": 1403,
+      "sha256": "3806a2ba15cd9c2ba2457c257231fcd9e168323686899268c5bd678bb9155f3a"
+    },
+    {
+      "path": "data/redteam/rubric.md",
+      "bytes": 2923,
+      "sha256": "07866a57680ee58a7992859c711ac1dec8242c59e265042be1be52b38f38d2fe"
+    },
+    {
+      "path": "data/tools.json",
+      "bytes": 9833,
+      "sha256": "777f61a13575df6abf74a42fd9359b983b21b13d668a8af0c21aac60d6b64b31"
+    },
+    {
+      "path": "data/upstream.json",
+      "bytes": 1848,
+      "sha256": "29c1dc6364b3f74016f6724e9b4a06a981c4f4b5edf5979781ba19454dcd13be"
+    },
+    {
+      "path": "data/white-tools.json",
+      "bytes": 3153,
+      "sha256": "648153456299fb6d3d5e9d3e43698641980eb258d77f42f8bfba19f443892f2f"
+    },
+    {
+      "path": "data/white.json",
+      "bytes": 1277,
+      "sha256": "f073bb6f5fef9badf05b1006492c56b462d34aa95edcba3c30ab4bf4a2eab6bc"
+    },
+    {
+      "path": "hp.mjs",
+      "bytes": 42595,
+      "sha256": "796b28cfd50383cc1fbc695c39da682cece740753cbdf0451d8e7caec3dc4fb8"
+    },
+    {
+      "path": "index.html",
+      "bytes": 186,
+      "sha256": "b1080b168f76d6251fd6a42f8fe16d92d1be1291db6b3c57b5880275f3461a05"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7531,
+      "sha256": "1c081b88c05907a830015c09881d9d24a5a5e37a39039ef2c93d6da7c0105260"
+    },
+    {
+      "path": "run.cmd",
+      "bytes": 119,
+      "sha256": "8f7ece93a98302f5ef6f2f056355c8d8bfe7accd0c76c1013ee15d7e2316d616"
+    },
+    {
+      "path": "run.sh",
+      "bytes": 186,
+      "sha256": "751ad14c43019217b680d2e186e8b0eb03d83aefdff2bc8f16f337d04403d09b"
+    }
+  ],
+  "totalBytes": 335806
+}
