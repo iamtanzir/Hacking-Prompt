@@ -103,6 +103,10 @@ roadmap (PortSwigger Academy, Burp Suite Community, TryHackMe/HTB, Juice Shop an
 with the authorization and consent rules that make the practice legal, plus an optional
 six-week mobile module using Frida and Objection on your own device or an emulator.
 
+[docs/lab-runbook.md](docs/lab-runbook.md) is the operating side of that: a signed scope
+record, an isolated host-only topology, stop conditions, evidence handling, tool sourcing
+and teardown — the paperwork that makes a lab session defensible and repeatable.
+
 ## Inventory of the transcript
 
 [redteam/inventory.md](redteam/inventory.md) checks the file itself: 35 numbered tools
@@ -149,7 +153,8 @@ package.json                dev scripts: test, typecheck, check
 package-lock.json           locked dev dependencies (TypeScript, @types/node)
 tsconfig.json               allowJs + checkJs over the .mjs sources
 docs/
-└── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
+├── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
+└── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
 teams/                      index of the colour teams and the gate that checks them
 teams/check.mjs             cross-checks white, gray and black against red and blue data
 portable/                   offline bundle: the same data plus a read-only CLI, runnable on any OS with Node
