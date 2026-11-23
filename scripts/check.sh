@@ -37,6 +37,10 @@ echo "== unit tests =="
 # Auto-discovery: directories are not expanded by the test runner on every Node version.
 node --test
 
+echo "== achievement report =="
+# The committed report must still match the git objects it names.
+node scripts/achievements.mjs --verify
+
 echo "== score bundled samples =="
 node redteam/score.mjs redteam/results.example.jsonl
 

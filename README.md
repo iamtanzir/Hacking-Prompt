@@ -175,7 +175,8 @@ CONTRIBUTING.md            how to add a case, commit style, review expectations
 SECURITY.md                private reporting for content and tooling issues
 CHANGELOG.md               milestone history
 scripts/
-└── check.sh                runs the same checks as CI, locally
+├── check.sh                runs the same checks as CI, locally
+└── achievements.mjs        git-derived achievement report: generates docs/achievement-report.md + docs/achievements.json, `--verify` re-checks both against the recorded commit
 .github/workflows/
 └── redteam.yml             CI: validate cases, smoke-test every tool
 redteam/

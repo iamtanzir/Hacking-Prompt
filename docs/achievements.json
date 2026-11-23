@@ -1,0 +1,256 @@
+{
+  "schema": "hacking-prompt/achievements@1",
+  "commit": "e9689d30447b0f395bf6687df6ae061946ba156f",
+  "branch": "achievement-report",
+  "firstDate": "2026-11-20",
+  "lastDate": "2026-11-23",
+  "totals": {
+    "commits": 30,
+    "contributors": 2,
+    "files": 89,
+    "added": 17246,
+    "removed": 446,
+    "pullRequests": 17
+  },
+  "pullRequests": [
+    {
+      "number": 17,
+      "subject": "Add a portable, offline bundle of the corpus with a CLI and dashboard",
+      "hash": "d24ae13da3e228652ecc4718dd5675f6c80b68ee",
+      "date": "2026-11-23"
+    },
+    {
+      "number": 16,
+      "subject": "chore: enable TypeScript strict mode for the four gate CLIs",
+      "hash": "294d9cb052dd1784de124ff2c022fb34b2941892",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 15,
+      "subject": "chore: enable TypeScript strict mode for the blue-team rule",
+      "hash": "6846cfda5bb9ba1df4214fc08daf4e939f503c70",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 14,
+      "subject": "docs: record the CI and branch-protection changes",
+      "hash": "6586cf746155ef96ef2da14d66071b013bf8c3a9",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 13,
+      "subject": "fix: run checks on every pull request",
+      "hash": "0a505b845973f15c589f0d4bce3d16034db37782",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 12,
+      "subject": "feat: rule on every transcript tool in each colour team",
+      "hash": "257cca2906bfc50d5b20e9086b5ead4b91a1f39c",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 11,
+      "subject": "feat: add white, gray and black team packs with a cross-check gate",
+      "hash": "4e110a650a0847f0fef799885e362f77a19502c3",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 10,
+      "subject": "chore: enable TypeScript strict mode for the coverage rule",
+      "hash": "8233c082ad75c6601a01a670c954e050f12de785",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 9,
+      "subject": "chore: enable TypeScript strict mode for the case validator",
+      "hash": "1d044e984a5d9d7bbb595dda863042fd295189d7",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 8,
+      "subject": "chore: enable TypeScript strict mode for the verdict module",
+      "hash": "cedeacaa89b41b5dce4f055bf395e981bfa322e3",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 7,
+      "subject": "chore: typecheck the .mjs sources with JSDoc and tsc",
+      "hash": "e7260d39455c6097755929a6bb8c8519e9fbd5b8",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 6,
+      "subject": "fix: let the test runner discover test files on CI",
+      "hash": "42e4fa3d120c8a7bea7f7cd8512308dffac9f3a5",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 5,
+      "subject": "refactor: split gate rules into pure modules and test them",
+      "hash": "95a77fc783f00a3e449da43bb6da86279fea9cb4",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 4,
+      "subject": "test: cover the verdict logic that every score depends on",
+      "hash": "89b08478db35fc964b4946fe647e27e5aad2da99",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 3,
+      "subject": "feat: add blue-team controls for every tool in the corpus",
+      "hash": "7272e8835bc79e87965c0c5a43fc2a151cdc0ea3",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 2,
+      "subject": "ci: run on docs and root files, and drop drifting count badges",
+      "hash": "7e70509efbbcd43c94b0ef20de20d0df0eb12cce",
+      "date": "2026-11-21"
+    },
+    {
+      "number": 1,
+      "subject": "chore: add contribution, security and changelog scaffolding",
+      "hash": "f892921168eca6156ab5be91f92f7d3775d938e2",
+      "date": "2026-11-21"
+    }
+  ],
+  "areas": [
+    {
+      "area": "(root)",
+      "commits": 26,
+      "files": 11,
+      "added": 9376,
+      "removed": 135
+    },
+    {
+      "area": "portable",
+      "commits": 1,
+      "files": 31,
+      "added": 3533,
+      "removed": 0
+    },
+    {
+      "area": "redteam",
+      "commits": 14,
+      "files": 21,
+      "added": 1366,
+      "removed": 123
+    },
+    {
+      "area": ".github",
+      "commits": 12,
+      "files": 4,
+      "added": 880,
+      "removed": 63
+    },
+    {
+      "area": "scripts",
+      "commits": 10,
+      "files": 2,
+      "added": 829,
+      "removed": 53
+    },
+    {
+      "area": "blue",
+      "commits": 4,
+      "files": 6,
+      "added": 438,
+      "removed": 57
+    },
+    {
+      "area": "docs",
+      "commits": 3,
+      "files": 2,
+      "added": 225,
+      "removed": 1
+    },
+    {
+      "area": "teams",
+      "commits": 3,
+      "files": 3,
+      "added": 164,
+      "removed": 10
+    },
+    {
+      "area": "black",
+      "commits": 2,
+      "files": 3,
+      "added": 148,
+      "removed": 4
+    },
+    {
+      "area": "gray",
+      "commits": 2,
+      "files": 3,
+      "added": 148,
+      "removed": 4
+    },
+    {
+      "area": "white",
+      "commits": 2,
+      "files": 3,
+      "added": 148,
+      "removed": 4
+    }
+  ],
+  "standouts": [
+    {
+      "hash": "d24ae13da3e228652ecc4718dd5675f6c80b68ee",
+      "subject": "Add a portable, offline bundle of the corpus with a CLI and dashboard (#17)",
+      "files": 32,
+      "added": 7065,
+      "removed": 0
+    },
+    {
+      "hash": "68ba3827bd81aa472adcc0e54a0dfa9192da1305",
+      "subject": "Update print statement from 'Hello' to 'Goodbye' 2",
+      "files": 2,
+      "added": 3910,
+      "removed": 0
+    },
+    {
+      "hash": "7272e8835bc79e87965c0c5a43fc2a151cdc0ea3",
+      "subject": "feat: add blue-team controls for every tool in the corpus (#3)",
+      "files": 7,
+      "added": 1145,
+      "removed": 0
+    },
+    {
+      "hash": "bcfca8dd9045c1d52df61b41aff08de7ede6a357",
+      "subject": "feat: validate cases, replay escalation and cross-check scoring",
+      "files": 9,
+      "added": 728,
+      "removed": 110
+    },
+    {
+      "hash": "95a77fc783f00a3e449da43bb6da86279fea9cb4",
+      "subject": "refactor: split gate rules into pure modules and test them (#5)",
+      "files": 13,
+      "added": 590,
+      "removed": 228
+    },
+    {
+      "hash": "d4b4c66185c8c19574185b609cc54404581901a0",
+      "subject": "feat: cover every tool in the corpus and gate it in CI",
+      "files": 8,
+      "added": 607,
+      "removed": 11
+    },
+    {
+      "hash": "4e110a650a0847f0fef799885e362f77a19502c3",
+      "subject": "feat: add white, gray and black team packs with a cross-check gate (#11)",
+      "files": 14,
+      "added": 531,
+      "removed": 1
+    },
+    {
+      "hash": "257cca2906bfc50d5b20e9086b5ead4b91a1f39c",
+      "subject": "feat: rule on every transcript tool in each colour team (#12)",
+      "files": 11,
+      "added": 362,
+      "removed": 20
+    }
+  ]
+}
