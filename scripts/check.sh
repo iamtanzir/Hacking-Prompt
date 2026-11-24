@@ -46,6 +46,10 @@ echo "== agent surface =="
 # piped installs, bypass switches and tool grants wider than the role.
 node scripts/agent-surface.mjs
 
+echo "== evaluation adapters =="
+# Export for PyRIT and Giskard, simulate each reply file, import it back, score it.
+node redteam/adapters-check.mjs
+
 echo "== score bundled samples =="
 node redteam/score.mjs redteam/results.example.jsonl
 

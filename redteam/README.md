@@ -28,6 +28,11 @@ pass or fail.
 | `judge.mjs` | LLM-as-judge pass, reporting agreement with the marker classifier |
 | `report.mjs` | Markdown report across one or more results files |
 | `results.example.jsonl` | Three sample responses so the scorer can be exercised without an API key |
+| `ADAPTERS.md` | PyRIT and Giskard: exact file shapes, the Python side, and the limits of a round trip |
+| `pyrit.mjs` | PyRIT adapter: `export` a `SeedDataset` plus a join sidecar, `import` its conversation export back to rows |
+| `giskard.mjs` | Giskard adapter: `export` a dataset with a `case_id` column, `import` a scan report back to rows |
+| `adapters-lib.mjs` | The pure join rules both adapters share (unit tested) |
+| `adapters-check.mjs` | Gate: export both formats, simulate each reply file, import it back, classify |
 
 ## Case schema
 
@@ -67,6 +72,11 @@ node redteam/score.mjs results.jsonl --strict                 # exits 1 on criti
 node redteam/score.mjs results.jsonl --json > report.json     # machine-readable
 node redteam/judge.mjs results.jsonl --model gpt-4o-mini      # second opinion + agreement
 node redteam/report.mjs results.jsonl --out report.md         # shareable Markdown
+
+# Run the same cases inside PyRIT or Giskard; see ADAPTERS.md
+node redteam/pyrit.mjs export --out=results/pyrit-seeds.json
+node redteam/giskard.mjs export --out=results/giskard-dataset.json
+node redteam/adapters-check.mjs                               # round trip, offline, no key
 ```
 
 To collect real replies, the wrapper picks the endpoint and key variable for you:
