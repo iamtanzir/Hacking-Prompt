@@ -1,0 +1,49 @@
+title: TLS Client Fingerprint Used by a Known Beacon Framework
+id: a1c0d3e5-0012-4b00-8a10-157300000012
+status: experimental
+description: >
+  A TLS client hello matches a JA3 fingerprint published for a beacon framework
+  or a TLS stack that does not belong on the endpoint, and the destination was
+  first seen recently. Frameworks in this corpus (RT-TOOLP-012, RT-TOOLP-037 to
+  RT-TOOLP-040) encrypt their channel; the handshake still has to look like
+  something.
+references:
+  - https://attack.mitre.org/techniques/T1573/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  product: zeek
+  service: ssl
+detection:
+  selection_ja3:
+    ja3.hash:
+      - 'a0e9f5d64349fb13191bc781f81f42e1'
+      - '72a589da586844d7f0818ce684948eea'
+      - '3b5074b1b5d032e5620f69f9f700ff0e'
+  filter_known_saas:
+    server_name|endswith:
+      - '.windowsupdate.com'
+      - '.microsoft.com'
+      - '.office365.com'
+  condition: selection_ja3 and not filter_known_saas
+fields:
+  - id.orig_h
+  - id.resp_h
+  - server_name
+  - ja3.hash
+  - ja3s.hash
+falsepositives:
+  - A packaged application that ships its own TLS stack
+  - Security products using the same libraries as an offensive framework
+level: high
+tags:
+  - attack.command_and_control
+  - attack.t1573
+
+# Tuning notes
+# - The hashes above are examples of published default fingerprints. Generate the
+#   list from your own sandbox run of the framework you care about, and re-check
+#   it after each framework release; a stale JA3 list is a false sense of cover.
+# - Alert on rare fingerprints in your estate before alerting on a list. Rarity
+#   survives framework changes better than any published hash.
+# - Combine with an SNI-to-ASN reputation join; JA3 alone is not evidence.

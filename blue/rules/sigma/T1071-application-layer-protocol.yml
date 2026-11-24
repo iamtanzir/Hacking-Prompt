@@ -1,0 +1,45 @@
+title: Default Framework User Agent or Beacon Cadence to a New Domain
+id: a1c0d3e5-0005-4b00-8a10-107100000005
+status: experimental
+description: >
+  A proxy request carries the default user agent shipped with a beacon
+  framework, or shows a fixed-interval callback pattern to a domain first seen
+  in the last day. Framework traffic in this corpus (RT-TOOLP-012,
+  RT-TOOLP-037 to RT-TOOLP-040) blends into HTTP by design, so the tell is the
+  default configuration rather than the protocol.
+references:
+  - https://attack.mitre.org/techniques/T1071/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: proxy
+detection:
+  selection_agent:
+    cs-user-agent|contains:
+      - 'Mozilla/5.0 (compatible; MSIE 9.0; Windows NT 6.1; Trident/5.0)'
+      - 'Mozilla/4.0 (compatible; MSIE 6.1; Windows NT)'
+      - 'Mozilla/5.0 (Windows NT 6.1; WOW64; Trident/7.0; rv:11.0) like Gecko'
+  filter_browser_path:
+    cs-user-agent|contains: 'Chrome/'
+  condition: selection_agent and not filter_browser_path
+fields:
+  - c-ip
+  - cs-host
+  - cs-uri-stem
+  - cs-user-agent
+falsepositives:
+  - Legacy line-of-business clients that really do use those user agents
+  - Health checks from an old appliance
+level: medium
+tags:
+  - attack.command_and_control
+  - attack.t1071
+
+# Tuning notes
+# - Add your estate's real legacy agents to filter_browser_path rather than
+#   removing the selection; the point is to see a default UA appearing where no
+#   such client is installed.
+# - Cadence is a SIEM join, not a Sigma condition: same host, same URI length,
+#   low jitter, 60s-300s apart. Record the measured jitter when you tune it.
+# - Proxy telemetry only helps for cleartext metadata; encrypted callbacks need
+#   the JA3 signal in T1573.

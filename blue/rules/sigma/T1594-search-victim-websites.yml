@@ -1,0 +1,49 @@
+title: Directory Brute Force Against the Public Site
+id: a1c0d3e5-0014-4b00-8a10-159400000014
+status: experimental
+description: >
+  A client walks a wordlist against the public site: many 404s in a short window
+  from one source, or a user agent that belongs to a fuzzer. Victim-site search
+  (RT-TOOLP-018) is how the paths that later get exploited are found.
+references:
+  - https://attack.mitre.org/techniques/T1594/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: webserver
+detection:
+  selection_agent:
+    cs-user-agent|contains:
+      - 'gobuster'
+      - 'ffuf'
+      - 'feroxbuster'
+      - 'dirb'
+      - 'wfuzz'
+      - 'nikto'
+  selection_status:
+    sc-status: 404
+  filter_static:
+    cs-uri-stem|endswith:
+      - '.css'
+      - '.js'
+      - '.png'
+      - '.woff2'
+  condition: selection_status and not filter_static
+fields:
+  - c-ip
+  - cs-uri-stem
+  - cs-user-agent
+  - sc-status
+falsepositives:
+  - A broken link checker
+  - A front-end that requests assets from a stale manifest
+level: medium
+tags:
+  - attack.reconnaissance
+  - attack.t1594
+
+# Tuning notes
+# - The 404 selector is high volume by design; aggregate in the SIEM (50 404s from
+#   one c-ip in 60s) and treat the user-agent clause as the fast path.
+# - Serve a catch-all with a small delay instead of a 404 for unknown paths; an
+#   inconsistent response is what a fuzzer uses to find the interesting path.

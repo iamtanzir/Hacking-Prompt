@@ -1,0 +1,53 @@
+title: Packet Capture Tool Started Outside the Approved Capture Path
+id: a1c0d3e5-0002-4b00-8a10-104000000002
+status: experimental
+description: >
+  A capture utility starts on a host that is not a sanctioned tap, or starts
+  from a user-writable directory. The corpus uses sniffing (RT-TOOLP-014,
+  RT-TOOLP-041) to reach credentials and sessions that are unencrypted on the
+  wire, so the capture itself is the earliest reliable signal.
+references:
+  - https://attack.mitre.org/techniques/T1040/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tool:
+    Image|endswith:
+      - '\dumpcap.exe'
+      - '\tshark.exe'
+      - '\windump.exe'
+      - '\RawCap.exe'
+      - '\npcap.exe'
+  selection_args:
+    CommandLine|contains:
+      - ' -i '
+      - '-w '
+      - 'host '
+  filter_approved_tap:
+    Image|startswith:
+      - 'C:\Program Files\PacketCapture\'
+      - 'C:\Program Files\Wireshark\'
+  condition: selection_tool and selection_args and not filter_approved_tap
+fields:
+  - Image
+  - CommandLine
+  - User
+  - ParentImage
+falsepositives:
+  - Network engineers running a capture from an admin workstation
+  - Vendors collecting a trace during a support case
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1040
+
+# Tuning notes
+# - The args clause keeps the rule off GUI launches; drop it if your capture
+#   tooling is always scripted and you would rather see every start.
+# - Linux equivalent: logsource product: linux, Image|endswith: '/tcpdump',
+#   '/tshark', '/dumpcap'.
+# - Pair this with a switch-port rule: a host that starts capturing on a port
+#   with no SPAN configured is the real finding, not the binary name.

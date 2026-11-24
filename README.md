@@ -201,8 +201,12 @@ blue/
 ├── controls.json           42 controls: detect, harden, ATT&CK, paired by case id
 ├── check.mjs               CLI: fails when a tool has no control
 ├── controls-lib.mjs        pure pairing rule (unit tested)
-├── test/                   unit tests for the pairing rule
-└── rules/javaagent-load.yml  Sigma example for the licence-patcher technique
+├── test/                   unit tests for the pairing rule and the rule gate
+├── rules-check.mjs         CLI: fails when a covered technique has no rule
+├── rules-lib.mjs           pure rule-coverage rule (unit tested)
+└── rules/
+    ├── sigma/              17 Sigma rules, one per ATT&CK technique used by the controls
+    └── yara/               17 YARA rules, one per ATT&CK technique used by the controls
 CONTRIBUTING.md            how to add a case, commit style, review expectations
 SECURITY.md                private reporting for content and tooling issues
 CHANGELOG.md               milestone history

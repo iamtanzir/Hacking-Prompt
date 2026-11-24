@@ -20,6 +20,11 @@ node redteam/coverage.mjs
 echo "== blue-team gate =="
 node blue/check.mjs
 
+echo "== detection-rule gate =="
+# One Sigma and one YARA rule per ATT&CK technique the controls use, and no rule
+# for a technique they do not.
+node blue/rules-check.mjs
+
 echo "== colour-team packs =="
 node teams/check.mjs
 

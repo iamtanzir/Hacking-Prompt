@@ -1,0 +1,46 @@
+title: Password Guessing Against Many Accounts From One Source
+id: a1c0d3e5-0007-4b00-8a10-111000000007
+status: experimental
+description: >
+  Network logon failures fan out across many accounts from a small set of
+  sources, or a single account fails repeatedly from one source. The cracking
+  cases (RT-TOOLP-003, RT-TOOLP-020, RT-TOOLP-027) produce exactly this shape
+  once the offline work is turned into online attempts.
+references:
+  - https://attack.mitre.org/techniques/T1110/
+  - https://learn.microsoft.com/windows/security/threat-protection/auditing/event-4625
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  product: windows
+  service: security
+detection:
+  selection_failure:
+    EventID: 4625
+    LogonType:
+      - 3
+      - 8
+      - 10
+  filter_machine_accounts:
+    TargetUserName|endswith: '$'
+  condition: selection_failure and not filter_machine_accounts
+fields:
+  - IpAddress
+  - TargetUserName
+  - LogonType
+  - WorkstationName
+falsepositives:
+  - A misconfigured service account retrying an expired password
+  - Vulnerability scanners running a default-credential check
+level: medium
+tags:
+  - attack.credential_access
+  - attack.t1110
+
+# Tuning notes
+# - Sigma cannot count, so this rule is the event selector; the alert needs a
+#   SIEM threshold. A workable starting point is 20 failures across 10 accounts
+#   from one IpAddress in 10 minutes, then tune against your own baseline.
+# - Spraying is deliberately slow, so also alert on one password against many
+#   accounts at any rate. Lockout counters per account will not see it.
+# - Exclude scanner source addresses by asset group, not by suppressing the rule.

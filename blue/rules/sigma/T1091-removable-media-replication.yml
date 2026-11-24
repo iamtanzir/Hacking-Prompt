@@ -1,0 +1,48 @@
+title: Autorun File Written to Removable Media
+id: a1c0d3e5-0006-4b00-8a10-109100000006
+status: experimental
+description: >
+  A process writes autorun.inf or a shortcut into the root of a removable
+  volume. Removable-media replication (RT-TOOLP-023 to RT-TOOLP-025,
+  RT-TOOLP-034, RT-TOOLP-035) depends on a file the target will run when the
+  drive is opened, and that file has to be written somewhere.
+references:
+  - https://attack.mitre.org/techniques/T1091/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: file_event
+  product: windows
+detection:
+  selection_autorun:
+    TargetFilename|endswith:
+      - '\autorun.inf'
+      - '\AutoRun.inf'
+  selection_root:
+    TargetFilename|re: '^[A-Za-z]:\\(autorun|AutoRun)\.inf$'
+  selection_lnk:
+    TargetFilename|endswith: '.lnk'
+    TargetFilename|re: '^[A-Za-z]:\\[^\\]+\.lnk$'
+  filter_installer:
+    Image|endswith:
+      - '\setup.exe'
+      - '\install.exe'
+  condition: (selection_autorun or selection_root or selection_lnk) and not filter_installer
+fields:
+  - TargetFilename
+  - Image
+  - User
+falsepositives:
+  - Vendor installers that ship an autorun stub on their media
+  - Marketing material prepared on purpose
+level: medium
+tags:
+  - attack.lateral_movement
+  - attack.t1091
+
+# Tuning notes
+# - The shortcut clause is broad; scope it to drive letters your policy maps to
+#   removable media, or keep it log-only and alert on the autorun pair instead.
+# - The stronger control is technical: disable autorun by policy and block
+#   unapproved mass-storage class devices. The rule then measures attempts rather
+#   than catching the execution.

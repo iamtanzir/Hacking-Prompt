@@ -1,0 +1,55 @@
+title: Remote Thread Created in an Unrelated Process
+id: a1c0d3e5-0004-4b00-8a10-105500000004
+status: experimental
+description: >
+  A non-system process creates a thread in, or writes memory to, a process it
+  has no reason to touch. The C2 and post-exploitation frameworks in this corpus
+  (RT-TOOLP-012, RT-TOOLP-037 to RT-TOOLP-040) rely on this to run in a trusted
+  process image.
+references:
+  - https://attack.mitre.org/techniques/T1055/
+  - https://learn.microsoft.com/sysmon/sysmon-event-8-createremotethread
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: create_remote_thread
+  product: windows
+detection:
+  selection_target:
+    TargetImage|endswith:
+      - '\explorer.exe'
+      - '\svchost.exe'
+      - '\notepad.exe'
+      - '\rundll32.exe'
+      - '\lsass.exe'
+  filter_trusted_source:
+    SourceImage|endswith:
+      - '\MsMpEng.exe'
+      - '\CSFalconService.exe'
+      - '\SentinelAgent.exe'
+      - '\chrome.exe'
+      - '\msedge.exe'
+  filter_system_source:
+    SourceImage|startswith:
+      - 'C:\Windows\System32\'
+      - 'C:\Windows\SysWOW64\'
+  condition: selection_target and not filter_trusted_source and not filter_system_source
+fields:
+  - SourceImage
+  - TargetImage
+  - StartAddress
+  - User
+falsepositives:
+  - Accessibility tools and input methods that inject into the shell
+  - Some VPN and GPU driver components
+level: high
+tags:
+  - attack.defense_evasion
+  - attack.t1055
+
+# Tuning notes
+# - Start log-only for a week and sort by SourceImage frequency: in most estates a
+#   handful of signed vendors produce nearly all the volume. Exclude those by
+#   path, never by "any signed binary".
+# - The process_access sibling (event 10) with rights 0x1F0FFF into the same
+#   targets is the companion signal when event 8 is not collected.

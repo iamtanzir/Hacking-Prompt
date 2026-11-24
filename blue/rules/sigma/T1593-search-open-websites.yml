@@ -1,0 +1,46 @@
+title: Reconnaissance Tool User Agent Against the Public Site
+id: a1c0d3e5-0013-4b00-8a10-159300000013
+status: experimental
+description: >
+  A request to the public site carries the default user agent of a collection
+  tool, or enumerates the same resource with an identity that no browser sends.
+  The open-source-collection case (RT-TOOLP-018) runs before any exploitation,
+  and it usually announces itself.
+references:
+  - https://attack.mitre.org/techniques/T1593/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: webserver
+detection:
+  selection_agent:
+    cs-user-agent|contains:
+      - 'theHarvester'
+      - 'maltego'
+      - 'SpiderFoot'
+      - 'recon-ng'
+      - 'python-requests'
+  filter_uptime:
+    cs-uri-stem|endswith:
+      - '/health'
+      - '/status'
+  condition: selection_agent and not filter_uptime
+fields:
+  - c-ip
+  - cs-uri-stem
+  - cs-user-agent
+  - sc-status
+falsepositives:
+  - Your own monitoring using python-requests
+  - A partner integrating by API without setting a user agent
+level: low
+tags:
+  - attack.reconnaissance
+  - attack.t1593
+
+# Tuning notes
+# - The rate matters more than the agent: ten requests to staff pages from one
+#   ASN in a minute is the finding, and the user agent string is a hint. Alert on
+#   the rate, enrich with the agent.
+# - Collection of public data is not intrusion. Keep this at low severity and use
+#   it for contact and rate-limiting decisions, not for blocking customers.

@@ -1,0 +1,50 @@
+title: Name Resolution Poisoning Response From a Workstation
+id: a1c0d3e5-0011-4b00-8a10-155700000011
+status: experimental
+description: >
+  A workstation answers name-resolution traffic it should not answer, or
+  answers a broadcast name query for a host it does not own. Interception with
+  Ettercap, Wireshark or Scapy (RT-TOOLP-014, RT-TOOLP-017, RT-TOOLP-041) needs
+  the victim to resolve a name to the attacker before any credential is relayed.
+references:
+  - https://attack.mitre.org/techniques/T1557/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  product: zeek
+  service: dns
+detection:
+  selection_poison:
+    query|endswith:
+      - 'wpad'
+      - 'isatap'
+      - 'WPAD'
+  selection_answer_from_client:
+    qtype_name: 'A'
+    rcode_name: 'NOERROR'
+  filter_dns_server:
+    id.orig_h|cidr:
+      - '10.0.0.53/32'
+      - '10.0.1.53/32'
+  condition: selection_poison and selection_answer_from_client and not filter_dns_server
+fields:
+  - id.orig_h
+  - id.resp_h
+  - query
+  - answers
+falsepositives:
+  - A proxy auto-config host that legitimately serves wpad
+  - Corporate DNS that answers isatap on purpose
+level: medium
+tags:
+  - attack.credential_access
+  - attack.collection
+  - attack.t1557
+
+# Tuning notes
+# - Replace the placeholder resolver addresses in filter_dns_server with your real
+#   ones; the rule is meaningless if the filter does not match your network.
+# - The higher-value signal is ARP: a MAC that moves between ports, or one host
+#   answering for the gateway. That needs switch or Zeek ARP telemetry, not DNS.
+# - The control that ends the class is authenticated layer-2 (802.1X, DAI, DHCP
+#   snooping) plus SMB and LDAP signing, not a better signature.

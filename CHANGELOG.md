@@ -35,6 +35,12 @@ versions are repository milestones rather than published packages.
   limits of a round trip.
 - `redteam/adapters-check.mjs`: gate that exports both formats, simulates each reply file,
   imports it back and classifies the result.
+- `blue/rules/sigma/` and `blue/rules/yara/`: one Sigma rule and one YARA rule for each of
+  the 17 ATT&CK techniques the blue-team controls use, each with tuning notes and the
+  cases it covers.
+- `blue/rules-lib.mjs` and `blue/rules-check.mjs`: the coverage gate for that pack — a
+  technique without a rule, a rule for an unused technique, a duplicate rule or a rule
+  missing its condition fails the build. Wired into `scripts/check.sh` and CI.
 
 ### Changed
 - CI installs dev dependencies and runs both typecheck configs before the tests.

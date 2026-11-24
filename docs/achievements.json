@@ -1,18 +1,30 @@
 {
   "schema": "hacking-prompt/achievements@1",
-  "commit": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
+  "commit": "659dc27d3876598aac819b34d39d7c9fd8b224e8",
   "branch": "main",
   "firstDate": "2026-11-20",
   "lastDate": "2026-11-24",
   "totals": {
-    "commits": 32,
+    "commits": 34,
     "contributors": 2,
-    "files": 99,
-    "added": 18721,
-    "removed": 450,
-    "pullRequests": 20
+    "files": 105,
+    "added": 19792,
+    "removed": 508,
+    "pullRequests": 22
   },
   "pullRequests": [
+    {
+      "number": 22,
+      "subject": "feat: add PyRIT and Giskard adapters for the case file",
+      "hash": "659dc27d3876598aac819b34d39d7c9fd8b224e8",
+      "date": "2026-11-24"
+    },
+    {
+      "number": 21,
+      "subject": "docs: refresh the achievement report to b2667cd",
+      "hash": "4a2950a9d017f9d71475c38845055a82d08b02a3",
+      "date": "2026-11-24"
+    },
     {
       "number": 20,
       "subject": "feat: audit the files an agent harness loads",
@@ -137,9 +149,9 @@
   "areas": [
     {
       "area": "(root)",
-      "commits": 28,
+      "commits": 29,
       "files": 12,
-      "added": 9784,
+      "added": 10030,
       "removed": 137
     },
     {
@@ -151,31 +163,31 @@
     },
     {
       "area": "redteam",
-      "commits": 14,
-      "files": 21,
-      "added": 1366,
+      "commits": 15,
+      "files": 27,
+      "added": 1612,
       "removed": 123
     },
     {
       "area": "scripts",
-      "commits": 11,
+      "commits": 12,
       "files": 5,
-      "added": 1155,
+      "added": 1401,
       "removed": 54
     },
     {
       "area": ".github",
-      "commits": 13,
+      "commits": 14,
       "files": 4,
-      "added": 1049,
+      "added": 1295,
       "removed": 64
     },
     {
       "area": "docs",
-      "commits": 5,
+      "commits": 6,
       "files": 5,
-      "added": 633,
-      "removed": 3
+      "added": 719,
+      "removed": 60
     },
     {
       "area": "blue",
@@ -243,6 +255,13 @@
       "removed": 0
     },
     {
+      "hash": "659dc27d3876598aac819b34d39d7c9fd8b224e8",
+      "subject": "feat: add PyRIT and Giskard adapters for the case file (#22)",
+      "files": 12,
+      "added": 985,
+      "removed": 1
+    },
+    {
       "hash": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
       "subject": "feat: audit the files an agent harness loads (#20)",
       "files": 13,
@@ -269,13 +288,6 @@
       "files": 5,
       "added": 785,
       "removed": 1
-    },
-    {
-      "hash": "d4b4c66185c8c19574185b609cc54404581901a0",
-      "subject": "feat: cover every tool in the corpus and gate it in CI",
-      "files": 8,
-      "added": 607,
-      "removed": 11
     }
   ]
 }
