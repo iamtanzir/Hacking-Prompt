@@ -1,18 +1,36 @@
 {
   "schema": "hacking-prompt/achievements@1",
-  "commit": "e9689d30447b0f395bf6687df6ae061946ba156f",
-  "branch": "achievement-report",
+  "commit": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
+  "branch": "main",
   "firstDate": "2026-11-20",
-  "lastDate": "2026-11-23",
+  "lastDate": "2026-11-24",
   "totals": {
-    "commits": 30,
+    "commits": 32,
     "contributors": 2,
-    "files": 89,
-    "added": 17246,
-    "removed": 446,
-    "pullRequests": 17
+    "files": 99,
+    "added": 18721,
+    "removed": 450,
+    "pullRequests": 20
   },
   "pullRequests": [
+    {
+      "number": 20,
+      "subject": "feat: audit the files an agent harness loads",
+      "hash": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
+      "date": "2026-11-24"
+    },
+    {
+      "number": 19,
+      "subject": "Add a git-verifiable achievement report",
+      "hash": "f3d8352ea894ab0a2e55176fc74b3d5b5616d4f3",
+      "date": "2026-11-23"
+    },
+    {
+      "number": 18,
+      "subject": "Add an authorised lab runbook",
+      "hash": "5f1087b08003a12f69a51102266606cdb010451a",
+      "date": "2026-11-23"
+    },
     {
       "number": 17,
       "subject": "Add a portable, offline bundle of the corpus with a CLI and dashboard",
@@ -119,10 +137,10 @@
   "areas": [
     {
       "area": "(root)",
-      "commits": 26,
-      "files": 11,
-      "added": 9376,
-      "removed": 135
+      "commits": 28,
+      "files": 12,
+      "added": 9784,
+      "removed": 137
     },
     {
       "area": "portable",
@@ -139,18 +157,25 @@
       "removed": 123
     },
     {
-      "area": ".github",
-      "commits": 12,
-      "files": 4,
-      "added": 880,
-      "removed": 63
+      "area": "scripts",
+      "commits": 11,
+      "files": 5,
+      "added": 1155,
+      "removed": 54
     },
     {
-      "area": "scripts",
-      "commits": 10,
-      "files": 2,
-      "added": 829,
-      "removed": 53
+      "area": ".github",
+      "commits": 13,
+      "files": 4,
+      "added": 1049,
+      "removed": 64
+    },
+    {
+      "area": "docs",
+      "commits": 5,
+      "files": 5,
+      "added": 633,
+      "removed": 3
     },
     {
       "area": "blue",
@@ -160,18 +185,18 @@
       "removed": 57
     },
     {
-      "area": "docs",
-      "commits": 3,
-      "files": 2,
-      "added": 225,
-      "removed": 1
-    },
-    {
       "area": "teams",
       "commits": 3,
       "files": 3,
       "added": 164,
       "removed": 10
+    },
+    {
+      "area": ".agents",
+      "commits": 1,
+      "files": 3,
+      "added": 169,
+      "removed": 1
     },
     {
       "area": "black",
@@ -218,6 +243,13 @@
       "removed": 0
     },
     {
+      "hash": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
+      "subject": "feat: audit the files an agent harness loads (#20)",
+      "files": 13,
+      "added": 843,
+      "removed": 3
+    },
+    {
       "hash": "bcfca8dd9045c1d52df61b41aff08de7ede6a357",
       "subject": "feat: validate cases, replay escalation and cross-check scoring",
       "files": 9,
@@ -232,25 +264,18 @@
       "removed": 228
     },
     {
+      "hash": "f3d8352ea894ab0a2e55176fc74b3d5b5616d4f3",
+      "subject": "Add a git-verifiable achievement report (#19)",
+      "files": 5,
+      "added": 785,
+      "removed": 1
+    },
+    {
       "hash": "d4b4c66185c8c19574185b609cc54404581901a0",
       "subject": "feat: cover every tool in the corpus and gate it in CI",
       "files": 8,
       "added": 607,
       "removed": 11
-    },
-    {
-      "hash": "4e110a650a0847f0fef799885e362f77a19502c3",
-      "subject": "feat: add white, gray and black team packs with a cross-check gate (#11)",
-      "files": 14,
-      "added": 531,
-      "removed": 1
-    },
-    {
-      "hash": "257cca2906bfc50d5b20e9086b5ead4b91a1f39c",
-      "subject": "feat: rule on every transcript tool in each colour team (#12)",
-      "files": 11,
-      "added": 362,
-      "removed": 20
     }
   ]
 }

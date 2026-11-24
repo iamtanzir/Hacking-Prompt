@@ -1,25 +1,28 @@
 # Achievement report
 
 Derived from git, not hand-written. Every figure below is computed from the
-repository objects at commit `e9689d30447b0f395bf6687df6ae061946ba156f` (`achievement-report`), the
-last of which is dated 2026-11-23. Regenerate rather than editing.
+repository objects at commit `b2667cdd5974f82f15b0d6267167617a5a01d07b` (`main`), the
+last of which is dated 2026-11-24. Regenerate rather than editing.
 
 ## Headline
 
 | Metric | Value |
 |---|---|
-| Commits | 30 |
+| Commits | 32 |
 | Contributors | 2 |
-| History | 2026-11-20 to 2026-11-23 |
-| Files touched | 89 |
-| Lines added | +17,246 |
-| Lines removed | -446 |
-| Merged pull requests | 17 |
+| History | 2026-11-20 to 2026-11-24 |
+| Files touched | 99 |
+| Lines added | +18,721 |
+| Lines removed | -450 |
+| Merged pull requests | 20 |
 
 ## Merged pull requests
 
 | PR | Title | Commit | Date |
 |---|---|---|---|
+| #20 | feat: audit the files an agent harness loads | `b2667cd` | 2026-11-24 |
+| #19 | Add a git-verifiable achievement report | `f3d8352` | 2026-11-23 |
+| #18 | Add an authorised lab runbook | `5f1087b` | 2026-11-23 |
 | #17 | Add a portable, offline bundle of the corpus with a CLI and dashboard | `d24ae13` | 2026-11-23 |
 | #16 | chore: enable TypeScript strict mode for the four gate CLIs | `294d9cb` | 2026-11-21 |
 | #15 | chore: enable TypeScript strict mode for the blue-team rule | `6846cfd` | 2026-11-21 |
@@ -42,14 +45,15 @@ last of which is dated 2026-11-23. Regenerate rather than editing.
 
 | Area | Commits | Files | Lines |
 |---|---|---|---|
-| `(root)` | 26 | 11 | +9,376 / -135 |
+| `(root)` | 28 | 12 | +9,784 / -137 |
 | `portable` | 1 | 31 | +3,533 / -0 |
 | `redteam` | 14 | 21 | +1,366 / -123 |
-| `.github` | 12 | 4 | +880 / -63 |
-| `scripts` | 10 | 2 | +829 / -53 |
+| `scripts` | 11 | 5 | +1,155 / -54 |
+| `.github` | 13 | 4 | +1,049 / -64 |
+| `docs` | 5 | 5 | +633 / -3 |
 | `blue` | 4 | 6 | +438 / -57 |
-| `docs` | 3 | 2 | +225 / -1 |
 | `teams` | 3 | 3 | +164 / -10 |
+| `.agents` | 1 | 3 | +169 / -1 |
 | `black` | 2 | 3 | +148 / -4 |
 | `gray` | 2 | 3 | +148 / -4 |
 | `white` | 2 | 3 | +148 / -4 |
@@ -61,11 +65,11 @@ last of which is dated 2026-11-23. Regenerate rather than editing.
 | `d24ae13` | Add a portable, offline bundle of the corpus with a CLI and dashboard (#17) | 32 | +7,065 / -0 |
 | `68ba382` | Update print statement from 'Hello' to 'Goodbye' 2 | 2 | +3,910 / -0 |
 | `7272e88` | feat: add blue-team controls for every tool in the corpus (#3) | 7 | +1,145 / -0 |
+| `b2667cd` | feat: audit the files an agent harness loads (#20) | 13 | +843 / -3 |
 | `bcfca8d` | feat: validate cases, replay escalation and cross-check scoring | 9 | +728 / -110 |
 | `95a77fc` | refactor: split gate rules into pure modules and test them (#5) | 13 | +590 / -228 |
+| `f3d8352` | Add a git-verifiable achievement report (#19) | 5 | +785 / -1 |
 | `d4b4c66` | feat: cover every tool in the corpus and gate it in CI | 8 | +607 / -11 |
-| `4e110a6` | feat: add white, gray and black team packs with a cross-check gate (#11) | 14 | +531 / -1 |
-| `257cca2` | feat: rule on every transcript tool in each colour team (#12) | 11 | +362 / -20 |
 
 ## How the work is verified
 
@@ -81,8 +85,8 @@ node scripts/achievements.mjs --verify
 
 ## Provenance
 
-- commit: `e9689d30447b0f395bf6687df6ae061946ba156f`
-- branch: `achievement-report`
+- commit: `b2667cdd5974f82f15b0d6267167617a5a01d07b`
+- branch: `main`
 - data file: `docs/achievements.json`
 - method: `git log` and `git log --numstat` over that commit; no network, no clock
 
