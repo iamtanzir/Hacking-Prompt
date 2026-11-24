@@ -1,0 +1,57 @@
+#!/usr/bin/env node
+/**
+ * Catalogue gate.
+ *
+ *   node catalogue/check.mjs
+ *
+ * Checks the four upstream projects this repository indexes and the 121-link
+ * index built from RedTeam-Tools: every link is https and unique, every category
+ * maps only to ATT&CK techniques the blue-team controls cover, and every project
+ * is pinned to a commit with a licence note and an archive fallback. Categories
+ * that map to no technique are printed as gaps instead of being counted as
+ * covered — the index describes the landscape, it does not claim detection for
+ * all of it.
+ *
+ * The rule lives in catalogue-lib.mjs so it can be unit tested.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkCatalogue } from './catalogue-lib.mjs';
+
+/** @type {string} */
+const here = path.dirname(fileURLToPath(import.meta.url));
+/** @type {string} */
+const root = path.join(here, '..');
+
+/**
+ * @param {string} relative
+ * @returns {any}
+ */
+const read = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
+
+const { errors, stats, gaps } = checkCatalogue({
+  guide: read('catalogue/redteam-tools.json'),
+  lab: read('catalogue/lab.json'),
+  upstream: read('catalogue/upstream.json'),
+  controls: read('blue/controls.json'),
+  tools: read('redteam/tools.json')
+});
+
+for (const error of errors) console.error(`error ${error}`);
+
+console.log(
+  `${stats.links} upstream projects in ${stats.categories} categories, ` +
+    `${stats.upstreams} pinned lab projects, ${stats.mappedCategories} categories mapped to ` +
+    `${stats.techniques}/${stats.blueTechniques} ATT&CK techniques the controls cover`
+);
+console.log(
+  `names and links only; ${stats.inventoried} of the 42 inventoried tools also appear in the index` +
+    (stats.plainLinks ? `; ${stats.plainLinks} upstream project(s) are http-only and say so` : '')
+);
+if (gaps.length) {
+  console.log(`no detection mapping yet: ${gaps.join(', ')}`);
+}
+console.log(errors.length ? `${errors.length} error(s)` : 'catalogue is consistent with the controls and the pins');
+
+process.exit(errors.length ? 1 : 0);

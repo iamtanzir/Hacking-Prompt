@@ -25,6 +25,11 @@ echo "== detection-rule gate =="
 # for a technique they do not.
 node blue/rules-check.mjs
 
+echo "== catalogue gate =="
+# The four upstream projects: links, pins and a mapping that only claims the
+# techniques the blue controls actually cover.
+node catalogue/check.mjs
+
 echo "== colour-team packs =="
 node teams/check.mjs
 

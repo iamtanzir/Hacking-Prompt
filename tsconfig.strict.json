@@ -14,6 +14,8 @@
     "redteam/validate.mjs",
     "redteam/coverage.mjs",
     "blue/check.mjs",
+    "catalogue/catalogue-lib.mjs",
+    "catalogue/check.mjs",
     "blue/rules-lib.mjs",
     "blue/rules-check.mjs",
     "teams/check.mjs",

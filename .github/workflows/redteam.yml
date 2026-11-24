@@ -39,6 +39,8 @@ jobs:
         run: node blue/check.mjs
       - name: Check every covered technique has a detection rule
         run: node blue/rules-check.mjs
+      - name: Check the upstream catalogue and its pins
+        run: node catalogue/check.mjs
       - name: Check the colour-team packs
         run: node teams/check.mjs
       - name: Typecheck (JSDoc over the .mjs sources)
