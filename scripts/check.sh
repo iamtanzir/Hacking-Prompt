@@ -41,6 +41,11 @@ echo "== achievement report =="
 # The committed report must still match the git objects it names.
 node scripts/achievements.mjs --verify
 
+echo "== agent surface =="
+# Agent configuration is executable context: fail on secrets, injected instructions,
+# piped installs, bypass switches and tool grants wider than the role.
+node scripts/agent-surface.mjs
+
 echo "== score bundled samples =="
 node redteam/score.mjs redteam/results.example.jsonl
 

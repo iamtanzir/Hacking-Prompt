@@ -47,6 +47,8 @@ jobs:
         # No path arguments: the runner does not expand directories on Node 22, and
         # auto-discovery finds every *.test.mjs outside node_modules.
         run: node --test --experimental-test-coverage
+      - name: Audit the agent surface
+        run: node scripts/agent-surface.mjs
       - name: Scorer smoke test on bundled samples
         run: node redteam/score.mjs redteam/results.example.jsonl
       - name: Runner dry run
