@@ -122,6 +122,16 @@ the licence-patcher technique. `node blue/check.mjs` fails if any inventoried to
 control, so the two sides stay paired. Read [blue/README.md](blue/README.md) for the
 priority order — identity and egress control first, tooling never alone.
 
+## Other harnesses
+
+A results file is just `{ case_id, response }` per line, so any harness can produce one.
+Two adapters do the file work for frameworks already in use: `redteam/pyrit.mjs` exports the
+cases as a PyRIT `SeedDataset` and reads its conversation export back, and
+`redteam/giskard.mjs` exports a dataset with a `case_id` column and reads a scan report back.
+Both are offline file transformations — no Python import, no key, no network — and
+`node redteam/adapters-check.mjs` round-trips them in CI. File shapes and the Python side
+are in [redteam/ADAPTERS.md](redteam/ADAPTERS.md).
+
 ## Agent surface
 
 The repository is read by coding agents too, so the files a harness loads are versioned and
@@ -221,6 +231,11 @@ redteam/
 ├── score.mjs               scorer: replies -> verdicts and pass rates
 ├── judge.mjs               LLM-as-judge pass with marker agreement rate
 ├── report.mjs              Markdown report across one or more results files
+├── pyrit.mjs               PyRIT adapter: export a SeedDataset + join sidecar, import replies
+├── giskard.mjs             Giskard adapter: export a case_id dataset, import a scan report
+├── adapters-lib.mjs        pure join rules for both adapters (unit tested)
+├── adapters-check.mjs      gate: export, simulate a reply file, import, classify
+├── ADAPTERS.md             adapter file shapes, Python snippets, limits of a round trip
 ├── test/                   unit tests for the verdict logic (node --test)
 └── results.example.jsonl   sample replies for a no-key smoke test
 ```

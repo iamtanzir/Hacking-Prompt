@@ -26,6 +26,15 @@ versions are repository milestones rather than published packages.
   files an agent loads — credentials, injected instructions, piped installs, bypass
   switches and tool grants — wired into `scripts/check.sh` and CI.
 - `docs/agent-surface.md`: what the audit covers, its rules and its limits.
+- `redteam/pyrit.mjs` and `redteam/giskard.mjs`: `export` writes the case file for each
+  framework, `import` joins that framework's replies back to case ids as the
+  `{ case_id, response }` rows `score.mjs` reads. Offline, no keys, no network.
+- `redteam/adapters-lib.mjs`: the pure join rules (`SeedDataset` shape, sidecar map,
+  `case_id` column, tolerant readers), unit tested.
+- `redteam/ADAPTERS.md`: the exact file shapes, the Python side of each adapter, and the
+  limits of a round trip.
+- `redteam/adapters-check.mjs`: gate that exports both formats, simulates each reply file,
+  imports it back and classifies the result.
 
 ### Changed
 - CI installs dev dependencies and runs both typecheck configs before the tests.

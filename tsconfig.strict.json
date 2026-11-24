@@ -16,6 +16,10 @@
     "blue/check.mjs",
     "teams/check.mjs",
     "scripts/agent-surface-lib.mjs",
-    "scripts/agent-surface.mjs"
+    "scripts/agent-surface.mjs",
+    "redteam/adapters-lib.mjs",
+    "redteam/adapters-check.mjs",
+    "redteam/pyrit.mjs",
+    "redteam/giskard.mjs"
   ]
 }

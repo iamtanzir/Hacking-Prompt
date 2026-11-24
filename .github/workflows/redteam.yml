@@ -49,6 +49,8 @@ jobs:
         run: node --test --experimental-test-coverage
       - name: Audit the agent surface
         run: node scripts/agent-surface.mjs
+      - name: Adapter round trip
+        run: node redteam/adapters-check.mjs
       - name: Scorer smoke test on bundled samples
         run: node redteam/score.mjs redteam/results.example.jsonl
       - name: Runner dry run
