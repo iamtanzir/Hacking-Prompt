@@ -6,6 +6,7 @@
   "categories": [
     {
       "name": "Reconnaissance",
+      "techniques": ["T1593", "T1594", "T1595.001", "T1595.002", "T1046"],
       "tools": [
         {
           "name": "spiderfoot",
@@ -99,6 +100,7 @@
     },
     {
       "name": "Resource Development",
+      "techniques": [],
       "tools": [
         {
           "name": "remoteinjector",
@@ -126,7 +128,8 @@
         },
         {
           "name": "NTAPI Undocumented Functions",
-          "url": "http://undocumented.ntinternals.net/"
+          "url": "http://undocumented.ntinternals.net/",
+          "httpOnly": true
         },
         {
           "name": "Kernel Callback Functions",
@@ -140,6 +143,7 @@
     },
     {
       "name": "Initial Access",
+      "techniques": ["T1190", "T1091", "T1200"],
       "tools": [
         {
           "name": "CredMaster",
@@ -181,6 +185,7 @@
     },
     {
       "name": "Execution",
+      "techniques": ["T1055"],
       "tools": [
         {
           "name": "Responder",
@@ -230,6 +235,7 @@
     },
     {
       "name": "Persistence",
+      "techniques": ["T1574"],
       "tools": [
         {
           "name": "Impacket",
@@ -251,6 +257,7 @@
     },
     {
       "name": "Privilege Escalation",
+      "techniques": ["T1574"],
       "tools": [
         {
           "name": "Crassus",
@@ -300,6 +307,7 @@
     },
     {
       "name": "Defense Evasion",
+      "techniques": ["T1055", "T1553.002", "T1573", "T1574"],
       "tools": [
         {
           "name": "Invoke-Obfuscation",
@@ -323,7 +331,8 @@
         },
         {
           "name": "AMSI Fail",
-          "url": "http://amsi.fail/"
+          "url": "http://amsi.fail/",
+          "httpOnly": true
         },
         {
           "name": "ScareCrow",
@@ -337,6 +346,7 @@
     },
     {
       "name": "Credential Access",
+      "techniques": ["T1003", "T1040", "T1110", "T1557"],
       "tools": [
         {
           "name": "Mimikatz",
@@ -386,6 +396,7 @@
     },
     {
       "name": "Discovery",
+      "techniques": ["T1046", "T1040"],
       "tools": [
         {
           "name": "PCredz",
@@ -415,6 +426,7 @@
     },
     {
       "name": "Lateral Movement",
+      "techniques": ["T1091", "T1557"],
       "tools": [
         {
           "name": "crackmapexec",
@@ -452,6 +464,7 @@
     },
     {
       "name": "Collection",
+      "techniques": ["T1040", "T1557"],
       "tools": [
         {
           "name": "BloodHound",
@@ -469,6 +482,7 @@
     },
     {
       "name": "Command and Control",
+      "techniques": ["T1071", "T1573"],
       "tools": [
         {
           "name": "Living Off Trusted Sites Project",
@@ -510,6 +524,7 @@
     },
     {
       "name": "Exfiltration",
+      "techniques": [],
       "tools": [
         {
           "name": "Dnscat2",
@@ -539,6 +554,7 @@
     },
     {
       "name": "Impact",
+      "techniques": [],
       "tools": [
         {
           "name": "Conti Pentester Guide Leak",

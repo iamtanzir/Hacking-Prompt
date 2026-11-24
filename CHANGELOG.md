@@ -38,6 +38,14 @@ versions are repository milestones rather than published packages.
 - `blue/rules/sigma/` and `blue/rules/yara/`: one Sigma rule and one YARA rule for each of
   the 17 ATT&CK techniques the blue-team controls use, each with tuning notes and the
   cases it covers.
+- `catalogue/`: the four upstream projects this repository indexes — RedTeam-Tools, Viper,
+  PyRIT and Giskard — as a checked layer: 121 project links in 14 categories, each category
+  mapped to the ATT&CK techniques the blue controls actually cover, plus a lab card and a
+  pinned commit with licence and archive fallback per project.
+- `catalogue/catalogue-lib.mjs` and `catalogue/check.mjs`: the gate for that layer — an
+  https link that repeats, a mapping to a technique no control covers, a category that maps
+  to nothing (reported as a gap) or a missing pin fails the build. Wired into
+  `scripts/check.sh` and CI.
 - `blue/rules-lib.mjs` and `blue/rules-check.mjs`: the coverage gate for that pack — a
   technique without a rule, a rule for an unused technique, a duplicate rule or a rule
   missing its condition fails the build. Wired into `scripts/check.sh` and CI.

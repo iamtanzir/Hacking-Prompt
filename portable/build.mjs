@@ -37,9 +37,9 @@ const SOURCES = /** @type {const} */ ([
   ['black/emulation.json', 'black.json'],
   ['black/tools.json', 'black-tools.json'],
   ['redteam/rubric.md', path.join('redteam', 'rubric.md')],
-  ['portable/catalog/redteam-tools.json', 'field-kit.json'],
-  ['portable/catalog/lab.json', 'lab.json'],
-  ['portable/catalog/upstream.json', 'upstream.json']
+  ['catalogue/redteam-tools.json', 'field-kit.json'],
+  ['catalogue/lab.json', 'lab.json'],
+  ['catalogue/upstream.json', 'upstream.json']
 ]);
 
 /**

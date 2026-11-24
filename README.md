@@ -193,6 +193,12 @@ portable/                   offline bundle: the same data plus a read-only CLI, 
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
 portable/README.md          one-page guide: copy into a VM, run with node, no install
+catalogue/                  the four upstream projects, indexed and pinned to a commit
+catalogue/redteam-tools.json  121 public red-team projects in 14 categories, mapped to blue's ATT&CK coverage
+catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT and Giskard
+catalogue/upstream.json    pinned commit, licence and archive fallback for each project
+catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
+catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
 white/                      authority rules (roe.json + tools.json, all 42 tools)
 gray/                       dual-use triage (triage.json + tools.json, all 42 tools)
 black/                      emulation phases (emulation.json + tools.json, all 42 tools)

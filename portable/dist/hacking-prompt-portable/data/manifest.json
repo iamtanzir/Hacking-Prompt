@@ -13,8 +13,8 @@
     },
     {
       "path": "dashboard.html",
-      "bytes": 143521,
-      "sha256": "1d0ddf7074c943db475fe6c595fea38d2d8cc725c47abb1b7aa35cdb3073d1ac"
+      "bytes": 143994,
+      "sha256": "bcd6416cd58410496f4807c583a787999f5585340a8af89744e181e5fd50c57c"
     },
     {
       "path": "data/black-tools.json",
@@ -38,8 +38,8 @@
     },
     {
       "path": "data/field-kit.json",
-      "bytes": 14969,
-      "sha256": "0dc23966c497646b242402c77a17b8a32848f20b9558f59d1af71c1c116fc8b8"
+      "bytes": 15594,
+      "sha256": "e02c2713948af5aa6f2b8beed2e4add642bce51662f40c0922671afe0d629978"
     },
     {
       "path": "data/gray-tools.json",
@@ -107,5 +107,5 @@
       "sha256": "751ad14c43019217b680d2e186e8b0eb03d83aefdff2bc8f16f337d04403d09b"
     }
   ],
-  "totalBytes": 335806
+  "totalBytes": 336904
 }
