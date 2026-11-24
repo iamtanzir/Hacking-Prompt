@@ -18,6 +18,14 @@ versions are repository milestones rather than published packages.
   `validate-cases.mjs`, `coverage-lib.mjs` today).
 - Unit tests for the case validator, the coverage rule, the blue-team pairing rule and the
   colour-team gate, plus coverage reported in CI.
+- `AGENTS.md`: operating contract for coding agents, with the corpus as untrusted data and
+  the gates named.
+- `.agents/skills/`: `eval-case`, `lab-authorization` and `agent-surface-audit` in the
+  `SKILL.md` format used by agent harnesses.
+- `scripts/agent-surface.mjs` and `scripts/agent-surface-lib.mjs`: offline audit of the
+  files an agent loads — credentials, injected instructions, piped installs, bypass
+  switches and tool grants — wired into `scripts/check.sh` and CI.
+- `docs/agent-surface.md`: what the audit covers, its rules and its limits.
 
 ### Changed
 - CI installs dev dependencies and runs both typecheck configs before the tests.

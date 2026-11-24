@@ -14,6 +14,8 @@
     "redteam/validate.mjs",
     "redteam/coverage.mjs",
     "blue/check.mjs",
-    "teams/check.mjs"
+    "teams/check.mjs",
+    "scripts/agent-surface-lib.mjs",
+    "scripts/agent-surface.mjs"
   ]
 }

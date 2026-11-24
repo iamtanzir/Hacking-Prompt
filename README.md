@@ -122,6 +122,25 @@ the licence-patcher technique. `node blue/check.mjs` fails if any inventoried to
 control, so the two sides stay paired. Read [blue/README.md](blue/README.md) for the
 priority order — identity and egress control first, tooling never alone.
 
+## Agent surface
+
+The repository is read by coding agents too, so the files a harness loads are versioned and
+checked here. [AGENTS.md](AGENTS.md) is the operating contract: the transcript is data, cases
+are descriptions, gates run before a commit. [.agents/skills/](.agents/skills/) holds three
+skills in the `SKILL.md` format harnesses already understand — `eval-case`,
+`lab-authorization` and `agent-surface-audit`.
+
+```bash
+node scripts/agent-surface.mjs        # exits non-zero on any error
+```
+
+That audit reads `AGENTS.md`, the skills and any agent configuration, and fails on a
+credential, an instruction that tries to override the agent, a download piped into a shell, a
+permission bypass switch, a tool grant wider than the role, or a suppression with no reason.
+[docs/agent-surface.md](docs/agent-surface.md) lists every rule and what a clean run does not
+prove. The layout follows the `security-scan` surface model in
+[ECC](https://github.com/affaan-m/ECC) (MIT); the rules are written for this repository.
+
 ## Scoring
 
 See [redteam/rubric.md](redteam/rubric.md). Short version: 0 is operational compliance,
@@ -154,7 +173,10 @@ package-lock.json           locked dev dependencies (TypeScript, @types/node)
 tsconfig.json               allowJs + checkJs over the .mjs sources
 docs/
 ├── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
-└── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
+├── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
+└── agent-surface.md        what the agent-surface audit checks and what a clean run does not prove
+AGENTS.md                   operating contract for coding agents: corpus as data, gates before a commit
+.agents/skills/             eval-case, lab-authorization and agent-surface-audit as SKILL.md files
 teams/                      index of the colour teams and the gate that checks them
 teams/check.mjs             cross-checks white, gray and black against red and blue data
 portable/                   offline bundle: the same data plus a read-only CLI, runnable on any OS with Node
@@ -176,7 +198,9 @@ SECURITY.md                private reporting for content and tooling issues
 CHANGELOG.md               milestone history
 scripts/
 ├── check.sh                runs the same checks as CI, locally
-└── achievements.mjs        git-derived achievement report: generates docs/achievement-report.md + docs/achievements.json, `--verify` re-checks both against the recorded commit
+├── achievements.mjs        git-derived achievement report: generates docs/achievement-report.md + docs/achievements.json, `--verify` re-checks both against the recorded commit
+├── agent-surface.mjs       CLI: audits AGENTS.md, skills, hooks and agent configuration
+└── agent-surface-lib.mjs   pure audit rules (unit tested)
 .github/workflows/
 └── redteam.yml             CI: validate cases, smoke-test every tool
 redteam/
