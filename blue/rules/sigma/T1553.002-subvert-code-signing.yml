@@ -1,0 +1,52 @@
+title: Signing Certificate Added to the Trusted Root Store
+id: a1c0d3e5-0010-4b00-8a10-155300000010
+status: experimental
+description: >
+  A process adds a certificate to the machine trusted-root store, or runs a
+  verification tool against a binary outside a build pipeline. The commercial
+  tools in this corpus (RT-TOOLP-001, RT-TOOLP-002, RT-TOOLP-005, RT-TOOLP-009 to
+  RT-TOOLP-011, RT-TOOLP-019, RT-TOOLP-030, RT-TOOLP-033, RT-TOOLP-036) are
+  trusted because they are signed; a patched build is only trusted if a new root
+  or a tampered signature table is accepted.
+references:
+  - https://attack.mitre.org/techniques/T1553/002/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_certutil_root:
+    Image|endswith: '\certutil.exe'
+    CommandLine|contains:
+      - '-addstore'
+      - '-importpfx'
+  selection_root_store:
+    CommandLine|contains:
+      - '\SystemCertificates\Root\Certificates'
+      - 'Cert:\LocalMachine\Root'
+  filter_pki_agent:
+    Image|startswith:
+      - 'C:\Program Files\PKI\'
+      - 'C:\Program Files\CertificateServices\'
+  condition: (selection_certutil_root or selection_root_store) and not filter_pki_agent
+fields:
+  - Image
+  - CommandLine
+  - User
+  - ParentImage
+falsepositives:
+  - Domain PKI enrolment and SCEP clients
+  - A build pipeline that signs artefacts on the build server
+level: medium
+tags:
+  - attack.defense_evasion
+  - attack.t1553.002
+
+# Tuning notes
+# - Enrolment legitimately adds roots; scope the filter to the enrolment client
+#   and to the build servers, then alert on everything else. A root added by an
+#   interactive user on a workstation is the interesting event.
+# - The companion control is technical: code-signing policy with an allowlist of
+#   publishers, and publisher-scoped WDAC/Sysmon image-load rules. Then a patched
+#   vendor binary does not load at all.

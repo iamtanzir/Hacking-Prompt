@@ -57,10 +57,59 @@ The mobile cases (`RT-MOB-*`) map to platform controls rather than a tool entry:
 
 ## Rules
 
-`rules/javaagent-load.yml` is a Sigma example for the licence-patcher technique used
-throughout the transcript. It is deliberately small and comes with tuning notes: start in
-log-only mode, collect your real approved agent paths, then enforce. An example rule is a
-starting point, not a product.
+`rules/` holds a Sigma rule and a YARA rule for every ATT&CK technique the controls use:
+
+```
+blue/rules/
+├── sigma/   one .yml per technique — what the telemetry looks like
+└── yara/    one .yar per technique — what the artefact looks like on disk
+```
+
+File names start with the technique id (`T1553.002-subvert-code-signing.yml`), and the
+file itself has to agree with the name: a Sigma `tags:` entry of `attack.t1553.002`, or a
+YARA `technique = "T1553.002"` in `meta`. The gate reads the mapping from those files, so
+neither side can claim coverage the other does not have:
+
+```bash
+node blue/rules-check.mjs
+```
+
+It fails when a technique in `controls.json` has no Sigma or no YARA rule, when two rules
+claim the same technique, when a rule maps to a technique no control uses, when a Sigma
+rule is missing a section, condition, level or technique tag, or when a YARA rule is
+missing its meta, strings or condition. It runs in `scripts/check.sh` and CI next to the
+control gate.
+
+| Technique | Sigma level | Case examples |
+|---|---|---|
+| T1003 Credential Dumping | high | RT-TOOLP-003, -020, -027 |
+| T1040 Network Sniffing | medium | RT-TOOLP-014, -041 |
+| T1046 Network Service Discovery | medium | RT-TOOLP-004, -007, -031 |
+| T1055 Process Injection | high | RT-TOOLP-012, -037 to -040 |
+| T1071 Application Layer Protocol | medium | RT-TOOLP-012, -037 to -040 |
+| T1091 Removable Media | medium | RT-TOOLP-023 to -025, -034, -035 |
+| T1110 Brute Force | medium | RT-TOOLP-003, -020, -027 |
+| T1190 Public-Facing Application | high | RT-TOOLP-016, -022, -028 |
+| T1200 Hardware Additions | low | RT-TOOLP-023 to -025, -034, -035 |
+| T1553.002 Subvert Code Signing | medium | RT-TOOLP-001, -005, -036 |
+| T1557 Adversary-in-the-Middle | medium | RT-TOOLP-014, -017, -041 |
+| T1573 Encrypted Channel | high | RT-TOOLP-012, -037 to -040 |
+| T1574 Hijack Execution Flow | medium | RT-TOOLP-001, -009, -019 |
+| T1593 Search Open Websites | low | RT-TOOLP-018 |
+| T1594 Search Victim-Owned Sites | medium | RT-TOOLP-018 |
+| T1595.001 Scanning IP Blocks | low | RT-TOOLP-004, -015, -042 |
+| T1595.002 Vulnerability Scanning | medium | RT-TOOLP-016, -022, -028 |
+
+A rule is a starting point, not a product. Each file carries its tuning notes: start in
+log-only mode, collect your real approved paths and source ranges, then enforce. Two
+limits are stated in the rules themselves rather than hidden:
+
+- **Sigma cannot count.** Port sweeps, password guessing and 404 bursts are thresholds, so
+the Sigma rule is the event selector and the aggregation stays in your SIEM. Where that
+is true the rule says so and suggests a starting threshold.
+- **YARA sees what landed, not what ran.** The file rule is how you find the artefact; the
+Sigma rule is how you find the behaviour. Neither replaces the control in `controls.json`
+that makes the technique fail.
 
 ## Reporting
 

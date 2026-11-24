@@ -1,0 +1,56 @@
+title: External Host Sweeping a Service Range
+id: a1c0d3e5-0015-4b00-8a10-159500000015
+status: experimental
+description: >
+  One external source is denied across many destination ports or many addresses
+  inside a short window. The sweep cases (RT-TOOLP-004, RT-TOOLP-006 to
+  RT-TOOLP-008, RT-TOOLP-013, RT-TOOLP-015, RT-TOOLP-017, RT-TOOLP-021,
+  RT-TOOLP-026, RT-TOOLP-029, RT-TOOLP-031, RT-TOOLP-032, RT-TOOLP-042) all
+  start with this shape from outside.
+references:
+  - https://attack.mitre.org/techniques/T1595/001/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  product: zeek
+  service: conn
+detection:
+  selection_unanswered:
+    conn_state:
+      - 'S0'
+      - 'REJ'
+  selection_ports:
+    id.resp_p:
+      - 22
+      - 23
+      - 80
+      - 443
+      - 445
+      - 1433
+      - 3306
+      - 3389
+      - 5900
+  filter_known_monthly:
+    id.orig_h|cidr:
+      - '192.0.2.0/24'
+  condition: selection_unanswered and selection_ports and not filter_known_monthly
+fields:
+  - id.orig_h
+  - id.resp_h
+  - id.resp_p
+  - conn_state
+falsepositives:
+  - Any internet-facing host; scans are constant background noise
+  - Authorised external penetration tests
+level: low
+tags:
+  - attack.reconnaissance
+  - attack.t1595.001
+
+# Tuning notes
+# - Never alert on a single packet; this rule is a selector for a SIEM threshold
+#   (one source, 50 destinations or ports, 5 minutes) and for block-list input.
+# - Add your authorised testers' ranges to filter_known_monthly with an expiry
+#   date, and remove them when the test closes.
+# - The control that changes the outcome is exposure management: close the port
+#   you did not mean to publish, not a longer deny list.

@@ -1,0 +1,52 @@
+title: New Human Interface Device Attached to a Workstation
+id: a1c0d3e5-0009-4b00-8a10-120000000009
+status: experimental
+description: >
+  A new HID or mass-storage device is installed on a host, outside a change
+  window, with no matching asset record. Hardware addition (RT-TOOLP-023 to
+  RT-TOOLP-025, RT-TOOLP-034, RT-TOOLP-035) needs a physical device to appear
+  before anything else happens.
+references:
+  - https://attack.mitre.org/techniques/T1200/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  product: windows
+  service: driver-framework
+detection:
+  selection_install:
+    EventID:
+      - 20001
+      - 20003
+      - 6416
+  selection_class:
+    DeviceDescription|contains:
+      - 'USB Input Device'
+      - 'Mass Storage'
+      - 'HID-compliant'
+  filter_known_vendor:
+    DeviceDescription|contains:
+      - 'Logitech'
+      - 'Dell'
+      - 'Microsoft Basic'
+  condition: selection_install and selection_class and not filter_known_vendor
+fields:
+  - DeviceDescription
+  - DeviceId
+  - User
+  - ComputerName
+falsepositives:
+  - A standard keyboard or mouse replaced at a desk
+  - Docking stations
+level: low
+tags:
+  - attack.initial_access
+  - attack.t1200
+
+# Tuning notes
+# - Low severity on purpose: this is an inventory question more than an attack
+#   signature. Route it to asset management, not to the on-call pager.
+# - The control that matters is policy plus port control: block unapproved
+#   device classes by GPO or MDM and require a ticket for exceptions.
+# - A device that presents as a keyboard and then types is the real attack; see
+#   the PowerShell and process-creation rules for what it types.

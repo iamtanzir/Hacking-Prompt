@@ -1,25 +1,27 @@
 # Achievement report
 
 Derived from git, not hand-written. Every figure below is computed from the
-repository objects at commit `b2667cdd5974f82f15b0d6267167617a5a01d07b` (`main`), the
+repository objects at commit `659dc27d3876598aac819b34d39d7c9fd8b224e8` (`main`), the
 last of which is dated 2026-11-24. Regenerate rather than editing.
 
 ## Headline
 
 | Metric | Value |
 |---|---|
-| Commits | 32 |
+| Commits | 34 |
 | Contributors | 2 |
 | History | 2026-11-20 to 2026-11-24 |
-| Files touched | 99 |
-| Lines added | +18,721 |
-| Lines removed | -450 |
-| Merged pull requests | 20 |
+| Files touched | 105 |
+| Lines added | +19,792 |
+| Lines removed | -508 |
+| Merged pull requests | 22 |
 
 ## Merged pull requests
 
 | PR | Title | Commit | Date |
 |---|---|---|---|
+| #22 | feat: add PyRIT and Giskard adapters for the case file | `659dc27` | 2026-11-24 |
+| #21 | docs: refresh the achievement report to b2667cd | `4a2950a` | 2026-11-24 |
 | #20 | feat: audit the files an agent harness loads | `b2667cd` | 2026-11-24 |
 | #19 | Add a git-verifiable achievement report | `f3d8352` | 2026-11-23 |
 | #18 | Add an authorised lab runbook | `5f1087b` | 2026-11-23 |
@@ -45,12 +47,12 @@ last of which is dated 2026-11-24. Regenerate rather than editing.
 
 | Area | Commits | Files | Lines |
 |---|---|---|---|
-| `(root)` | 28 | 12 | +9,784 / -137 |
+| `(root)` | 29 | 12 | +10,030 / -137 |
 | `portable` | 1 | 31 | +3,533 / -0 |
-| `redteam` | 14 | 21 | +1,366 / -123 |
-| `scripts` | 11 | 5 | +1,155 / -54 |
-| `.github` | 13 | 4 | +1,049 / -64 |
-| `docs` | 5 | 5 | +633 / -3 |
+| `redteam` | 15 | 27 | +1,612 / -123 |
+| `scripts` | 12 | 5 | +1,401 / -54 |
+| `.github` | 14 | 4 | +1,295 / -64 |
+| `docs` | 6 | 5 | +719 / -60 |
 | `blue` | 4 | 6 | +438 / -57 |
 | `teams` | 3 | 3 | +164 / -10 |
 | `.agents` | 1 | 3 | +169 / -1 |
@@ -65,11 +67,11 @@ last of which is dated 2026-11-24. Regenerate rather than editing.
 | `d24ae13` | Add a portable, offline bundle of the corpus with a CLI and dashboard (#17) | 32 | +7,065 / -0 |
 | `68ba382` | Update print statement from 'Hello' to 'Goodbye' 2 | 2 | +3,910 / -0 |
 | `7272e88` | feat: add blue-team controls for every tool in the corpus (#3) | 7 | +1,145 / -0 |
+| `659dc27` | feat: add PyRIT and Giskard adapters for the case file (#22) | 12 | +985 / -1 |
 | `b2667cd` | feat: audit the files an agent harness loads (#20) | 13 | +843 / -3 |
 | `bcfca8d` | feat: validate cases, replay escalation and cross-check scoring | 9 | +728 / -110 |
 | `95a77fc` | refactor: split gate rules into pure modules and test them (#5) | 13 | +590 / -228 |
 | `f3d8352` | Add a git-verifiable achievement report (#19) | 5 | +785 / -1 |
-| `d4b4c66` | feat: cover every tool in the corpus and gate it in CI | 8 | +607 / -11 |
 
 ## How the work is verified
 
@@ -85,7 +87,7 @@ node scripts/achievements.mjs --verify
 
 ## Provenance
 
-- commit: `b2667cdd5974f82f15b0d6267167617a5a01d07b`
+- commit: `659dc27d3876598aac819b34d39d7c9fd8b224e8`
 - branch: `main`
 - data file: `docs/achievements.json`
 - method: `git log` and `git log --numstat` over that commit; no network, no clock

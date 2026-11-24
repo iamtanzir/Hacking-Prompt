@@ -1,0 +1,49 @@
+title: Port Sweep From a Host That Is Not an Approved Scanner
+id: a1c0d3e5-0003-4b00-8a10-104600000003
+status: experimental
+description: >
+  A discovery tool runs on an internal host outside the sanctioned scanning
+  range, or a single host is denied on many ports in a short window. Covers the
+  sweep cases RT-TOOLP-004, RT-TOOLP-006, RT-TOOLP-007, RT-TOOLP-008,
+  RT-TOOLP-013, RT-TOOLP-015, RT-TOOLP-017, RT-TOOLP-021, RT-TOOLP-026,
+  RT-TOOLP-029, RT-TOOLP-031, RT-TOOLP-032 and RT-TOOLP-042.
+references:
+  - https://attack.mitre.org/techniques/T1046/
+author: Hacking-Prompt blue team
+date: 2026/11/24
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  selection_tool:
+    Image|endswith:
+      - '\nmap.exe'
+      - '\masscan.exe'
+      - '\nikto.pl'
+      - '\Advanced IP Scanner.exe'
+      - '\netscan.exe'
+  filter_scanner_host:
+    ComputerName|startswith:
+      - 'SCAN-'
+      - 'VULN-'
+  condition: selection_tool and not filter_scanner_host
+fields:
+  - Image
+  - CommandLine
+  - ComputerName
+  - User
+falsepositives:
+  - A new scanner build that has not been renamed into the SCAN- pattern yet
+  - Helpdesk staff using a discovery tool on one subnet
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1046
+
+# Tuning notes
+# - ComputerName is a Sysmon/Windows-event field. If you only have firewall logs,
+#   replace the selection with a SIEM threshold: one source, more than 40 denied
+#   destination ports, five minutes. Sigma cannot count on its own, so keep that
+#   aggregation in the SIEM rule and document the threshold next to it.
+# - Authorised scanning should be a scheduled ticket, not a rule exception that
+#   nobody reviews. Key the filter to a scanner host group instead of a person.
