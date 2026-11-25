@@ -146,6 +146,7 @@ export function buildPlan(command, options = {}) {
     { title: 'typecheck (strict subset)', kind: 'tsc', project: 'tsconfig.strict.json' },
     { title: 'unit tests', args: ['--test', '--experimental-test-coverage'] },
     { title: 'achievement report', args: ['scripts/achievements.mjs', '--verify'] },
+    { title: 'readme stats block', args: ['scripts/readme-stats.mjs', '--check'] },
     { title: 'agent surface', args: ['scripts/agent-surface.mjs'] },
     { title: 'evaluation adapters', args: ['redteam/adapters-check.mjs'] },
     { title: 'lab pipeline (stub model)', args: ['lab/pipeline.mjs', '--stub', '--limit', '5', '--out', '{tmp}/lab'] },

@@ -6,6 +6,10 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `scripts/readme-stats.mjs`: the README's "at a glance" block — cases, controls, replay
+  events, rules, platforms, playbooks, catalogue projects and the CI hosts — rendered from
+  the data files and checked by `--check` on every run, so the first screen cannot fall out
+  of date the way hand-typed counts do.
 - `scripts/auto.mjs` and `scripts/auto-lib.mjs`: one cross-platform entry point for the
   gates — `check`, `red`, `blue`, `lab`, `report`, `doctor` and `agent-zero` — as lists of
   Node steps, so a Windows host without bash can run everything CI runs. `scripts/check.sh`
