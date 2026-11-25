@@ -70,3 +70,23 @@ jobs:
         run: node scripts/auto.mjs doctor
       - name: Run every gate on Windows
         run: node scripts/auto.mjs check
+
+  # The same command again, on macOS: zsh as the login shell, a case-sensitive filesystem
+  # by default and BSD userland rather than GNU. A gate that assumes GNU `sed`, `readlink`
+  # or a case-insensitive import path fails here, and nowhere else in this workflow.
+  validate-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Detect the host and the available tools
+        run: node scripts/auto.mjs doctor
+      - name: Run every gate on macOS
+        run: node scripts/auto.mjs check

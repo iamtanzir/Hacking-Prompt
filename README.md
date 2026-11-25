@@ -169,7 +169,8 @@ The scripts used to be bash, which meant a clean Windows box could not run the g
 `doctor` and `agent-zero`, each a list of Node steps, with `scripts/check.sh` and
 `scripts\auto.cmd` as thin wrappers. [docs/platforms.md](docs/platforms.md) has the matrix —
 what works on Windows, macOS, Linux and Android/Termux, and why webOS can only open the static
-bundle.
+bundle. CI proves the Linux, Windows and macOS rows by running that same command on
+`ubuntu-latest`, `windows-latest` and `macos-latest`.
 
 ```bash
 node scripts/auto.mjs red    # scorer samples, dry runs, adapters, report
