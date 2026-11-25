@@ -112,8 +112,11 @@ and webOS cannot. That is a Docker limitation, not a flag this repository can ad
 ## What "support" does and does not mean
 
 - It means the **offline** workflow runs on that host with Node alone.
-- It does not mean the gates were executed on every host by CI. CI runs on Linux; the plans
-  and the platform table are unit tested, but a Windows or Termux run is verified by you.
+- CI now proves two of the rows: the `validate` job runs the same `node scripts/auto.mjs check`
+  on `ubuntu-latest` and `validate-windows` runs it on `windows-latest` under PowerShell, with
+  no bash. A gate that breaks on a path separator or a `.cmd` shim fails the Windows job.
+- macOS and Termux are still verified by you, not by CI: the plans and the platform table are
+  unit tested, but those hosts run nothing in this repository's pipeline.
 - macOS and Windows specifics that could still surprise you: path separators in the JSON data
   (no native paths are stored), line endings in `.cmd`/`.sh` files, and antivirus latency on a
   large `node --test` run.

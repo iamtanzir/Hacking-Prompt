@@ -144,7 +144,7 @@ export function buildPlan(command, options = {}) {
     { title: 'colour-team packs', args: ['teams/check.mjs'] },
     { title: 'typecheck', kind: 'tsc', project: 'tsconfig.json' },
     { title: 'typecheck (strict subset)', kind: 'tsc', project: 'tsconfig.strict.json' },
-    { title: 'unit tests', args: ['--test'] },
+    { title: 'unit tests', args: ['--test', '--experimental-test-coverage'] },
     { title: 'achievement report', args: ['scripts/achievements.mjs', '--verify'] },
     { title: 'agent surface', args: ['scripts/agent-surface.mjs'] },
     { title: 'evaluation adapters', args: ['redteam/adapters-check.mjs'] },

@@ -9,10 +9,15 @@ on:
       - 'gray/**'
       - 'black/**'
       - 'teams/**'
+      - 'catalogue/**'
+      - 'lab/**'
+      - 'agents/**'
       - 'scripts/**'
       - 'docs/**'
       - '*.md'
       - '*.json'
+      - 'tsconfig*.json'
+      - '.gitattributes'
       - '.github/**'
   # No path filter on pull requests: a required status check must always report,
   # or a PR that only touches a config file waits forever. This repo's checks take
@@ -20,6 +25,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+# Both jobs run the same command. That is the point: `scripts/auto.mjs check` is the
+# list, and this workflow only says where to run it. Adding a gate means editing one
+# plan in `scripts/auto-lib.mjs`, not a YAML step here as well.
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -32,45 +40,27 @@ jobs:
       - name: Install dev dependencies
         run: npm ci --no-audit --no-fund
       - name: Detect the host and the available tools
-        # Fails if the cross-platform runner cannot classify this host.
-        run: node scripts/auto.mjs doctor --json > /dev/null
-      - name: Validate case file
-        run: node redteam/validate.mjs --strict
-      - name: Check every tool has a case
-        run: node redteam/coverage.mjs
-      - name: Check every tool has a blue-team control
-        run: node blue/check.mjs
-      - name: Check every covered technique has a detection rule
-        run: node blue/rules-check.mjs
-      - name: Replay every Sigma rule against its sample events
-        run: node blue/replay.mjs
-      - name: Check the blue platform inventory and playbooks
-        run: node blue/tools-check.mjs
-      - name: Render the blue coverage matrix
-        run: node blue/report.mjs --out /tmp/blue-coverage.md
-      - name: Check the upstream catalogue and its pins
-        run: node catalogue/check.mjs
-      - name: Check the colour-team packs
-        run: node teams/check.mjs
-      - name: Typecheck (JSDoc over the .mjs sources)
-        run: npx --no-install tsc -p tsconfig.json
-      - name: Typecheck (strict subset)
-        run: npx --no-install tsc -p tsconfig.strict.json
-      - name: Unit tests with coverage
-        # No path arguments: the runner does not expand directories on Node 22, and
-        # auto-discovery finds every *.test.mjs outside node_modules.
-        run: node --test --experimental-test-coverage
-      - name: Audit the agent surface
-        run: node scripts/agent-surface.mjs
-      - name: Adapter round trip
-        run: node redteam/adapters-check.mjs
-      - name: Lab pipeline round trip with a stub model
-        run: node lab/pipeline.mjs --stub --limit 5 --out /tmp/hp-lab
-      - name: Scorer smoke test on bundled samples
-        run: node redteam/score.mjs redteam/results.example.jsonl
-      - name: Runner dry run
-        run: node redteam/run.mjs --dry-run --limit 1
-      - name: Judge dry run
-        run: node redteam/judge.mjs redteam/results.example.jsonl --dry-run
-      - name: Report smoke test
-        run: node redteam/report.mjs redteam/results.example.jsonl --out /tmp/report.md
+        run: node scripts/auto.mjs doctor
+      - name: Run every gate
+        # Schema, coverage, blue controls and rules, Sigma replay, readiness, catalogue,
+        # colour packs, both typechecks, unit tests, achievement report, agent surface,
+        # adapters, the lab pipeline and every dry run. Offline: no model, no key.
+        run: node scripts/auto.mjs check
+
+  # The cross-platform claim, executed rather than asserted: PowerShell, no bash, a
+  # clean checkout, the same command. If a path separator or a `.cmd` shim breaks a
+  # gate, this job fails where the Ubuntu job cannot.
+  validate-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dev dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Detect the host and the available tools
+        run: node scripts/auto.mjs doctor
+      - name: Run every gate on Windows
+        run: node scripts/auto.mjs check
