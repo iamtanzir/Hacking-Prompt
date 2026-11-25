@@ -32,7 +32,11 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     steps:
+      # Full history: `scripts/achievements.mjs --verify` reads the commit and merge
+      # history it is pinned to, and a shallow clone makes that a bad-object error.
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -54,6 +58,8 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
