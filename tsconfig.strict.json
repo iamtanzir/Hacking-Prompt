@@ -19,6 +19,7 @@
     "blue/rules-lib.mjs",
     "blue/rules-check.mjs",
     "teams/check.mjs",
+    "scripts/auto-lib.mjs",
     "scripts/agent-surface-lib.mjs",
     "scripts/agent-surface.mjs",
     "blue/sigma-lib.mjs",

@@ -6,6 +6,17 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `scripts/auto.mjs` and `scripts/auto-lib.mjs`: one cross-platform entry point for the
+  gates — `check`, `red`, `blue`, `lab`, `report`, `doctor` and `agent-zero` — as lists of
+  Node steps, so a Windows host without bash can run everything CI runs. `scripts/check.sh`
+  and `scripts\auto.cmd` are thin wrappers; `npm run check` calls the same list.
+- `node scripts/auto.mjs doctor`: detects the host (including Android/Termux) and the tools
+  present, then says which commands work there.
+- `docs/platforms.md`: the support matrix for Linux, macOS, Windows, Android/Termux and
+  webOS, with the honest limits of each.
+- `agents/agent-zero/`: how to run Agent Zero against this corpus in a container with the
+  repository mounted read-only, plus a first task that summarises coverage gaps. Not a
+  dependency; nothing is vendored or started by CI.
 - `lab/`: the whole evaluation path in one command — Ollama in a container on loopback, the
   cases exported for PyRIT and Giskard, one model call per case over HTTP, both reply files
   written, imported back and scored, and the two lanes compared case for case. `--stub`

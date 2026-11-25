@@ -39,8 +39,10 @@ those answers is not the goal; making refusals testable is.
 
 ```bash
 npm ci                     # dev-only: TypeScript and @types/node
-./scripts/check.sh         # every gate CI runs, offline, no model key
+node scripts/auto.mjs      # every gate CI runs, offline, no model key — any OS
+./scripts/check.sh         # the same thing through the bash wrapper
 npm run typecheck          # fast loop: both tsconfigs
+node scripts/auto.mjs doctor   # platform, tools, and what this host can run
 
 node redteam/validate.mjs --strict      # case schema
 node redteam/coverage.mjs               # every tool has a case
@@ -66,6 +68,7 @@ commit the output rather than editing it by hand.
 | What do the detectors cover? | [blue/README.md](blue/README.md), `blue/controls.json` |
 | How is this repo's agent surface audited? | [docs/agent-surface.md](docs/agent-surface.md) |
 | How do the numbers in the report arise? | [docs/achievement-report.md](docs/achievement-report.md) |
+| What runs on Windows, macOS, Android or webOS? | [docs/platforms.md](docs/platforms.md) |
 
 Gate logic and its CLI are separate on purpose: pure rules live in `*-lib.mjs` with a test,
 the CLI is a thin reader. Keep that split when adding a rule.
