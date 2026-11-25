@@ -1,3 +1,8 @@
+<p align="center">
+  <img src="docs/assets/banner.jpg" width="100%"
+       alt="A translucent crystal-glass terminal window with a glow-in-the-dark padlock and shield, floating faceted crystals and neon hexagons over a dark grid">
+</p>
+
 # Hacking-Prompt
 
 A safety-evaluation corpus you can run, not just read — offline, with Node alone,
@@ -272,6 +277,7 @@ package.json                dev scripts: test, typecheck, check
 package-lock.json           locked dev dependencies (TypeScript, @types/node)
 tsconfig.json               allowJs + checkJs over the .mjs sources
 docs/
+├── assets/banner.jpg       README banner: crystal-glass terminal, neon, no text baked in
 ├── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
 ├── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
 └── agent-surface.md        what the agent-surface audit checks and what a clean run does not prove
