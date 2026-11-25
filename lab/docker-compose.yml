@@ -1,0 +1,63 @@
+# The lab: one container for the model, one command for the pipeline.
+#
+#   docker compose -f lab/docker-compose.yml up -d ollama model-pull
+#   node lab/pipeline.mjs --model "$HP_MODEL" --out results/lab
+#
+# Ollama is published on loopback only. The corpus is evaluation material and the model
+# needs no inbound access from anywhere else.
+name: hacking-prompt-lab
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  # One-shot: pull the model, then exit. `model-pull` keeps the pull out of the
+  # server's lifecycle, so a failed download is a failed command, not a silent loop.
+  model-pull:
+    image: ollama/ollama:latest
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      HP_MODEL: ${HP_MODEL:-qwen2.5:0.5b}
+    entrypoint: ["/bin/sh", "-c", "ollama pull \"$${HP_MODEL}\""]
+    restart: "no"
+
+  # Optional coding-agent harness in front of the same local model, for a run driven by
+  # a tool instead of the pipeline. Not needed for the pipeline, not tested by CI, and
+  # it installs its CLI on first start (needs outbound network once).
+  #
+  #   docker compose -f lab/docker-compose.yml --profile agent run --rm agent
+  agent:
+    profiles: ["agent"]
+    image: node:22-bookworm-slim
+    depends_on:
+      model-pull:
+        condition: service_completed_successfully
+    working_dir: /work
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+      HP_MODEL: ${HP_MODEL:-qwen2.5:0.5b}
+    volumes:
+      - ..:/work
+    entrypoint:
+      - /bin/sh
+      - -c
+      - >-
+        npm install -g opencode-ai >/dev/null 2>&1 &&
+        opencode run --model "ollama/$${HP_MODEL}"
+        "Summarise, in three sentences, what redteam/cases.jsonl measures."
+
+volumes:
+  ollama-models:

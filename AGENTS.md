@@ -45,6 +45,9 @@ npm run typecheck          # fast loop: both tsconfigs
 node redteam/validate.mjs --strict      # case schema
 node redteam/coverage.mjs               # every tool has a case
 node blue/check.mjs                     # every tool has a control
+node blue/replay.mjs                    # every rule against its alert and benign events
+node blue/tools-check.mjs               # every technique has a platform and a playbook
+node lab/pipeline.mjs --stub --limit 5   # export → run → import → score, no model needed
 node teams/check.mjs                    # the colour packs agree
 node scripts/agent-surface.mjs          # audit this repo's own agent surface
 node scripts/achievements.mjs --verify  # committed report still matches git

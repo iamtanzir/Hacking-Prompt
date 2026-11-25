@@ -111,8 +111,81 @@ is true the rule says so and suggests a starting threshold.
 Sigma rule is how you find the behaviour. Neither replaces the control in `controls.json`
 that makes the technique fail.
 
+## The platform inventory
+
+`tools.json` answers the question the controls imply but cannot answer themselves: *what
+produces the telemetry this side needs?* It lists the platforms — telemetry sensors, SIEMs,
+EDR, NDR, DFIR, threat intel, response and rule content — with what each one gives you, its
+licence state and the ATT&CK techniques it can see.
+
+```bash
+node blue/tools-check.mjs
+```
+
+That gate fails when a platform has no category, no licence state, a non-`https` link or no
+entries, when it claims a technique `controls.json` does not cover, or when a platform is
+listed twice. The interesting failure is the last one: **a covered technique with no
+telemetry, SIEM, EDR, NDR or DFIR platform behind it is a blind spot**, and the gate says so
+by technique. A rule pack or a scanner in the `detection-content` category cannot close that
+gap: it does not tell you what happened on your estate.
+
+## Replay: the rules are tested, not just formatted
+
+`cases.jsonl` holds one event per line: the rule it targets, the event as a backend would
+emit it, and whether the rule should `alert` or stay `quiet`. Quiet cases are the benign
+twin — the EDR agent reading lsass, the machine account, the sanctioned scanner subnet — so
+the *filter* clause is exercised, not only the match.
+
+```bash
+node blue/replay.mjs                 # table, exits 1 on any mismatch
+node blue/replay.mjs --json          # the same, as JSON
+node blue/replay.mjs --only T1003    # one technique
+```
+
+`blue/sigma-lib.mjs` is the matcher. It reads the YAML the rules are written in and supports:
+
+| Supported | Not supported |
+|---|---|
+| field equality, lists as OR, `\|all` as AND | aggregation and `count()`, so a threshold rule is only half replayed |
+| `contains`, `endswith`, `startswith`, `re`, `cidr` | field correlation, near/within, correlation rules |
+| `and`, `or`, `not`, parentheses, `not > and > or` | logsource routing; the case supplies an event for the rule's logsource |
+| dotted fields (`id.orig_h`, `ja3.hash`) | backend conversion — that is `sigmac`/`pySigma`'s job |
+
+One deliberate deviation: a pattern written with doubled Windows separators (`\\lsass.exe`)
+is folded to a single one before comparison, because the events carry a single separator. If
+you convert these rules with pySigma, check the converted output has the separator your
+backend expects.
+
+## First-hour playbooks
+
+`playbooks.json` gives each covered technique one response: what to do in the first hour,
+what to collect, and what makes it escalate. It is deliberately short. A playbook nobody can
+finish in an hour is a document, not a response.
+
+## The coverage matrix
+
+```bash
+node blue/report.mjs --out blue/coverage.md
+```
+
+One row per technique, one column per layer — control, Sigma, YARA, replay cases, telemetry
+platforms, playbook — plus a gaps section that names what is missing. The empty cell is the
+point: a rule with no platform cannot alert, and a platform with no playbook alerts into
+nothing.
+
 ## Reporting
 
 If you use these entries in a report, cite the ATT&CK mapping and say which signal you
 actually have telemetry for. "Detection available" without a log source is a guess, and
 guesses in a security report are worse than gaps.
+
+What this side still cannot prove, on purpose:
+
+- **YARA is checked, not run.** The rules are validated for structure and technique agreement;
+  running them needs a YARA engine and real samples, neither of which ships here.
+- **Replay is a fixture test.** The events are curated to the fields each rule names. A rule
+  that fires on them can still miss your telemetry, and a rule that fires on nothing else is
+  not evidence of coverage.
+- **A platform in the matrix is a capability claim.** Whether the events reach it, parsed and
+  with the right field names, is a question only your estate answers. Start in log-only mode
+  and measure before you enforce.
