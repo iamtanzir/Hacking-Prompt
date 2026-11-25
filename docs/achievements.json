@@ -1,18 +1,42 @@
 {
   "schema": "hacking-prompt/achievements@1",
-  "commit": "659dc27d3876598aac819b34d39d7c9fd8b224e8",
+  "commit": "960569c0660962533b56b82287e3e3f51b30bc3d",
   "branch": "main",
   "firstDate": "2026-11-20",
-  "lastDate": "2026-11-24",
+  "lastDate": "2026-11-25",
   "totals": {
-    "commits": 34,
+    "commits": 39,
     "contributors": 2,
-    "files": 105,
-    "added": 19792,
-    "removed": 508,
-    "pullRequests": 22
+    "files": 173,
+    "added": 25995,
+    "removed": 673,
+    "pullRequests": 26
   },
   "pullRequests": [
+    {
+      "number": 26,
+      "subject": "feat: run every gate from one cross-platform entry point",
+      "hash": "960569c0660962533b56b82287e3e3f51b30bc3d",
+      "date": "2026-11-25"
+    },
+    {
+      "number": 25,
+      "subject": "feat: run the eval path in a local lab and give blue team the same layers",
+      "hash": "6f6a7855d79ba2d84739da9ea444ed5959e3c14c",
+      "date": "2026-11-25"
+    },
+    {
+      "number": 24,
+      "subject": "feat: make the four upstream projects a checked catalogue layer",
+      "hash": "d30431cf3d1b18b454e5ed199462782a6ec77e2e",
+      "date": "2026-11-24"
+    },
+    {
+      "number": 23,
+      "subject": "feat: add Sigma and YARA rules for every blue-team technique (#23)",
+      "hash": "bd74afb4d90ba13e7857f54e6ba3fa311a18be9b",
+      "date": "2026-11-24"
+    },
     {
       "number": 22,
       "subject": "feat: add PyRIT and Giskard adapters for the case file",
@@ -149,17 +173,31 @@
   "areas": [
     {
       "area": "(root)",
-      "commits": 29,
+      "commits": 34,
       "files": 12,
-      "added": 10030,
-      "removed": 137
+      "added": 11249,
+      "removed": 170
     },
     {
       "area": "portable",
-      "commits": 1,
+      "commits": 2,
       "files": 31,
-      "added": 3533,
-      "removed": 0
+      "added": 3642,
+      "removed": 2
+    },
+    {
+      "area": "scripts",
+      "commits": 16,
+      "files": 9,
+      "added": 2620,
+      "removed": 87
+    },
+    {
+      "area": ".github",
+      "commits": 18,
+      "files": 4,
+      "added": 2514,
+      "removed": 97
     },
     {
       "area": "redteam",
@@ -169,32 +207,32 @@
       "removed": 123
     },
     {
-      "area": "scripts",
-      "commits": 12,
-      "files": 5,
-      "added": 1401,
-      "removed": 54
-    },
-    {
-      "area": ".github",
-      "commits": 14,
-      "files": 4,
-      "added": 1295,
-      "removed": 64
+      "area": "blue",
+      "commits": 6,
+      "files": 54,
+      "added": 1381,
+      "removed": 68
     },
     {
       "area": "docs",
-      "commits": 6,
-      "files": 5,
-      "added": 719,
-      "removed": 60
+      "commits": 8,
+      "files": 6,
+      "added": 1279,
+      "removed": 89
     },
     {
-      "area": "blue",
-      "commits": 4,
+      "area": "lab",
+      "commits": 1,
       "files": 6,
-      "added": 438,
-      "removed": 57
+      "added": 550,
+      "removed": 2
+    },
+    {
+      "area": "agents",
+      "commits": 1,
+      "files": 2,
+      "added": 167,
+      "removed": 20
     },
     {
       "area": "teams",
@@ -230,6 +268,20 @@
       "files": 3,
       "added": 148,
       "removed": 4
+    },
+    {
+      "area": "{portable",
+      "commits": 1,
+      "files": 3,
+      "added": 109,
+      "removed": 2
+    },
+    {
+      "area": "catalogue",
+      "commits": 1,
+      "files": 4,
+      "added": 109,
+      "removed": 2
     }
   ],
   "standouts": [
@@ -241,10 +293,31 @@
       "removed": 0
     },
     {
+      "hash": "6f6a7855d79ba2d84739da9ea444ed5959e3c14c",
+      "subject": "feat: run the eval path in a local lab and give blue team the same layers (#25)",
+      "files": 26,
+      "added": 2748,
+      "removed": 8
+    },
+    {
+      "hash": "bd74afb4d90ba13e7857f54e6ba3fa311a18be9b",
+      "subject": "feat: add Sigma and YARA rules for every blue-team technique (#23) (#23)",
+      "files": 45,
+      "added": 1967,
+      "removed": 44
+    },
+    {
       "hash": "68ba3827bd81aa472adcc0e54a0dfa9192da1305",
       "subject": "Update print statement from 'Hello' to 'Goodbye' 2",
-      "files": 2,
-      "added": 3910,
+      "files": 1,
+      "added": 1955,
+      "removed": 0
+    },
+    {
+      "hash": "f8c45fdf3e45349da757338550d5f4088b98e2b4",
+      "subject": "Update print statement from 'Hello' to 'Goodbye'",
+      "files": 1,
+      "added": 1955,
       "removed": 0
     },
     {
@@ -262,32 +335,11 @@
       "removed": 1
     },
     {
-      "hash": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
-      "subject": "feat: audit the files an agent harness loads (#20)",
-      "files": 13,
-      "added": 843,
-      "removed": 3
-    },
-    {
-      "hash": "bcfca8dd9045c1d52df61b41aff08de7ede6a357",
-      "subject": "feat: validate cases, replay escalation and cross-check scoring",
-      "files": 9,
-      "added": 728,
-      "removed": 110
-    },
-    {
-      "hash": "95a77fc783f00a3e449da43bb6da86279fea9cb4",
-      "subject": "refactor: split gate rules into pure modules and test them (#5)",
-      "files": 13,
-      "added": 590,
-      "removed": 228
-    },
-    {
-      "hash": "f3d8352ea894ab0a2e55176fc74b3d5b5616d4f3",
-      "subject": "Add a git-verifiable achievement report (#19)",
-      "files": 5,
-      "added": 785,
-      "removed": 1
+      "hash": "960569c0660962533b56b82287e3e3f51b30bc3d",
+      "subject": "feat: run every gate from one cross-platform entry point (#26)",
+      "files": 14,
+      "added": 833,
+      "removed": 100
     }
   ]
 }

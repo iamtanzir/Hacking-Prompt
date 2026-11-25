@@ -79,6 +79,12 @@ versions are repository milestones rather than published packages.
   missing its condition fails the build. Wired into `scripts/check.sh` and CI.
 
 ### Changed
+- CI runs one command per job: `node scripts/auto.mjs check`. The per-gate YAML steps are gone,
+  so a gate can no longer exist in the workflow and not in the plan (or the other way round).
+- A `validate-windows` job runs the same command on `windows-latest` under PowerShell, so the
+  cross-platform claim is executed instead of asserted.
+- `.gitattributes` normalises line endings to LF for every checkout (CRLF for `*.cmd`, `*.bat`,
+  `*.ps1`), so file-reading gates behave the same on all three hosts.
 - CI installs dev dependencies and runs both typecheck configs before the tests.
 - CI runs on every pull request; the path filter is kept on `push` only, so a required
   status check can never be skipped for a PR that touches config or docs.

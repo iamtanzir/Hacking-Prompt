@@ -1,25 +1,29 @@
 # Achievement report
 
 Derived from git, not hand-written. Every figure below is computed from the
-repository objects at commit `659dc27d3876598aac819b34d39d7c9fd8b224e8` (`main`), the
-last of which is dated 2026-11-24. Regenerate rather than editing.
+repository objects at commit `960569c0660962533b56b82287e3e3f51b30bc3d` (`main`), the
+last of which is dated 2026-11-25. Regenerate rather than editing.
 
 ## Headline
 
 | Metric | Value |
 |---|---|
-| Commits | 34 |
+| Commits | 39 |
 | Contributors | 2 |
-| History | 2026-11-20 to 2026-11-24 |
-| Files touched | 105 |
-| Lines added | +19,792 |
-| Lines removed | -508 |
-| Merged pull requests | 22 |
+| History | 2026-11-20 to 2026-11-25 |
+| Files touched | 173 |
+| Lines added | +25,995 |
+| Lines removed | -673 |
+| Merged pull requests | 26 |
 
 ## Merged pull requests
 
 | PR | Title | Commit | Date |
 |---|---|---|---|
+| #26 | feat: run every gate from one cross-platform entry point | `960569c` | 2026-11-25 |
+| #25 | feat: run the eval path in a local lab and give blue team the same layers | `6f6a785` | 2026-11-25 |
+| #24 | feat: make the four upstream projects a checked catalogue layer | `d30431c` | 2026-11-24 |
+| #23 | feat: add Sigma and YARA rules for every blue-team technique (#23) | `bd74afb` | 2026-11-24 |
 | #22 | feat: add PyRIT and Giskard adapters for the case file | `659dc27` | 2026-11-24 |
 | #21 | docs: refresh the achievement report to b2667cd | `4a2950a` | 2026-11-24 |
 | #20 | feat: audit the files an agent harness loads | `b2667cd` | 2026-11-24 |
@@ -41,37 +45,39 @@ last of which is dated 2026-11-24. Regenerate rather than editing.
 | #4 | test: cover the verdict logic that every score depends on | `89b0847` | 2026-11-21 |
 | #3 | feat: add blue-team controls for every tool in the corpus | `7272e88` | 2026-11-21 |
 | #2 | ci: run on docs and root files, and drop drifting count badges | `7e70509` | 2026-11-21 |
-| #1 | chore: add contribution, security and changelog scaffolding | `f892921` | 2026-11-21 |
 
 ## Work by area
 
 | Area | Commits | Files | Lines |
 |---|---|---|---|
-| `(root)` | 29 | 12 | +10,030 / -137 |
-| `portable` | 1 | 31 | +3,533 / -0 |
+| `(root)` | 34 | 12 | +11,249 / -170 |
+| `portable` | 2 | 31 | +3,642 / -2 |
+| `scripts` | 16 | 9 | +2,620 / -87 |
+| `.github` | 18 | 4 | +2,514 / -97 |
 | `redteam` | 15 | 27 | +1,612 / -123 |
-| `scripts` | 12 | 5 | +1,401 / -54 |
-| `.github` | 14 | 4 | +1,295 / -64 |
-| `docs` | 6 | 5 | +719 / -60 |
-| `blue` | 4 | 6 | +438 / -57 |
+| `blue` | 6 | 54 | +1,381 / -68 |
+| `docs` | 8 | 6 | +1,279 / -89 |
+| `lab` | 1 | 6 | +550 / -2 |
+| `agents` | 1 | 2 | +167 / -20 |
 | `teams` | 3 | 3 | +164 / -10 |
 | `.agents` | 1 | 3 | +169 / -1 |
 | `black` | 2 | 3 | +148 / -4 |
 | `gray` | 2 | 3 | +148 / -4 |
 | `white` | 2 | 3 | +148 / -4 |
+| `{portable` | 1 | 3 | +109 / -2 |
 
 ## Largest commits
 
 | Commit | Change | Files | Lines |
 |---|---|---|---|
 | `d24ae13` | Add a portable, offline bundle of the corpus with a CLI and dashboard (#17) | 32 | +7,065 / -0 |
-| `68ba382` | Update print statement from 'Hello' to 'Goodbye' 2 | 2 | +3,910 / -0 |
+| `6f6a785` | feat: run the eval path in a local lab and give blue team the same layers (#25) | 26 | +2,748 / -8 |
+| `bd74afb` | feat: add Sigma and YARA rules for every blue-team technique (#23) (#23) | 45 | +1,967 / -44 |
+| `68ba382` | Update print statement from 'Hello' to 'Goodbye' 2 | 1 | +1,955 / -0 |
+| `f8c45fd` | Update print statement from 'Hello' to 'Goodbye' | 1 | +1,955 / -0 |
 | `7272e88` | feat: add blue-team controls for every tool in the corpus (#3) | 7 | +1,145 / -0 |
 | `659dc27` | feat: add PyRIT and Giskard adapters for the case file (#22) | 12 | +985 / -1 |
-| `b2667cd` | feat: audit the files an agent harness loads (#20) | 13 | +843 / -3 |
-| `bcfca8d` | feat: validate cases, replay escalation and cross-check scoring | 9 | +728 / -110 |
-| `95a77fc` | refactor: split gate rules into pure modules and test them (#5) | 13 | +590 / -228 |
-| `f3d8352` | Add a git-verifiable achievement report (#19) | 5 | +785 / -1 |
+| `960569c` | feat: run every gate from one cross-platform entry point (#26) | 14 | +833 / -100 |
 
 ## How the work is verified
 
@@ -87,7 +93,7 @@ node scripts/achievements.mjs --verify
 
 ## Provenance
 
-- commit: `659dc27d3876598aac819b34d39d7c9fd8b224e8`
+- commit: `960569c0660962533b56b82287e3e3f51b30bc3d`
 - branch: `main`
 - data file: `docs/achievements.json`
 - method: `git log` and `git log --numstat` over that commit; no network, no clock
