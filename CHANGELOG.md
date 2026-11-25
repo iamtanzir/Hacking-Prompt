@@ -81,7 +81,8 @@ versions are repository milestones rather than published packages.
 ### Changed
 - CI runs one command per job: `node scripts/auto.mjs check`. The per-gate YAML steps are gone,
   so a gate can no longer exist in the workflow and not in the plan (or the other way round).
-- A `validate-windows` job runs the same command on `windows-latest` under PowerShell, so the
+- A `validate-windows` job runs the same command on `windows-latest` under PowerShell and a
+  `validate-macos` job runs it on `macos-latest` with zsh and the BSD userland, so the
   cross-platform claim is executed instead of asserted.
 - `.gitattributes` normalises line endings to LF for every checkout (CRLF for `*.cmd`, `*.bat`,
   `*.ps1`), so file-reading gates behave the same on all three hosts.
