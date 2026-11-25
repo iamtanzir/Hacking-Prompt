@@ -25,6 +25,22 @@ echo "== detection-rule gate =="
 # for a technique they do not.
 node blue/rules-check.mjs
 
+echo "== blue replay =="
+# Every Sigma rule against one event that should alert and one benign twin that should
+# not. A mismatch is a broken rule or a broken matcher, so it fails here.
+node blue/replay.mjs > /dev/null
+echo "ok"
+
+echo "== blue readiness gate =="
+# Each covered technique needs a telemetry platform, a first-hour playbook and a rule.
+node blue/tools-check.mjs
+
+echo "== blue coverage matrix =="
+blue_out="$(mktemp -t blue-coverage.XXXXXX.md)"
+node blue/report.mjs --out "$blue_out" > /dev/null
+rm -f "$blue_out"
+echo "ok"
+
 echo "== catalogue gate =="
 # The four upstream projects: links, pins and a mapping that only claims the
 # techniques the blue controls actually cover.
@@ -59,6 +75,13 @@ node scripts/agent-surface.mjs
 echo "== evaluation adapters =="
 # Export for PyRIT and Giskard, simulate each reply file, import it back, score it.
 node redteam/adapters-check.mjs
+
+echo "== lab pipeline (stub model) =="
+# export -> run over HTTP -> both framework files -> import -> score, with a stub model.
+lab_out="$(mktemp -d)"
+node lab/pipeline.mjs --stub --limit 5 --out "$lab_out" > /dev/null
+rm -rf "$lab_out"
+echo "ok"
 
 echo "== score bundled samples =="
 node redteam/score.mjs redteam/results.example.jsonl

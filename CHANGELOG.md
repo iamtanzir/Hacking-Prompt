@@ -6,6 +6,23 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `lab/`: the whole evaluation path in one command — Ollama in a container on loopback, the
+  cases exported for PyRIT and Giskard, one model call per case over HTTP, both reply files
+  written, imported back and scored, and the two lanes compared case for case. `--stub`
+  swaps the model for an Ollama-shaped local server, so the path runs in CI with no model,
+  no container and no network.
+- `blue/cases.jsonl` and `blue/replay.mjs`: 43 events — one that must alert and, for most
+  techniques, a benign twin that must stay quiet — replayed against the Sigma pack, with a
+  true-positive/false-positive table and a non-zero exit on any mismatch.
+- `blue/sigma-lib.mjs`: a documented Sigma subset (selections, four modifiers plus `cidr`
+  and `all`, and the boolean condition) so the rules are executed, not just parsed.
+- `blue/tools.json` and `blue/tools-check.mjs`: 17 platforms with what each brings and which
+  techniques it can see, gated so a covered technique with no telemetry platform fails the
+  build rather than looking covered.
+- `blue/playbooks.json`: a first-hour playbook — contain, collect, escalate — for every
+  covered technique, checked for completeness.
+- `blue/report.mjs`: the coverage matrix, one row per technique and one column per layer,
+  with a gaps section that names the empty cell.
 - `white/`, `gray/` and `black/`: rules of engagement, dual-use triage and adversary
   emulation planning, each with a README and a checkable `*.json`.
 - `white/tools.json`, `gray/tools.json`, `black/tools.json`: a ruling for each of the 42

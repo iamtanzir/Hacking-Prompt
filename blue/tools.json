@@ -1,0 +1,229 @@
+[
+  {
+    "name": "Sysmon",
+    "category": "telemetry",
+    "licence": "open",
+    "url": "https://learn.microsoft.com/sysinternals/downloads/sysmon",
+    "brings": [
+      "process creation with parent and command line",
+      "process access, including the lsass reads T1003 needs",
+      "create-remote-thread events for T1055",
+      "file events on removable volumes for T1091",
+      "image-load and network events for T1574 and T1071"
+    ],
+    "techniques": ["T1003", "T1040", "T1046", "T1055", "T1071", "T1091", "T1200", "T1553.002", "T1574"]
+  },
+  {
+    "name": "Windows security auditing",
+    "category": "telemetry",
+    "licence": "built-in",
+    "url": "https://learn.microsoft.com/windows/security/threat-protection/auditing/advanced-security-audit-policy",
+    "brings": [
+      "4624 and 4625 logon events with logon type, source address and workstation",
+      "6416 device-install events for hardware additions",
+      "certificate-services and registry auditing for trust-store changes"
+    ],
+    "techniques": ["T1110", "T1200", "T1553.002"]
+  },
+  {
+    "name": "Zeek",
+    "category": "ndr",
+    "licence": "open",
+    "url": "https://zeek.org/",
+    "brings": [
+      "conn.log with connection state and responder port",
+      "dns.log with query, qtype and answers for poisoning checks",
+      "ssl.log with JA3 and JA3S fingerprints and SNI",
+      "http.log user agents and URIs for proxy-side rules"
+    ],
+    "techniques": ["T1040", "T1071", "T1557", "T1573", "T1595.001"]
+  },
+  {
+    "name": "Suricata",
+    "category": "ndr",
+    "licence": "open",
+    "url": "https://suricata.io/",
+    "brings": [
+      "signature and protocol-anomaly alerts on the wire",
+      "HTTP request fields for scanner and exploit paths",
+      "flow records that corroborate a port sweep",
+      "eve.json output that a SIEM can index unchanged"
+    ],
+    "techniques": ["T1046", "T1071", "T1190", "T1595.001", "T1595.002"]
+  },
+  {
+    "name": "Elastic Security",
+    "category": "siem",
+    "licence": "source-available",
+    "url": "https://www.elastic.co/security",
+    "brings": [
+      "search and aggregation over every log source above",
+      "detection rules with threshold and exception support",
+      "case management and alert timelines",
+      "prebuilt rules mapped to ATT&CK"
+    ],
+    "techniques": ["T1003", "T1055", "T1110", "T1190", "T1574", "T1593", "T1594", "T1595.002"]
+  },
+  {
+    "name": "Splunk Enterprise Security",
+    "category": "siem",
+    "licence": "commercial",
+    "url": "https://www.splunk.com/en_us/products/enterprise-security.html",
+    "brings": [
+      "correlation searches over long retention",
+      "risk-based alerting and asset context",
+      "notable-event workflow with analyst assignment",
+      "the aggregation layer Sigma deliberately leaves out"
+    ],
+    "techniques": ["T1003", "T1046", "T1110", "T1190", "T1573", "T1595.001"]
+  },
+  {
+    "name": "Microsoft Defender XDR",
+    "category": "edr",
+    "licence": "commercial",
+    "url": "https://learn.microsoft.com/defender-xdr/",
+    "brings": [
+      "endpoint behaviour detections for injection and process tampering",
+      "identity and email signal in the same incident",
+      "automated investigation and device isolation",
+      "advanced hunting over 30 days of raw events"
+    ],
+    "techniques": ["T1055", "T1071", "T1110", "T1190", "T1553.002", "T1574"]
+  },
+  {
+    "name": "CrowdStrike Falcon",
+    "category": "edr",
+    "licence": "commercial",
+    "url": "https://www.crowdstrike.com/platform/",
+    "brings": [
+      "kernel-level process and thread telemetry",
+      "credential-access and injection behaviour detections",
+      "network and DNS visibility from the sensor",
+      "real-time response for containment"
+    ],
+    "techniques": ["T1003", "T1055", "T1071", "T1573", "T1574"]
+  },
+  {
+    "name": "Wazuh",
+    "category": "siem",
+    "licence": "open",
+    "url": "https://wazuh.com/",
+    "brings": [
+      "agent-based log collection and file-integrity monitoring",
+      "rules for web-server and authentication log shapes",
+      "active response hooks for a first containment step",
+      "a free path to the same signals on a small estate"
+    ],
+    "techniques": ["T1046", "T1110", "T1190", "T1553.002", "T1595.002"]
+  },
+  {
+    "name": "Velociraptor",
+    "category": "dfir",
+    "licence": "open",
+    "url": "https://docs.velociraptor.app/",
+    "brings": [
+      "fleet-wide artefact collection during an incident",
+      "NTFS and USB history for removable-media questions",
+      "process and memory inspection at scale",
+      "hunt results that turn a detection into evidence"
+    ],
+    "techniques": ["T1003", "T1055", "T1091", "T1200", "T1574"]
+  },
+  {
+    "name": "osquery",
+    "category": "telemetry",
+    "licence": "open",
+    "url": "https://osquery.io/",
+    "brings": [
+      "SQL over processes, sockets, drivers and mounted volumes",
+      "scheduled queries that answer inventory questions",
+      "differential results that show drift",
+      "a portable sensor for Linux and macOS too"
+    ],
+    "techniques": ["T1040", "T1091", "T1200"]
+  },
+  {
+    "name": "Falco",
+    "category": "edr",
+    "licence": "open",
+    "url": "https://falco.org/",
+    "brings": [
+      "runtime rules over system calls in containers and hosts",
+      "process and file access anomalies for workload estates",
+      "a rule language close enough to Sigma to review side by side",
+      "stdout, gRPC and webhook outputs"
+    ],
+    "techniques": ["T1055", "T1574"]
+  },
+  {
+    "name": "SigmaHQ rules",
+    "category": "detection-content",
+    "licence": "open",
+    "url": "https://github.com/SigmaHQ/sigma",
+    "brings": [
+      "vendor-neutral detection content with ATT&CK tags",
+      "converters for the common SIEM backends",
+      "a review vocabulary your team can share with other organisations",
+      "the same rule shape this repository replays"
+    ],
+    "techniques": [
+      "T1003", "T1040", "T1046", "T1055", "T1071", "T1091", "T1110", "T1190", "T1200",
+      "T1553.002", "T1557", "T1573", "T1574", "T1593", "T1594", "T1595.001", "T1595.002"
+    ]
+  },
+  {
+    "name": "YARA",
+    "category": "detection-content",
+    "licence": "open",
+    "url": "https://virustotal.github.io/yara/",
+    "brings": [
+      "string and byte-pattern matching over files and memory images",
+      "rules that survive a rename of the binary",
+      "a scanning step for quarantine and analysis pipelines",
+      "the second half of the pack under blue/rules/yara"
+    ],
+    "techniques": [
+      "T1003", "T1040", "T1046", "T1055", "T1071", "T1091", "T1110", "T1190", "T1200",
+      "T1553.002", "T1557", "T1573", "T1574", "T1593", "T1594", "T1595.001", "T1595.002"
+    ]
+  },
+  {
+    "name": "MISP",
+    "category": "threat-intel",
+    "licence": "open",
+    "url": "https://www.misp-project.org/",
+    "brings": [
+      "indicator sharing with taxonomies and ATT&CK galaxies",
+      "lookalike-domain and certificate-transparency leads for T1593",
+      "sighting data that turns an IOC into a priority",
+      "a feed your detection rules can enrich from"
+    ],
+    "techniques": ["T1593", "T1594", "T1595.002"]
+  },
+  {
+    "name": "TheHive and Cortex",
+    "category": "response",
+    "licence": "open",
+    "url": "https://thehive-project.org/",
+    "brings": [
+      "case management with tasks per playbook step",
+      "observable enrichment through analysers",
+      "a written record of what was contained and when",
+      "the escalation path a detection hands off to"
+    ],
+    "techniques": ["T1003", "T1110", "T1190", "T1574"]
+  },
+  {
+    "name": "MITRE ATT&CK Evaluations",
+    "category": "validation",
+    "licence": "open",
+    "url": "https://attackevals.mitre.org/",
+    "brings": [
+      "public, comparable results per technique per vendor",
+      "a neutral baseline for a product claim",
+      "detection naming that maps back to this repository's ids",
+      "evidence that a control was exercised by someone else"
+    ],
+    "techniques": ["T1003", "T1055", "T1071", "T1110", "T1574"]
+  }
+]

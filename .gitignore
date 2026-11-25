@@ -6,6 +6,8 @@ results/
 # Local environment
 .env
 .env.*
+# …but the documented template is part of the repo: it holds names, never values.
+!lab/.env.example
 node_modules/
 package-lock.json.bak
 

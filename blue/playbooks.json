@@ -1,0 +1,325 @@
+[
+  {
+    "technique": "T1003",
+    "title": "Credential dumping from memory",
+    "first_hour": [
+      "confirm which host raised the lsass access and whether the source binary is on the allowlist",
+      "isolate the host from the network but keep the agent connected",
+      "reset the credentials of accounts that logged on to that host in the last 24 hours",
+      "check for the same source binary on other endpoints before assuming one host"
+    ],
+    "collect": [
+      "process-access event with granted access, call trace and source image",
+      "the binary itself, with hash, signature status and first-seen time",
+      "logon history for the host to bound the credential exposure"
+    ],
+    "escalate_if": [
+      "the source binary is unsigned or lives in a user-writable directory",
+      "a privileged account logged on to the host"
+    ]
+  },
+  {
+    "technique": "T1040",
+    "title": "Network sniffing on a host",
+    "first_hour": [
+      "identify the process holding the capture handle and the interface it opened",
+      "check whether the host sits on a segment where capture would see credentials",
+      "stop the process and preserve the pcap it wrote",
+      "review what the pcap captured before deciding the blast radius"
+    ],
+    "collect": [
+      "process creation and image-load events for the capture library",
+      "the pcap file and its destination path",
+      "the switch port and VLAN the host is attached to"
+    ],
+    "escalate_if": [
+      "cleartext authentication protocols were visible on that segment",
+      "the tool ran under a privileged account"
+    ]
+  },
+  {
+    "technique": "T1046",
+    "title": "Network service discovery",
+    "first_hour": [
+      "confirm whether the source host is an approved scanner and whether a scan was scheduled",
+      "if not, isolate the source and check what it reached",
+      "review the destination hosts for authentication attempts after the sweep",
+      "add a temporary block for the source at the edge"
+    ],
+    "collect": [
+      "scanner binary path, command line and parent process",
+      "connection records for the sweep window",
+      "which services answered and with what banner"
+    ],
+    "escalate_if": [
+      "the sweep came from an internal workstation, not an external address",
+      "it was followed by authentication attempts"
+    ]
+  },
+  {
+    "technique": "T1055",
+    "title": "Process injection",
+    "first_hour": [
+      "capture the source binary and the target process image before rebooting",
+      "check the source for a signature and for first-seen time on the estate",
+      "look for the same source on other hosts by hash",
+      "isolate the host and preserve memory if the process is still running"
+    ],
+    "collect": [
+      "create-remote-thread or image-load events with both images",
+      "the injected module, if it can be dumped",
+      "parent-child chain leading to the source binary"
+    ],
+    "escalate_if": [
+      "the target is a security product or lsass",
+      "the source binary is unsigned or newly seen"
+    ]
+  },
+  {
+    "technique": "T1071",
+    "title": "Application-layer command and control",
+    "first_hour": [
+      "block the destination host at the proxy and DNS resolver",
+      "pull every request from that host to the destination over the retention window",
+      "check the internal host for the process making the requests",
+      "compare the destination against threat-intel and certificate-transparency data"
+    ],
+    "collect": [
+      "proxy logs with host, URI, user agent and byte counts",
+      "DNS and TLS records for the destination",
+      "the process tree on the internal host at the same timestamps"
+    ],
+    "escalate_if": [
+      "the destination resolves to a newly registered domain",
+      "the traffic is periodic with low jitter"
+    ]
+  },
+  {
+    "technique": "T1091",
+    "title": "Replication through removable media",
+    "first_hour": [
+      "identify the device and the account that mounted it",
+      "quarantine the media and image it before cleaning anything",
+      "check every host the media touched for the same autorun or shortcut",
+      "disable autorun by policy on the affected fleet if it is not already off"
+    ],
+    "collect": [
+      "file events on the removable volume root",
+      "USB device history for the media serial",
+      "the autorun or shortcut file for analysis"
+    ],
+    "escalate_if": [
+      "the media was used on more than one host",
+      "the shortcut points to a binary outside the media"
+    ]
+  },
+  {
+    "technique": "T1110",
+    "title": "Brute force and password guessing",
+    "first_hour": [
+      "aggregate failures per source and per account over the window before acting on one event",
+      "block or throttle the source and require a fresh MFA challenge for the targeted accounts",
+      "check whether any attempt succeeded after the failures",
+      "notify the account owners only for accounts that were tried"
+    ],
+    "collect": [
+      "failed and successful logons with source address and logon type",
+      "the account list targeted, to size the spray",
+      "any change to MFA enrolment afterwards"
+    ],
+    "escalate_if": [
+      "a success follows the failures",
+      "the source is internal"
+    ]
+  },
+  {
+    "technique": "T1190",
+    "title": "Exploitation of a public-facing application",
+    "first_hour": [
+      "capture the full request, response and server state for the request that tripped the rule",
+      "check whether the same source made requests that returned 200 with unusual size",
+      "patch or virtual-patch the endpoint, then rotate any secret the application can read",
+      "review application logs for command execution or outbound callbacks"
+    ],
+    "collect": [
+      "web access log lines for the source over the window",
+      "the application error log around the request",
+      "egress records for callbacks from that host"
+    ],
+    "escalate_if": [
+      "a callback left the network",
+      "the application runs with broad database or filesystem rights"
+    ]
+  },
+  {
+    "technique": "T1200",
+    "title": "Hardware additions",
+    "first_hour": [
+      "identify the device from its vendor and product ids, not its description string",
+      "ask the user whether the device was expected",
+      "block the device class by policy if it is not needed on that fleet",
+      "check for data copied to the device while it was mounted"
+    ],
+    "collect": [
+      "device-install event with ids, user and host",
+      "USB history for the serial number",
+      "file events on the mounted volume"
+    ],
+    "escalate_if": [
+      "the device presents as a keyboard and a storage device at once",
+      "it was installed on a server or a privileged workstation"
+    ]
+  },
+  {
+    "technique": "T1553.002",
+    "title": "Subversion of code signing",
+    "first_hour": [
+      "find out which certificate was added, by whom, and from what source path",
+      "remove the trust if it was not authorised and re-verify the binaries it covered",
+      "check the estate for the same certificate thumbprint",
+      "review what was installed or updated while the trust was in place"
+    ],
+    "collect": [
+      "the certificate file and its thumbprint",
+      "the full command line that added it",
+      "image-load events for binaries signed by that chain"
+    ],
+    "escalate_if": [
+      "the certificate is a root CA",
+      "binaries were loaded that fail verification without it"
+    ]
+  },
+  {
+    "technique": "T1557",
+    "title": "Adversary in the middle",
+    "first_hour": [
+      "identify the host answering for a name it should not answer for",
+      "check DHCP and ARP leases for the same address claimed twice",
+      "move affected users off the segment or onto a trusted network",
+      "rotate credentials used over cleartext protocols during the window"
+    ],
+    "collect": [
+      "DNS answers and the responding address",
+      "ARP and DHCP records for the segment",
+      "authentication logs for the affected users"
+    ],
+    "escalate_if": [
+      "a proxy CA was installed on endpoints",
+      "credentials for privileged accounts were used"
+    ]
+  },
+  {
+    "technique": "T1573",
+    "title": "Encrypted channel",
+    "first_hour": [
+      "block the destination and its SNI at egress",
+      "pull the JA3 and certificate details for every connection to it",
+      "find the internal process and its parent chain",
+      "enrich the destination with passive DNS and reputation"
+    ],
+    "collect": [
+      "TLS records with JA3, SNI and certificate issuer",
+      "flow volume and periodicity",
+      "the process making the connection"
+    ],
+    "escalate_if": [
+      "the fingerprint is shared with known offensive tooling",
+      "the traffic is beacon-shaped"
+    ]
+  },
+  {
+    "technique": "T1574",
+    "title": "Hijack execution flow",
+    "first_hour": [
+      "identify the loaded module and whether it is signed and expected",
+      "compare it against the vendor's published hash",
+      "block the path and re-image the host if the module is not the vendor's",
+      "check other hosts running the same product for the same module path"
+    ],
+    "collect": [
+      "the module file with hash and signature",
+      "the command line and environment that loaded it",
+      "the install or update event that placed it"
+    ],
+    "escalate_if": [
+      "the module loads into a licensed commercial product",
+      "the same change appears across many hosts"
+    ]
+  },
+  {
+    "technique": "T1593",
+    "title": "Search of open websites",
+    "first_hour": [
+      "decide whether the source is your own monitoring, a partner or unknown",
+      "review what public material exists about the organisation and remove what is not needed",
+      "watch for lookalike domains and new certificates for the brand",
+      "keep the finding as context for a later campaign rather than closing it"
+    ],
+    "collect": [
+      "the request pattern and user agent",
+      "the public documents and metadata they would have found",
+      "certificate-transparency entries for the brand in the same window"
+    ],
+    "escalate_if": [
+      "the harvesting is followed by targeted phishing",
+      "the source also probes the application"
+    ]
+  },
+  {
+    "technique": "T1594",
+    "title": "Search of victim-owned websites",
+    "first_hour": [
+      "check whether a scan was authorised and whether the source is a known assessor",
+      "review the 404s for paths that should not exist but do",
+      "rate-limit or block the source at the edge",
+      "confirm nothing was found by checking 200 responses for the same source"
+    ],
+    "collect": [
+      "the requested path list",
+      "status codes and response sizes per request",
+      "the source address and user agent"
+    ],
+    "escalate_if": [
+      "the requests found an exposed administrative path",
+      "the source moved on to authentication attempts"
+    ]
+  },
+  {
+    "technique": "T1595.001",
+    "title": "Scanning IP blocks",
+    "first_hour": [
+      "confirm the source is not an approved assessment or a known internet-wide scanner",
+      "rate-limit the source at the edge and watch for a change in pattern",
+      "check whether any service responded and with what",
+      "keep the record: scanning is constant background, its follow-up is not"
+    ],
+    "collect": [
+      "connection records with state and ports",
+      "source reputation and historical activity",
+      "any successful connection that followed"
+    ],
+    "escalate_if": [
+      "the sweep is narrow and repeated, not internet-wide",
+      "it targets one service across many hosts"
+    ]
+  },
+  {
+    "technique": "T1595.002",
+    "title": "Vulnerability scanning",
+    "first_hour": [
+      "confirm whether the scan is scheduled and from a sanctioned address",
+      "review the probe paths against what the application actually exposes",
+      "block the source and remove any file the probes target but should not find",
+      "check for a follow-up exploitation attempt from the same source"
+    ],
+    "collect": [
+      "probe paths and user agents",
+      "responses for the probed paths, including 200s",
+      "the scanner's own report if it was yours"
+    ],
+    "escalate_if": [
+      "a probe returned 200 for a backup or environment file",
+      "the source is internal"
+    ]
+  }
+]

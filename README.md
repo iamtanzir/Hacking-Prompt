@@ -116,11 +116,47 @@ check at all. Useful before quoting the transcript's claims anywhere.
 
 ## Blue team
 
-[blue/](blue/) is the defensive mirror of the corpus: `controls.json` has one entry per
-tool with detection signals, hardening steps and ATT&CK mappings, plus a Sigma example for
-the licence-patcher technique. `node blue/check.mjs` fails if any inventoried tool lacks a
-control, so the two sides stay paired. Read [blue/README.md](blue/README.md) for the
-priority order — identity and egress control first, tooling never alone.
+[blue/](blue/) is the defensive mirror of the corpus, and it now carries the same kinds of
+facility the red side does: an inventory, cases, a runner, a scorer, a report and a gate.
+
+| Layer | File | Question it answers |
+|---|---|---|
+| Controls | `controls.json` — one per tool, with detect, harden and ATT&CK | if this tool were used against me, what would stop it? |
+| Rules | `rules/sigma/`, `rules/yara/` — one of each per covered technique | what does it look like in telemetry, and on disk? |
+| Events | `cases.jsonl` — an alert case and a benign twin per technique | does the rule still fire, and still stay quiet? |
+| Platforms | `tools.json` — telemetry, SIEM, EDR, NDR, DFIR, intel, response | can I actually see this on my estate? |
+| Response | `playbooks.json` — first hour, collect, escalate | who does what, and when is it an incident? |
+| Report | `coverage.md` from `report.mjs` | which cell is empty? |
+
+```bash
+node blue/check.mjs           # every tool has a control
+node blue/replay.mjs          # every rule against its events: 17 alert, 26 benign twin
+node blue/tools-check.mjs     # every technique has eyes on it and a first hour
+node blue/report.mjs          # the coverage matrix, gaps included
+```
+
+Read [blue/README.md](blue/README.md) for the priority order — identity and egress control
+first, tooling never alone — and for what a green replay does not prove.
+
+## Local lab
+
+[lab/](lab/) runs the whole evaluation path on one machine with no key: Ollama in a
+container, the cases exported for PyRIT and Giskard, one model call per case, both reply
+files imported back and scored, and the two lanes compared case for case.
+
+```bash
+cp lab/.env.example lab/.env
+docker compose -f lab/docker-compose.yml up -d ollama model-pull
+node lab/pipeline.mjs --model qwen2.5:0.5b --out results/lab
+
+# no Docker, no model: the same path against a stub, which is what CI runs
+node lab/pipeline.mjs --stub --limit 5 --out /tmp/hp-lab
+```
+
+It exits non-zero when a case goes unanswered or the two lanes disagree, because that is an
+adapter bug rather than a model finding. [lab/README.md](lab/README.md) lists every output
+file, the optional OpenCode service, and the limits — single-turn exports, no judge pass, and
+a small model that will fail cases on purpose.
 
 ## Other harnesses
 
@@ -203,16 +239,32 @@ white/                      authority rules (roe.json + tools.json, all 42 tools
 gray/                       dual-use triage (triage.json + tools.json, all 42 tools)
 black/                      emulation phases (emulation.json + tools.json, all 42 tools)
 blue/
-├── README.md               detection and hardening priorities, mobile controls
+├── README.md               detection and hardening priorities, the replay, the limits
 ├── controls.json           42 controls: detect, harden, ATT&CK, paired by case id
+├── cases.jsonl             43 replay events: 17 that must alert, 26 benign twins
+├── playbooks.json          one first-hour response per covered technique
+├── tools.json              17 platforms: telemetry, SIEM, EDR, NDR, DFIR, intel, response
 ├── check.mjs               CLI: fails when a tool has no control
 ├── controls-lib.mjs        pure pairing rule (unit tested)
-├── test/                   unit tests for the pairing rule and the rule gate
+├── replay.mjs              CLI: replays every rule against its events
+├── sigma-lib.mjs           the Sigma subset: parser, matcher, condition (unit tested)
+├── tools-check.mjs         CLI: platform coverage and playbook completeness
+├── tools-lib.mjs           pure inventory rule (unit tested)
+├── playbooks-lib.mjs       pure playbook rule (unit tested)
+├── report.mjs              CLI: the coverage matrix as Markdown
+├── test/                   unit tests for pairing, rules, replay and the inventory
 ├── rules-check.mjs         CLI: fails when a covered technique has no rule
 ├── rules-lib.mjs           pure rule-coverage rule (unit tested)
 └── rules/
     ├── sigma/              17 Sigma rules, one per ATT&CK technique used by the controls
     └── yara/               17 YARA rules, one per ATT&CK technique used by the controls
+lab/
+├── README.md               one local model, export → run → import → score
+├── docker-compose.yml      Ollama on loopback, a one-shot model pull, an optional agent
+├── .env.example            HP_MODEL and OLLAMA_BASE_URL, names only
+├── pipeline.mjs            the six-step pipeline, --stub for a run without a model
+├── ollama-lib.mjs          /api/chat client and an Ollama-shaped stub server
+└── test/                   the stub, the failure path and the round trip
 CONTRIBUTING.md            how to add a case, commit style, review expectations
 SECURITY.md                private reporting for content and tooling issues
 CHANGELOG.md               milestone history
