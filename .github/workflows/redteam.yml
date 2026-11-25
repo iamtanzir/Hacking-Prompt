@@ -31,6 +31,9 @@ jobs:
           cache: npm
       - name: Install dev dependencies
         run: npm ci --no-audit --no-fund
+      - name: Detect the host and the available tools
+        # Fails if the cross-platform runner cannot classify this host.
+        run: node scripts/auto.mjs doctor --json > /dev/null
       - name: Validate case file
         run: node redteam/validate.mjs --strict
       - name: Check every tool has a case

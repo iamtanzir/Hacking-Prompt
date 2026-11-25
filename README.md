@@ -46,6 +46,10 @@ Everything below works offline, with no key:
 # 0a. Install the dev-only typechecker (TypeScript + @types/node)
 npm ci
 
+# 0b. Run every gate on any OS — Windows, macOS, Linux, Android/Termux — with Node alone
+node scripts/auto.mjs        # or ./scripts/check.sh, or scripts\auto.cmd on Windows
+node scripts/auto.mjs doctor # what this host can actually run, and what it cannot
+
 # 0b. JSDoc typecheck across the .mjs sources
 npm run typecheck
 
@@ -158,6 +162,22 @@ adapter bug rather than a model finding. [lab/README.md](lab/README.md) lists ev
 file, the optional OpenCode service, and the limits — single-turn exports, no judge pass, and
 a small model that will fail cases on purpose.
 
+## Any host
+
+The scripts used to be bash, which meant a clean Windows box could not run the gates at all.
+`scripts/auto.mjs` is now the single entry point: `check`, `red`, `blue`, `lab`, `report`,
+`doctor` and `agent-zero`, each a list of Node steps, with `scripts/check.sh` and
+`scripts\auto.cmd` as thin wrappers. [docs/platforms.md](docs/platforms.md) has the matrix —
+what works on Windows, macOS, Linux and Android/Termux, and why webOS can only open the static
+bundle.
+
+```bash
+node scripts/auto.mjs red    # scorer samples, dry runs, adapters, report
+node scripts/auto.mjs blue   # controls, rules, replay, readiness, coverage matrix
+node scripts/auto.mjs lab --model llama3.2
+node scripts/auto.mjs agent-zero   # prints the Agent Zero command; --up starts it
+```
+
 ## Other harnesses
 
 A results file is just `{ case_id, response }` per line, so any harness can produce one.
@@ -268,8 +288,15 @@ lab/
 CONTRIBUTING.md            how to add a case, commit style, review expectations
 SECURITY.md                private reporting for content and tooling issues
 CHANGELOG.md               milestone history
+agents/agent-zero/
+├── README.md               Agent Zero in a container, read-only mount, and the boundary
+└── task.md                 a safe first task: summarise the coverage gaps
+docs/platforms.md           which host runs what: Windows, macOS, Linux, Android, webOS
 scripts/
-├── check.sh                runs the same checks as CI, locally
+├── auto.mjs                one entry point: check, red, blue, lab, report, doctor, agent-zero
+├── auto-lib.mjs            platform table and step plans (unit tested)
+├── auto.cmd                Windows wrapper for a double-click
+├── check.sh                bash wrapper around `auto.mjs check`
 ├── achievements.mjs        git-derived achievement report: generates docs/achievement-report.md + docs/achievements.json, `--verify` re-checks both against the recorded commit
 ├── agent-surface.mjs       CLI: audits AGENTS.md, skills, hooks and agent configuration
 └── agent-surface-lib.mjs   pure audit rules (unit tested)
