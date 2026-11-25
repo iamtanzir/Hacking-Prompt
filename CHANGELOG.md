@@ -6,6 +6,9 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `docs/assets/banner.jpg`: a rendered 3D glassmorphism banner at the top of the README —
+  crystal terminal, padlock and neon hexagons, with no baked-in text, so the headline stays
+  real Markdown and remains readable to screen readers and to search.
 - `scripts/readme-stats.mjs`: the README's "at a glance" block — cases, controls, replay
   events, rules, platforms, playbooks, catalogue projects and the CI hosts — rendered from
   the data files and checked by `--check` on every run, so the first screen cannot fall out
