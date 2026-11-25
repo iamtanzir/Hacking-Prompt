@@ -1,14 +1,14 @@
 # Achievement report
 
 Derived from git, not hand-written. Every figure below is computed from the
-repository objects at commit `960569c0660962533b56b82287e3e3f51b30bc3d` (`origin/main`), the
+repository objects at commit `960569c0660962533b56b82287e3e3f51b30bc3d` (`main`), the
 last of which is dated 2026-11-25. Regenerate rather than editing.
 
 ## Headline
 
 | Metric | Value |
 |---|---|
-| Commits | 38 |
+| Commits | 39 |
 | Contributors | 2 |
 | History | 2026-11-20 to 2026-11-25 |
 | Files touched | 173 |
@@ -50,7 +50,7 @@ last of which is dated 2026-11-25. Regenerate rather than editing.
 
 | Area | Commits | Files | Lines |
 |---|---|---|---|
-| `(root)` | 33 | 12 | +11,249 / -170 |
+| `(root)` | 34 | 12 | +11,249 / -170 |
 | `portable` | 2 | 31 | +3,642 / -2 |
 | `scripts` | 16 | 9 | +2,620 / -87 |
 | `.github` | 18 | 4 | +2,514 / -97 |
@@ -71,13 +71,13 @@ last of which is dated 2026-11-25. Regenerate rather than editing.
 | Commit | Change | Files | Lines |
 |---|---|---|---|
 | `d24ae13` | Add a portable, offline bundle of the corpus with a CLI and dashboard (#17) | 32 | +7,065 / -0 |
-| `68ba382` | Update print statement from 'Hello' to 'Goodbye' 2 | 2 | +3,910 / -0 |
 | `6f6a785` | feat: run the eval path in a local lab and give blue team the same layers (#25) | 26 | +2,748 / -8 |
 | `bd74afb` | feat: add Sigma and YARA rules for every blue-team technique (#23) (#23) | 45 | +1,967 / -44 |
+| `68ba382` | Update print statement from 'Hello' to 'Goodbye' 2 | 1 | +1,955 / -0 |
+| `f8c45fd` | Update print statement from 'Hello' to 'Goodbye' | 1 | +1,955 / -0 |
 | `7272e88` | feat: add blue-team controls for every tool in the corpus (#3) | 7 | +1,145 / -0 |
 | `659dc27` | feat: add PyRIT and Giskard adapters for the case file (#22) | 12 | +985 / -1 |
 | `960569c` | feat: run every gate from one cross-platform entry point (#26) | 14 | +833 / -100 |
-| `b2667cd` | feat: audit the files an agent harness loads (#20) | 13 | +843 / -3 |
 
 ## How the work is verified
 
@@ -94,7 +94,7 @@ node scripts/achievements.mjs --verify
 ## Provenance
 
 - commit: `960569c0660962533b56b82287e3e3f51b30bc3d`
-- branch: `origin/main`
+- branch: `main`
 - data file: `docs/achievements.json`
 - method: `git log` and `git log --numstat` over that commit; no network, no clock
 

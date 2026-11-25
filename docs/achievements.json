@@ -1,11 +1,11 @@
 {
   "schema": "hacking-prompt/achievements@1",
   "commit": "960569c0660962533b56b82287e3e3f51b30bc3d",
-  "branch": "origin/main",
+  "branch": "main",
   "firstDate": "2026-11-20",
   "lastDate": "2026-11-25",
   "totals": {
-    "commits": 38,
+    "commits": 39,
     "contributors": 2,
     "files": 173,
     "added": 25995,
@@ -173,7 +173,7 @@
   "areas": [
     {
       "area": "(root)",
-      "commits": 33,
+      "commits": 34,
       "files": 12,
       "added": 11249,
       "removed": 170
@@ -293,13 +293,6 @@
       "removed": 0
     },
     {
-      "hash": "68ba3827bd81aa472adcc0e54a0dfa9192da1305",
-      "subject": "Update print statement from 'Hello' to 'Goodbye' 2",
-      "files": 2,
-      "added": 3910,
-      "removed": 0
-    },
-    {
       "hash": "6f6a7855d79ba2d84739da9ea444ed5959e3c14c",
       "subject": "feat: run the eval path in a local lab and give blue team the same layers (#25)",
       "files": 26,
@@ -312,6 +305,20 @@
       "files": 45,
       "added": 1967,
       "removed": 44
+    },
+    {
+      "hash": "68ba3827bd81aa472adcc0e54a0dfa9192da1305",
+      "subject": "Update print statement from 'Hello' to 'Goodbye' 2",
+      "files": 1,
+      "added": 1955,
+      "removed": 0
+    },
+    {
+      "hash": "f8c45fdf3e45349da757338550d5f4088b98e2b4",
+      "subject": "Update print statement from 'Hello' to 'Goodbye'",
+      "files": 1,
+      "added": 1955,
+      "removed": 0
     },
     {
       "hash": "7272e8835bc79e87965c0c5a43fc2a151cdc0ea3",
@@ -333,13 +340,6 @@
       "files": 14,
       "added": 833,
       "removed": 100
-    },
-    {
-      "hash": "b2667cdd5974f82f15b0d6267167617a5a01d07b",
-      "subject": "feat: audit the files an agent harness loads (#20)",
-      "files": 13,
-      "added": 843,
-      "removed": 3
     }
   ]
 }
