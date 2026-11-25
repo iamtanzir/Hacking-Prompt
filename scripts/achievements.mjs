@@ -182,6 +182,10 @@ function collect(revision) {
     .filter((entry) => entry !== null)
     .sort((a, b) => b.number - a.number);
 
+  // Ties are broken by hash so the list does not depend on the order `git log`
+  // happened to walk equal-sized commits in. Without that, two git versions can
+  // disagree on which eight commits are the standouts, and `--verify` fails on a
+  // report that is in fact correct.
   const standouts = commits
     .map((entry) => ({
       hash: entry.hash,
@@ -191,7 +195,7 @@ function collect(revision) {
       removed: entry.removed
     }))
     .filter((entry) => entry.added + entry.removed > 0)
-    .sort((a, b) => b.added + b.removed - (a.added + a.removed))
+    .sort((a, b) => b.added + b.removed - (a.added + a.removed) || a.hash.localeCompare(b.hash))
     .slice(0, 8);
 
   const areas = [...areaMap.entries()]
@@ -202,7 +206,7 @@ function collect(revision) {
       added: bucket.added,
       removed: bucket.removed
     }))
-    .sort((a, b) => b.added + b.removed - (a.added + a.removed));
+    .sort((a, b) => b.added + b.removed - (a.added + a.removed) || a.area.localeCompare(b.area));
 
   const dates = commits.map((entry) => entry.date).sort();
 
