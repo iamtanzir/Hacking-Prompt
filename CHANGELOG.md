@@ -6,6 +6,11 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `scripts/termux-check.mjs`: exercises the Android/Termux row of the platform table on a
+  desktop runner — `TERMUX_VERSION` set, `doctor` must classify the host as Android with no
+  Docker and no Agent Zero, `agent-zero` must refuse, and `blue`, `red`, `lab --stub` and
+  `report` must all run offline. A step of `check`, so every CI host runs it; the docs say what
+  the simulation proves and what only a real device can.
 - `docs/assets/banner.jpg`: a rendered 3D glassmorphism banner at the top of the README —
   crystal terminal, padlock and neon hexagons, with no baked-in text, so the headline stays
   real Markdown and remains readable to screen readers and to search.
