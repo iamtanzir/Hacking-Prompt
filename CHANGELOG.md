@@ -6,6 +6,13 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `blue/`: cross-site-scripting coverage hardened against generated payloads — a
+  `selection_xss_structure` branch in the Sigma rule that matches the shape (an encoded pair of
+  angle brackets, an inline `on*=` assignment) rather than a string sample, a sink-plus-decoder
+  branch in the YARA rule, two replay events (entity-encoded markup that must alert, a lone
+  encoded bracket that must stay quiet), and an XSSGAI section in `blue/README.md`. The
+  generator itself is not vendored: `AGENTS.md` rules 1 and 2 keep payload corpora and
+  evasion helpers out of this repository, so the reference is documentation only.
 - `blue/`: cross-site-scripting coverage on the T1190 pair — a `selection_xss` branch in the
   Sigma rule, a stored-payload branch in the YARA rule, three replay events (two that must
   alert, one filtered twin) and XSS lines in the `OWASP ZAP` control. `blue/README.md` says
