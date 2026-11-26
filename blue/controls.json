@@ -469,13 +469,17 @@
       "bursts of parameter fuzzing from one session with near-identical requests",
       "known scanner user agents and payload encodings in access logs",
       "error-rate spikes correlated with injection-style parameters",
-      "out-of-band callbacks to an unexpected host from the application"
+      "out-of-band callbacks to an unexpected host from the application",
+      "script markup, javascript: URIs or cookie reads replayed into the same parameter across many requests",
+      "responses that echo the submitted parameter unencoded in an HTML body"
     ],
     "harden": [
       "WAF in blocking mode for known signatures, tuned to the app",
       "parameterised queries and output encoding as the real fix",
       "per-session rate limits and bot management on sensitive routes",
-      "egress allowlisting so SSRF and OOB probes fail closed"
+      "egress allowlisting so SSRF and OOB probes fail closed",
+      "context-aware output encoding per sink, and a CSP that blocks inline script by default",
+      "report-only CSP first, with violation reporting, so a sink you missed shows up as telemetry"
     ],
     "mitre": [
       "T1190",
