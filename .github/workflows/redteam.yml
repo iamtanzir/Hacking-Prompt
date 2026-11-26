@@ -48,7 +48,8 @@ jobs:
       - name: Run every gate
         # Schema, coverage, blue controls and rules, Sigma replay, readiness, catalogue,
         # colour packs, both typechecks, unit tests, achievement report, agent surface,
-        # adapters, the lab pipeline and every dry run. Offline: no model, no key.
+        # adapters, the lab pipeline, the Android classification path with TERMUX_VERSION set
+        # and every dry run. Offline: no model, no key.
         run: node scripts/auto.mjs check
 
   # The cross-platform claim, executed rather than asserted: PowerShell, no bash, a

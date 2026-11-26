@@ -67,7 +67,9 @@ Termux has no Docker daemon, and therefore Agent Zero. A remote Ollama box still
 phone can reach it: `node scripts/auto.mjs lab --model llama3.2 --base-url http://10.0.0.5:11434`
 (that flag goes to `lab/pipeline.mjs`).
 
-Android is classified from `TERMUX_VERSION`, because Node on Termux reports `linux`.
+Android is classified from `TERMUX_VERSION`, because Node on Termux reports `linux`. CI exercises
+that path on every host (`node scripts/termux-check.mjs`); what that does and does not prove is
+spelled out under [what support means](#what-support-does-and-does-not-mean).
 
 ### webOS
 
@@ -117,8 +119,18 @@ and webOS cannot. That is a Docker limitation, not a flag this repository can ad
   `windows-latest` under PowerShell with no bash, and `validate-macos` runs it on
   `macos-latest` with zsh and the BSD userland. A gate that breaks on a path separator, a
   `.cmd` shim, GNU-only tooling or a case-insensitive import fails the job for that host.
-- Android/Termux is still verified by you, not by CI: the plans and the platform table are
-  unit tested, but no Termux host runs this repository's pipeline.
+- Android/Termux has a simulated CI check, not a Termux host: `node scripts/termux-check.mjs`
+  (a step of `check`, so it runs on all three CI hosts) sets `TERMUX_VERSION=0.118.1` and then
+  asserts against the real commands: `doctor` classifies the host as Android with `gates: yes`,
+  `docker: no`, `agentZero: no` and the Termux shell; `agent-zero` exits non-zero with "Docker
+  is not available on Android (Termux)" instead of probing for a daemon; and `blue`, `red`,
+  `lab --stub` and `report` each run to exit 0 while the environment still says Android.
+  What that proves: the classification path, the capability gating and the four offline commands
+  the platform table promises, executed on the same Node code every host runs. What it does not
+  prove: Termux itself. There is no Android kernel, bionic libc, ARM CPU, `pkg install nodejs` or
+  phone filesystem involved, `TERMUX_VERSION` is the only Termux signal the code reads, and
+  nothing measures speed, memory or battery on a device. A real Termux failure still has to be
+  reproduced on the device, starting with `node scripts/auto.mjs doctor`.
 - macOS and Windows specifics that could still surprise you: path separators in the JSON data
   (no native paths are stored), line endings in `.cmd`/`.sh` files, and antivirus latency on a
   large `node --test` run.

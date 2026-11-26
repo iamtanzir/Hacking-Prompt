@@ -35,6 +35,7 @@ test('the check plan runs the gates CI runs, and the lab without a model', () =>
     'colour-team packs',
     'unit tests',
     'agent surface',
+    'android classification path',
     'evaluation adapters',
     'lab pipeline (stub model)'
   ]) {
