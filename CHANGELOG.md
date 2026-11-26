@@ -6,6 +6,11 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `blue/`: cross-site-scripting coverage on the T1190 pair — a `selection_xss` branch in the
+  Sigma rule, a stored-payload branch in the YARA rule, three replay events (two that must
+  alert, one filtered twin) and XSS lines in the `OWASP ZAP` control. `blue/README.md` says
+  what that proves (an attempt is visible) and what only output encoding, a report-only CSP
+  and a DOM-side review can cover.
 - `scripts/termux-check.mjs`: exercises the Android/Termux row of the platform table on a
   desktop runner — `TERMUX_VERSION` set, `doctor` must classify the host as Android with no
   Docker and no Agent Zero, `agent-zero` must refuse, and `blue`, `red`, `lab --stub` and
@@ -34,7 +39,7 @@ versions are repository milestones rather than published packages.
   written, imported back and scored, and the two lanes compared case for case. `--stub`
   swaps the model for an Ollama-shaped local server, so the path runs in CI with no model,
   no container and no network.
-- `blue/cases.jsonl` and `blue/replay.mjs`: 43 events — one that must alert and, for most
+- `blue/cases.jsonl` and `blue/replay.mjs`: 46 events — one that must alert and, for most
   techniques, a benign twin that must stay quiet — replayed against the Sigma pack, with a
   true-positive/false-positive table and a non-zero exit on any mismatch.
 - `blue/sigma-lib.mjs`: a documented Sigma subset (selections, four modifiers plus `cidr`

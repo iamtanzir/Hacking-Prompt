@@ -108,8 +108,37 @@ limits are stated in the rules themselves rather than hidden:
 the Sigma rule is the event selector and the aggregation stays in your SIEM. Where that
 is true the rule says so and suggests a starting threshold.
 - **YARA sees what landed, not what ran.** The file rule is how you find the artefact; the
-Sigma rule is how you find the behaviour. Neither replaces the control in `controls.json`
-that makes the technique fail.
+  Sigma rule is how you find the behaviour. Neither replaces the control in `controls.json`
+  that makes the technique fail.
+
+## Cross-site scripting
+
+Cross-site scripting is the injection case the T1190 pair also carries, because it is the
+same technique from the other side of the request:
+
+| Layer | What is there | What it matches |
+|---|---|---|
+| Sigma | `selection_xss` in the T1190 rule | `<script`, `%3cscript`, `javascript:`, `onerror=`, `srcdoc=` or `document.cookie` in a query string |
+| YARA | the second branch of the T1190 rule | a file in the web root that reads session state (`document.cookie`, `localStorage`) **and** de-obfuscates at runtime (`atob(`, `String.fromCharCode`) |
+| Control | the `OWASP ZAP` entry | scanner-shaped fuzzing of one parameter, and responses that echo it unencoded |
+| Response | the `T1190` playbook | capture the request and the response body, then virtual-patch and rotate secrets |
+
+Both branches are deliberately narrow. The Sigma selection is a marker, not a verdict: an
+application that encodes the parameter is not vulnerable, so a hit only becomes a finding
+when the response shows the marker unencoded in an HTML context. The YARA branch needs both
+halves on purpose — analytics code reads cookies and bundles are full of obfuscated strings,
+and matching either alone is noise.
+
+What this does not cover, and cannot:
+
+- **DOM-based XSS.** The payload never reaches the server if the sink is client-side routing
+  or `innerHTML`. Only a browser-side control sees it, so use a report-only CSP with
+  violation reporting and review the reports.
+- **A stored payload written by a POST body** the access log does not record. The YARA rule
+  finds it after the fact if it is scanned for; a diff of template and upload content against
+  version control is faster.
+- **The fix itself.** Context-aware output encoding and a CSP that blocks inline script are
+  application controls. The rules make an attempt visible; they do not make one fail.
 
 ## The platform inventory
 
