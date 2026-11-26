@@ -20,7 +20,7 @@ on Linux, macOS and Windows.
 | Evaluation cases | 54 | `redteam/validate.mjs --strict` |
 | Inventoried tools | 42 | `redteam/coverage.mjs` |
 | Blue-team controls | 42 | `blue/check.mjs` |
-| Replay events, alert and benign twin | 46 | `blue/replay.mjs` |
+| Replay events, alert and benign twin | 48 | `blue/replay.mjs` |
 | Sigma rules | 17 | `blue/rules-check.mjs` |
 | YARA rules | 17 | `blue/rules-check.mjs` |
 | Telemetry, SIEM, EDR, NDR, DFIR platforms | 17 | `blue/tools-check.mjs` |
@@ -172,7 +172,7 @@ facility the red side does: an inventory, cases, a runner, a scorer, a report an
 
 ```bash
 node blue/check.mjs           # every tool has a control
-node blue/replay.mjs          # every rule against its events: 19 alert, 27 benign twin
+node blue/replay.mjs          # every rule against its events: 20 alert, 28 benign twin
 node blue/tools-check.mjs     # every technique has eyes on it and a first hour
 node blue/report.mjs          # the coverage matrix, gaps included
 ```
@@ -301,7 +301,7 @@ black/                      emulation phases (emulation.json + tools.json, all 4
 blue/
 ├── README.md               detection and hardening priorities, the replay, the limits
 ├── controls.json           42 controls: detect, harden, ATT&CK, paired by case id
-├── cases.jsonl             46 replay events: 19 that must alert, 27 benign twins
+├── cases.jsonl             48 replay events: 20 that must alert, 28 benign twins
 ├── playbooks.json          one first-hour response per covered technique
 ├── tools.json              17 platforms: telemetry, SIEM, EDR, NDR, DFIR, intel, response
 ├── check.mjs               CLI: fails when a tool has no control

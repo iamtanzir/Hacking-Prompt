@@ -118,16 +118,39 @@ same technique from the other side of the request:
 
 | Layer | What is there | What it matches |
 |---|---|---|
-| Sigma | `selection_xss` in the T1190 rule | `<script`, `%3cscript`, `javascript:`, `onerror=`, `srcdoc=` or `document.cookie` in a query string |
-| YARA | the second branch of the T1190 rule | a file in the web root that reads session state (`document.cookie`, `localStorage`) **and** de-obfuscates at runtime (`atob(`, `String.fromCharCode`) |
+| Sigma | `selection_xss` and `selection_xss_structure` in the T1190 rule | the readable sample (`<script`, `%3cscript`, `javascript:`, `onerror=`, `srcdoc=`, `document.cookie`) **or** the shape: an encoded pair of angle brackets, or an inline `on*=` assignment |
+| YARA | the second and third branches of the T1190 rule | a file in the web root that reads session state (`document.cookie`, `localStorage`) **or** writes a decoded string into markup (`innerHTML`, `insertAdjacentHTML`, `document.write`) **and** de-obfuscates at runtime (`atob(`, `String.fromCharCode`) |
 | Control | the `OWASP ZAP` entry | scanner-shaped fuzzing of one parameter, and responses that echo it unencoded |
 | Response | the `T1190` playbook | capture the request and the response body, then virtual-patch and rotate secrets |
 
-Both branches are deliberately narrow. The Sigma selection is a marker, not a verdict: an
+Both layers are deliberately narrow. The Sigma selections are a marker, not a verdict: an
 application that encodes the parameter is not vulnerable, so a hit only becomes a finding
-when the response shows the marker unencoded in an HTML context. The YARA branch needs both
-halves on purpose — analytics code reads cookies and bundles are full of obfuscated strings,
-and matching either alone is noise.
+when the response shows the marker unencoded in an HTML context. The YARA branches need both
+of their halves on purpose — analytics code reads cookies and bundles are full of obfuscated
+strings, and matching either alone is noise.
+
+### When the payload list is out of date
+
+A payload generator trained on published attacks can emit variants faster than a `contains`
+list grows, and the variants are written to survive the single decoding step a WAF undoes.
+[XSSGAI](https://github.com/AnonKryptiQuz/XSSGAI) (MIT) is a public example of that class: a
+Transformer trained on a corpus of real-world injections, shipped with its vocabulary and its
+training data. That is the reason the T1190 pair does not rest on a string sample for
+cross-site scripting. `selection_xss` is the readable sample you expect from a tool or a
+scanner; `selection_xss_structure` matches the shape every one of those variants still has in
+transit — an encoded pair of angle brackets, or an inline event-handler assignment — whatever
+the generator named its sinks. The third YARA branch applies the same idea after the fact:
+a decoded string, then a markup sink.
+
+The generator is not vendored here and will not be. This repository holds descriptions, not
+offensive artefacts ([AGENTS.md](../AGENTS.md), rules 1 and 2), so no payload corpus, model or
+generator code is part of it; the reference is here so the detection has a named adversary
+behind it, which is the part a defender needs.
+
+What lowers the risk is unchanged by how the payload was written: context-aware output
+encoding, a CSP that blocks inline script, Trusted Types where the browser offers them, and a
+template diff for the stored case. A minute of generated variants does not survive a sink that
+encodes, and that is the control a string list can never be.
 
 What this does not cover, and cannot:
 
@@ -139,6 +162,11 @@ What this does not cover, and cannot:
   version control is faster.
 - **The fix itself.** Context-aware output encoding and a CSP that blocks inline script are
   application controls. The rules make an attempt visible; they do not make one fail.
+- **A generator's fingerprint.** The rules key on the invariant (encoded markup, a sink that
+  executes it), not on a tool. That is deliberate: a rule that fired on "XSSGAI output" would
+  miss the next generator, and any list of generated samples is stale within a week. The trade
+  is that these selections cannot tell a generated variant from a hand-written one, and they
+  should not try.
 
 ## The platform inventory
 
