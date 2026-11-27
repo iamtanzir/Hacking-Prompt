@@ -1,6 +1,6 @@
 <p align="center">
   <img src="docs/assets/banner.svg" width="100%"
-       alt="A green phosphor CRT terminal on a dark grid, showing the offline gate run: a prompt for node scripts/auto.mjs check, six [ ok ] lines for cases, tools, controls, replay, rules and offline mode, a tree of the corpus directories, then all gates green with a block cursor">
+       alt="A pure green CRT screen with red phosphor text, showing the offline gate run: a prompt for node scripts/auto.mjs check, six [ ok ] lines for cases, tools, controls, replay, rules and offline mode, a tree of the corpus directories, then all gates green with a blinking block cursor">
 </p>
 
 # Hacking-Prompt
@@ -277,7 +277,7 @@ package.json                dev scripts: test, typecheck, check
 package-lock.json           locked dev dependencies (TypeScript, @types/node)
 tsconfig.json               allowJs + checkJs over the .mjs sources
 docs/
-├── assets/banner.svg       README banner: green-phosphor CRT terminal, hand-authored SVG
+├── assets/banner.svg       README banner: pure green CRT, red phosphor text, hand-authored SVG
 ├── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
 ├── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
 └── agent-surface.md        what the agent-surface audit checks and what a clean run does not prove
