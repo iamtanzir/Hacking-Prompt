@@ -23,9 +23,12 @@ versions are repository milestones rather than published packages.
   Docker and no Agent Zero, `agent-zero` must refuse, and `blue`, `red`, `lab --stub` and
   `report` must all run offline. A step of `check`, so every CI host runs it; the docs say what
   the simulation proves and what only a real device can.
-- `docs/assets/banner.svg`: the README banner, redrawn as a hand-authored green-phosphor CRT
-  terminal — scanlines, screen bloom and a run of `node scripts/auto.mjs check` with six `[ ok ]`
-  lines, the corpus tree and `all gates green`. It replaces the rendered glass JPEG. Text is a
+- `docs/assets/banner.svg`: the README banner, redrawn as a hand-authored CRT terminal — a pure
+  green field with red phosphor text, scanlines, screen bloom and a run of
+  `node scripts/auto.mjs check` with six `[ ok ]` lines, the corpus tree and `all gates green`.
+  A blinking cursor and a slow phosphor hum add the CRT feel; every animated element carries its
+  resting value as a plain attribute, so a renderer that ignores SVG animation still shows a
+  complete, readable banner. It replaces the rendered glass JPEG. Text is a
   terminal transcript rather than a headline, and it carries no counts, so the banner cannot
   drift from the corpus; the `<title>`/`<desc>` plus the Markdown alt text keep it readable to
   screen readers and to search, and the vector stays sharp at any width.
