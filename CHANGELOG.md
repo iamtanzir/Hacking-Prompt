@@ -23,8 +23,8 @@ versions are repository milestones rather than published packages.
   Docker and no Agent Zero, `agent-zero` must refuse, and `blue`, `red`, `lab --stub` and
   `report` must all run offline. A step of `check`, so every CI host runs it; the docs say what
   the simulation proves and what only a real device can.
-- `docs/assets/banner.svg`: the README banner, redrawn as a hand-authored CRT terminal — a pure
-  green field with red phosphor text, scanlines, screen bloom and a run of
+- `docs/assets/banner.svg`: the README banner, redrawn as a hand-authored CRT terminal — a
+  muted retro-game green field, bold red phosphor text, scanlines, screen bloom and a run of
   `node scripts/auto.mjs check` with six `[ ok ]` lines, the corpus tree and `all gates green`.
   A blinking cursor and a slow phosphor hum add the CRT feel; every animated element carries its
   resting value as a plain attribute, so a renderer that ignores SVG animation still shows a
@@ -32,6 +32,12 @@ versions are repository milestones rather than published packages.
   terminal transcript rather than a headline, and it carries no counts, so the banner cannot
   drift from the corpus; the `<title>`/`<desc>` plus the Markdown alt text keep it readable to
   screen readers and to search, and the vector stays sharp at any width.
+- `docs/assets/social-preview.svg` and `social-preview.png`: the 1280×640 card GitHub shows for
+  a pasted link, drawn from the same terminal — the repository name, one line on what it is,
+  three `[ ok ]` lines and the closing `all gates green`. The SVG is the source; the PNG is its
+  render, committed because Settings → Social preview takes raster images and not SVG. README
+  gains a short `Social preview` section on where to upload it, and neither card carries counts,
+  so neither can drift from the corpus.
 - `scripts/readme-stats.mjs`: the README's "at a glance" block — cases, controls, replay
   events, rules, platforms, playbooks, catalogue projects and the CI hosts — rendered from
   the data files and checked by `--check` on every run, so the first screen cannot fall out

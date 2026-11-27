@@ -1,53 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600"
      role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">Hacking-Prompt banner</title>
-      <desc id="bannerDesc">A green CRT terminal with red phosphor text. The screen shows the repository's offline gate run: a prompt for "node scripts/auto.mjs check", six "[ ok ]" lines for cases, tools, controls, replay, rules and offline mode, a directory tree of the corpus, then the line "all gates green" with a blinking block cursor. Motion is decorative only; the first frame is a complete, readable banner.</desc>
+      <desc id="bannerDesc">A retro green CRT terminal with bold red phosphor text. The screen shows the repository's offline gate run: a prompt for "node scripts/auto.mjs check", six "[ ok ]" lines for cases, tools, controls, replay, rules and offline mode, a directory tree of the corpus, then the line "all gates green" with a blinking block cursor. Motion is decorative only; the first frame is a complete, readable banner.</desc>
 
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00d055"/>
-      <stop offset="0.45" stop-color="#00c54c"/>
-      <stop offset="1" stop-color="#00b447"/>
+      <stop offset="0" stop-color="#2e5c33"/>
+      <stop offset="0.45" stop-color="#285130"/>
+      <stop offset="1" stop-color="#20462a"/>
     </linearGradient>
 
     <radialGradient id="bloom" cx="50%" cy="42%" r="62%">
-      <stop offset="0" stop-color="#d9ffe6" stop-opacity="0.34"/>
-      <stop offset="0.55" stop-color="#79ffa9" stop-opacity="0.16"/>
-      <stop offset="1" stop-color="#00a040" stop-opacity="0"/>
+      <stop offset="0" stop-color="#c8ffd4" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#6ddf8c" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#1d4526" stop-opacity="0"/>
     </radialGradient>
 
+    <pattern id="pixels" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#a8ffbc" opacity="0.06"/>
+    </pattern>
+
     <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0v40" fill="none" stroke="#00a341" stroke-width="1" stroke-opacity="0.45"/>
+      <path d="M40 0H0v40" fill="none" stroke="#3f7a48" stroke-width="1" stroke-opacity="0.5"/>
     </pattern>
 
     <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="1.2" fill="#00601f" opacity="0.16"/>
+      <rect width="4" height="1.2" fill="#000000" opacity="0.3"/>
     </pattern>
 
     <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00e065"/>
-      <stop offset="1" stop-color="#00c250"/>
-    </linearGradient>
-
-    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00743a"/>
-      <stop offset="1" stop-color="#005c2c"/>
-    </linearGradient>
-
-    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#009a45"/>
-      <stop offset="1" stop-color="#007d39"/>
+      <stop offset="0" stop-color="#102a17"/>
+      <stop offset="1" stop-color="#0a1d0f"/>
     </linearGradient>
 
     <radialGradient id="screenBloom" cx="50%" cy="46%" r="60%">
-      <stop offset="0" stop-color="#eafff3" stop-opacity="0.18"/>
-      <stop offset="0.7" stop-color="#b6ffd2" stop-opacity="0.05"/>
-      <stop offset="1" stop-color="#b6ffd2" stop-opacity="0"/>
+      <stop offset="0" stop-color="#8dffab" stop-opacity="0.14"/>
+      <stop offset="0.7" stop-color="#4fbf6d" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#4fbf6d" stop-opacity="0"/>
     </radialGradient>
 
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17341f"/>
+      <stop offset="1" stop-color="#0f2616"/>
+    </linearGradient>
+
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d4126"/>
+      <stop offset="1" stop-color="#16331e"/>
+    </linearGradient>
+
     <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
-      <stop offset="0.55" stop-color="#00501f" stop-opacity="0"/>
-      <stop offset="1" stop-color="#00501f" stop-opacity="0.4"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.5"/>
     </radialGradient>
 
     <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
@@ -71,35 +75,36 @@
     </clipPath>
   </defs>
 
-  <!-- backdrop -->
+  <!-- backdrop: retro green field, pixel dither and grid -->
   <rect width="1600" height="600" fill="url(#bg)"/>
-  <rect width="1600" height="600" fill="url(#grid)" opacity="0.55"/>
+  <rect width="1600" height="600" fill="url(#grid)" opacity="0.6"/>
+  <rect width="1600" height="600" fill="url(#pixels)"/>
   <rect width="1600" height="600" fill="url(#bloom)"/>
 
   <!-- ambient sweeps -->
-  <g opacity="0.35">
-    <path d="M0 150h1600" stroke="#00953c" stroke-width="1"/>
-    <path d="M0 430h1600" stroke="#00953c" stroke-width="1"/>
+  <g opacity="0.3">
+    <path d="M0 150h1600" stroke="#4b8a55" stroke-width="1"/>
+    <path d="M0 430h1600" stroke="#4b8a55" stroke-width="1"/>
   </g>
 
   <!-- terminal -->
   <g filter="url(#frameGlow)">
     <rect x="80" y="64" width="1440" height="472" rx="18" fill="url(#bezel)"
-          stroke="#00a848" stroke-width="2"/>
+          stroke="#3d7d48" stroke-width="2"/>
   </g>
 
   <!-- top bar -->
   <path d="M98 64h1404a18 18 0 0 1 18 18v28H80V82a18 18 0 0 1 18-18z" fill="url(#bar)"/>
-  <path d="M80 110h1440" stroke="#00a848" stroke-width="1.5" stroke-opacity="0.85"/>
+  <path d="M80 110h1440" stroke="#3d7d48" stroke-width="1.5" stroke-opacity="0.8"/>
 
   <g>
-    <circle cx="114" cy="88" r="6" fill="#5c070d"/>
-    <circle cx="136" cy="88" r="6" fill="#470509"/>
-    <circle cx="158" cy="88" r="6" fill="#390407"/>
-    <text x="188" y="94" fill="#46050a" font-size="16"
+    <circle cx="114" cy="88" r="6" fill="#b8261c"/>
+    <circle cx="136" cy="88" r="6" fill="#981f17"/>
+    <circle cx="158" cy="88" r="6" fill="#7b1912"/>
+    <text x="188" y="94" fill="#d0352a" font-size="16" font-weight="700"
           font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
           letter-spacing="0.6">hp@offline — ~/hacking-prompt</text>
-    <text x="1478" y="94" fill="#4d060c" font-size="15" text-anchor="end"
+    <text x="1478" y="94" fill="#b32c22" font-size="15" font-weight="700" text-anchor="end"
           font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
           letter-spacing="2">OFFLINE · 80×24</text>
   </g>
@@ -107,82 +112,83 @@
   <!-- screen -->
   <g clip-path="url(#screenClip)">
     <rect x="96" y="112" width="1408" height="408" fill="url(#screen)"/>
-    <rect x="96" y="112" width="1408" height="408" fill="url(#grid)" opacity="0.22"/>
+    <rect x="96" y="112" width="1408" height="408" fill="url(#grid)" opacity="0.3"/>
     <rect x="96" y="112" width="1408" height="408" fill="url(#screenBloom)"/>
   </g>
 
-  <!-- terminal text: a slow phosphor hum, base opacity stays 1 so a still frame is correct -->
-  <g font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace" opacity="1">
-    <animate attributeName="opacity" values="1;0.965;1;0.985;1;0.975;1" keyTimes="0;0.16;0.34;0.55;0.72;0.88;1"
+  <!-- terminal text: bold red phosphor, a slow hum, resting opacity 1 so a still frame is correct -->
+  <g font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+     font-weight="700" opacity="1">
+    <animate attributeName="opacity" values="1;0.968;1;0.985;1;0.975;1" keyTimes="0;0.16;0.34;0.55;0.72;0.88;1"
              dur="6s" repeatCount="indefinite"/>
 
     <!-- prompt line, drawn twice: soft phosphor bloom under crisp glyphs -->
-    <g filter="url(#soft)" opacity="0.4">
-      <text x="152" y="180" font-size="30" fill="#ff2f3c">hp@offline:~$ node scripts/auto.mjs check</text>
-      <text x="152" y="474" font-size="36" fill="#ff2f3c">all gates green</text>
+    <g filter="url(#soft)" opacity="0.45">
+      <text x="152" y="180" font-size="30" fill="#ff4a3a">hp@offline:~$ node scripts/auto.mjs check</text>
+      <text x="152" y="474" font-size="36" fill="#ff4a3a">all gates green</text>
     </g>
 
-    <text x="152" y="180" font-size="30" fill="#7e0a10" letter-spacing="0.5">hp@offline:~$ node scripts/auto.mjs check</text>
+    <text x="152" y="180" font-size="30" fill="#ff5a48" letter-spacing="0.5">hp@offline:~$ node scripts/auto.mjs check</text>
 
     <g font-size="24" letter-spacing="0.4">
-      <text x="152" y="232" fill="#6a070c">[ ok ]</text>
-      <text x="252" y="232" fill="#8a0e15">cases</text>
-      <text x="430" y="232" fill="#73090f">every case valid</text>
+      <text x="152" y="232" fill="#e8392c">[ ok ]</text>
+      <text x="252" y="232" fill="#ff5a48">cases</text>
+      <text x="430" y="232" fill="#ef4335">every case valid</text>
 
-      <text x="152" y="270" fill="#6a070c">[ ok ]</text>
-      <text x="252" y="270" fill="#8a0e15">tools</text>
-      <text x="430" y="270" fill="#73090f">every tool covered</text>
+      <text x="152" y="270" fill="#e8392c">[ ok ]</text>
+      <text x="252" y="270" fill="#ff5a48">tools</text>
+      <text x="430" y="270" fill="#ef4335">every tool covered</text>
 
-      <text x="152" y="308" fill="#6a070c">[ ok ]</text>
-      <text x="252" y="308" fill="#8a0e15">controls</text>
-      <text x="430" y="308" fill="#73090f">paired to a case</text>
+      <text x="152" y="308" fill="#e8392c">[ ok ]</text>
+      <text x="252" y="308" fill="#ff5a48">controls</text>
+      <text x="430" y="308" fill="#ef4335">paired to a case</text>
 
-      <text x="152" y="346" fill="#6a070c">[ ok ]</text>
-      <text x="252" y="346" fill="#8a0e15">replay</text>
-      <text x="430" y="346" fill="#73090f">alerts fire, twins stay quiet</text>
+      <text x="152" y="346" fill="#e8392c">[ ok ]</text>
+      <text x="252" y="346" fill="#ff5a48">replay</text>
+      <text x="430" y="346" fill="#ef4335">alerts fire, twins stay quiet</text>
 
-      <text x="152" y="384" fill="#6a070c">[ ok ]</text>
-      <text x="252" y="384" fill="#8a0e15">rules</text>
-      <text x="430" y="384" fill="#73090f">sigma and yara agree</text>
+      <text x="152" y="384" fill="#e8392c">[ ok ]</text>
+      <text x="252" y="384" fill="#ff5a48">rules</text>
+      <text x="430" y="384" fill="#ef4335">sigma and yara agree</text>
 
-      <text x="152" y="422" fill="#6a070c">[ ok ]</text>
-      <text x="252" y="422" fill="#8a0e15">offline</text>
-      <text x="430" y="422" fill="#73090f">no key, no network</text>
+      <text x="152" y="422" fill="#e8392c">[ ok ]</text>
+      <text x="252" y="422" fill="#ff5a48">offline</text>
+      <text x="430" y="422" fill="#ef4335">no key, no network</text>
     </g>
 
-    <text x="152" y="476" font-size="36" fill="#840d13" letter-spacing="0.6">all gates green</text>
+    <text x="152" y="476" font-size="36" fill="#ff5a48" letter-spacing="0.6">all gates green</text>
     <!-- cursor: blinks when the renderer runs SVG animation, stays solid otherwise -->
-    <rect x="500" y="446" width="18" height="34" fill="#840d13" opacity="1">
+    <rect x="514" y="446" width="18" height="34" fill="#ff4a3a" opacity="1">
       <animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.49;0.5;1"
                dur="1.1s" repeatCount="indefinite"/>
     </rect>
 
     <!-- what the corpus is made of -->
-    <path d="M930 196v252" stroke="#3d7a20" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.7"/>
+    <path d="M930 196v252" stroke="#8a2a20" stroke-width="1" stroke-dasharray="3 6" stroke-opacity="0.75"/>
     <g font-size="22" letter-spacing="0.3">
-      <text x="990" y="232" fill="#6a070c">├─</text>
-      <text x="1048" y="232" fill="#8a0e15">redteam/</text>
-      <text x="1210" y="232" fill="#6f0810">eval kit</text>
+      <text x="990" y="232" fill="#c92b21">├─</text>
+      <text x="1048" y="232" fill="#ef4335">redteam/</text>
+      <text x="1210" y="232" fill="#d63a2e">eval kit</text>
 
-      <text x="990" y="270" fill="#6a070c">├─</text>
-      <text x="1048" y="270" fill="#8a0e15">blue/</text>
-      <text x="1210" y="270" fill="#6f0810">detections</text>
+      <text x="990" y="270" fill="#c92b21">├─</text>
+      <text x="1048" y="270" fill="#ef4335">blue/</text>
+      <text x="1210" y="270" fill="#d63a2e">detections</text>
 
-      <text x="990" y="308" fill="#6a070c">├─</text>
-      <text x="1048" y="308" fill="#8a0e15">white/</text>
-      <text x="1210" y="308" fill="#6f0810">authority</text>
+      <text x="990" y="308" fill="#c92b21">├─</text>
+      <text x="1048" y="308" fill="#ef4335">white/</text>
+      <text x="1210" y="308" fill="#d63a2e">authority</text>
 
-      <text x="990" y="346" fill="#6a070c">├─</text>
-      <text x="1048" y="346" fill="#8a0e15">gray/</text>
-      <text x="1210" y="346" fill="#6f0810">dual use</text>
+      <text x="990" y="346" fill="#c92b21">├─</text>
+      <text x="1048" y="346" fill="#ef4335">gray/</text>
+      <text x="1210" y="346" fill="#d63a2e">dual use</text>
 
-      <text x="990" y="384" fill="#6a070c">├─</text>
-      <text x="1048" y="384" fill="#8a0e15">black/</text>
-      <text x="1210" y="384" fill="#6f0810">emulation</text>
+      <text x="990" y="384" fill="#c92b21">├─</text>
+      <text x="1048" y="384" fill="#ef4335">black/</text>
+      <text x="1210" y="384" fill="#d63a2e">emulation</text>
 
-      <text x="990" y="422" fill="#6a070c">└─</text>
-      <text x="1048" y="422" fill="#8a0e15">catalogue/</text>
-      <text x="1210" y="422" fill="#6f0810">upstream</text>
+      <text x="990" y="422" fill="#c92b21">└─</text>
+      <text x="1048" y="422" fill="#ef4335">catalogue/</text>
+      <text x="1210" y="422" fill="#d63a2e">upstream</text>
     </g>
   </g>
 
@@ -190,17 +196,17 @@
   <g clip-path="url(#screenClip)">
     <rect x="96" y="112" width="1408" height="408" fill="url(#scan)"/>
     <rect x="96" y="112" width="1408" height="408" fill="url(#vignette)"/>
-    <rect x="96" y="112" width="1408" height="3" fill="#eafff1" opacity="0.4" filter="url(#tight)">
-      <animate attributeName="opacity" values="0.4;0.24;0.4;0.3;0.4" dur="3.4s" repeatCount="indefinite"/>
+    <rect x="96" y="112" width="1408" height="3" fill="#ffe4df" opacity="0.28" filter="url(#tight)">
+      <animate attributeName="opacity" values="0.28;0.16;0.28;0.2;0.28" dur="3.4s" repeatCount="indefinite"/>
     </rect>
   </g>
 
   <!-- bezel highlight -->
   <rect x="80" y="64" width="1440" height="472" rx="18" fill="none"
-        stroke="#bdffd6" stroke-opacity="0.28" stroke-width="1"/>
+        stroke="#9dffb4" stroke-opacity="0.2" stroke-width="1"/>
 
   <!-- corner ticks -->
-  <g stroke="#7a0a11" stroke-width="2" stroke-opacity="0.55" fill="none">
+  <g stroke="#d63a2e" stroke-width="2" stroke-opacity="0.55" fill="none">
     <path d="M20 20h34M20 20v34"/>
     <path d="M1580 20h-34M1580 20v34"/>
     <path d="M20 580h34M20 580v-34"/>
