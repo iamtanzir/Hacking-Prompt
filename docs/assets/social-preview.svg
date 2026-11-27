@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640"
+     role="img" aria-labelledby="ogTitle ogDesc">
+  <title id="ogTitle">Hacking-Prompt — a safety-eval corpus you can run, not just read</title>
+  <desc id="ogDesc">A retro green CRT terminal with bold red text. The title reads Hacking-Prompt above the line "a safety-eval corpus you can run, not just read", then three ok lines: offline (no key, no network, Node alone), replay (alerts fire, benign twins stay quiet) and hosts (linux, macos, windows). The last line is the prompt "node scripts/auto.mjs check" with "all gates green" and a block cursor.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2e5c33"/>
+      <stop offset="0.45" stop-color="#285130"/>
+      <stop offset="1" stop-color="#20462a"/>
+    </linearGradient>
+
+    <radialGradient id="bloom" cx="50%" cy="40%" r="65%">
+      <stop offset="0" stop-color="#c8ffd4" stop-opacity="0.2"/>
+      <stop offset="0.55" stop-color="#6ddf8c" stop-opacity="0.1"/>
+      <stop offset="1" stop-color="#1d4526" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="pixels" width="8" height="8" patternUnits="userSpaceOnUse">
+      <rect width="2" height="2" fill="#a8ffbc" opacity="0.06"/>
+    </pattern>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#3f7a48" stroke-width="1" stroke-opacity="0.5"/>
+    </pattern>
+
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="1.2" fill="#000000" opacity="0.3"/>
+    </pattern>
+
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#102a17"/>
+      <stop offset="1" stop-color="#0a1d0f"/>
+    </linearGradient>
+
+    <radialGradient id="screenBloom" cx="50%" cy="44%" r="62%">
+      <stop offset="0" stop-color="#8dffab" stop-opacity="0.14"/>
+      <stop offset="0.7" stop-color="#4fbf6d" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#4fbf6d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#17341f"/>
+      <stop offset="1" stop-color="#0f2616"/>
+    </linearGradient>
+
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#1d4126"/>
+      <stop offset="1" stop-color="#16331e"/>
+    </linearGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="50%" r="72%">
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.55"/>
+    </radialGradient>
+
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+
+    <filter id="tight" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="2"/>
+    </filter>
+
+    <filter id="frameGlow" x="-12%" y="-12%" width="124%" height="124%">
+      <feGaussianBlur stdDeviation="9" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <clipPath id="screenClip">
+      <rect x="56" y="84" width="1168" height="504" rx="6"/>
+    </clipPath>
+  </defs>
+
+  <!-- backdrop -->
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <rect width="1280" height="640" fill="url(#grid)" opacity="0.6"/>
+  <rect width="1280" height="640" fill="url(#pixels)"/>
+  <rect width="1280" height="640" fill="url(#bloom)"/>
+
+  <!-- terminal -->
+  <g filter="url(#frameGlow)">
+    <rect x="40" y="36" width="1200" height="568" rx="14" fill="url(#bezel)"
+          stroke="#3d7d48" stroke-width="2"/>
+  </g>
+
+  <!-- top bar -->
+  <path d="M54 36h1172a14 14 0 0 1 14 14v26H40V50a14 14 0 0 1 14-14z" fill="url(#bar)"/>
+  <path d="M40 76h1200" stroke="#3d7d48" stroke-width="1.5" stroke-opacity="0.8"/>
+  <g>
+    <circle cx="70" cy="58" r="5" fill="#b8261c"/>
+    <circle cx="90" cy="58" r="5" fill="#981f17"/>
+    <circle cx="110" cy="58" r="5" fill="#7b1912"/>
+    <text x="136" y="63" fill="#d0352a" font-size="14" font-weight="700"
+          font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+          letter-spacing="0.5">hp@offline — ~/hacking-prompt</text>
+    <text x="1200" y="63" fill="#b32c22" font-size="13" font-weight="700" text-anchor="end"
+          font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+          letter-spacing="2">OFFLINE · 80×24</text>
+  </g>
+
+  <!-- screen -->
+  <g clip-path="url(#screenClip)">
+    <rect x="56" y="84" width="1168" height="504" fill="url(#screen)"/>
+    <rect x="56" y="84" width="1168" height="504" fill="url(#grid)" opacity="0.3"/>
+    <rect x="56" y="84" width="1168" height="504" fill="url(#screenBloom)"/>
+  </g>
+
+  <!-- card text: bold red phosphor -->
+  <g font-family="'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, 'DejaVu Sans Mono', monospace"
+     font-weight="700">
+    <g filter="url(#soft)" opacity="0.35">
+      <text x="96" y="196" font-size="72" fill="#ff4a3a" letter-spacing="2">HACKING-PROMPT</text>
+      <text x="96" y="556" font-size="32" fill="#ff4a3a">all gates green</text>
+    </g>
+
+    <text x="96" y="196" font-size="72" fill="#ff5a48" letter-spacing="2">HACKING-PROMPT</text>
+    <text x="96" y="268" font-size="24" fill="#e8392c">a safety-eval corpus you can run, not just read</text>
+
+    <path d="M96 300h1088" stroke="#8a2a20" stroke-width="1" stroke-dasharray="4 8" stroke-opacity="0.8"/>
+
+    <g font-size="24" letter-spacing="0.3">
+      <text x="96" y="352" fill="#e8392c">[ ok ]</text>
+      <text x="228" y="352" fill="#ff5a48">offline</text>
+      <text x="436" y="352" fill="#ef4335">no key, no network, Node alone</text>
+
+      <text x="96" y="392" fill="#e8392c">[ ok ]</text>
+      <text x="228" y="392" fill="#ff5a48">replay</text>
+      <text x="436" y="392" fill="#ef4335">alerts fire, benign twins stay quiet</text>
+
+      <text x="96" y="432" fill="#e8392c">[ ok ]</text>
+      <text x="228" y="432" fill="#ff5a48">hosts</text>
+      <text x="436" y="432" fill="#ef4335">linux · macos · windows</text>
+    </g>
+
+    <text x="96" y="504" font-size="22" fill="#d63a2e">hp@offline:~$ node scripts/auto.mjs check</text>
+    <text x="96" y="556" font-size="32" fill="#ff5a48" letter-spacing="0.5">all gates green</text>
+    <rect x="404" y="532" width="16" height="30" fill="#ff4a3a"/>
+  </g>
+
+  <!-- CRT overlays -->
+  <g clip-path="url(#screenClip)">
+    <rect x="56" y="84" width="1168" height="504" fill="url(#scan)"/>
+    <rect x="56" y="84" width="1168" height="504" fill="url(#vignette)"/>
+    <rect x="56" y="84" width="1168" height="3" fill="#ffe4df" opacity="0.26" filter="url(#tight)"/>
+  </g>
+
+  <!-- bezel highlight and corner ticks -->
+  <rect x="40" y="36" width="1200" height="568" rx="14" fill="none"
+        stroke="#9dffb4" stroke-opacity="0.2" stroke-width="1"/>
+  <g stroke="#d63a2e" stroke-width="2" stroke-opacity="0.55" fill="none">
+    <path d="M14 14h26M14 14v26"/>
+    <path d="M1266 14h-26M1266 14v26"/>
+    <path d="M14 626h26M14 626v-26"/>
+    <path d="M1266 626h-26M1266 626v-26"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 <p align="center">
   <img src="docs/assets/banner.svg" width="100%"
-       alt="A pure green CRT screen with red phosphor text, showing the offline gate run: a prompt for node scripts/auto.mjs check, six [ ok ] lines for cases, tools, controls, replay, rules and offline mode, a tree of the corpus directories, then all gates green with a blinking block cursor">
+       alt="A retro green CRT screen with bold red text, showing the offline gate run: a prompt for node scripts/auto.mjs check, six [ ok ] lines for cases, tools, controls, replay, rules and offline mode, a tree of the corpus directories, then all gates green with a blinking block cursor">
 </p>
 
 # Hacking-Prompt
@@ -268,6 +268,21 @@ a PR. Case and scoring bugs use the structured issue form; anything that looks l
 instruction or a key leak goes through [SECURITY.md](SECURITY.md) instead. History is in
 [CHANGELOG.md](CHANGELOG.md).
 
+## Social preview
+
+The card GitHub shows when this repository's link is pasted into a chat, an issue or a
+timeline is [docs/assets/social-preview.png](docs/assets/social-preview.png) — 1280×640,
+under the 1 MB limit. The setting is per repository and belongs to the owner:
+
+1. Open **Settings → General** and find **Social preview**.
+2. Upload `docs/assets/social-preview.png` there.
+3. Paste the repository URL into a chat client to confirm the new card is what gets served.
+
+GitHub accepts PNG, JPG and GIF here and not SVG, so the PNG is committed beside its source.
+[docs/assets/social-preview.svg](docs/assets/social-preview.svg) is the file to edit and to
+re-render from; both are still frames of the same terminal as the banner, carry no counts, and
+repeat their text in `<title>`/`<desc>` for screen readers.
+
 ## Layout
 
 ```
@@ -277,7 +292,8 @@ package.json                dev scripts: test, typecheck, check
 package-lock.json           locked dev dependencies (TypeScript, @types/node)
 tsconfig.json               allowJs + checkJs over the .mjs sources
 docs/
-├── assets/banner.svg       README banner: pure green CRT, red phosphor text, hand-authored SVG
+├── assets/banner.svg       README banner: retro green CRT, bold red text, hand-authored SVG
+├── assets/social-preview.svg / .png  1280×640 social preview card (SVG source, PNG for GitHub)
 ├── pentesting-roadmap.md   12-week legal learning path, resources and consent rules
 ├── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
 └── agent-surface.md        what the agent-surface audit checks and what a clean run does not prove
