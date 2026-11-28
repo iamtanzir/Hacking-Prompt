@@ -6,6 +6,13 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `scripts/assets.mjs`, `scripts/assets-lib.mjs` and `docs/assets/social-preview.lock.json`: a
+  hash lock for the social-preview card. GitHub serves the PNG and not the SVG, so editing the
+  source and forgetting the render left the uploaded card stale with nothing in the tree to
+  notice. The lock records the sha256, size and dimensions of both files, and the new step of
+  `node scripts/auto.mjs check` fails when one moves without the other, naming the re-render
+  and `--write` commands. Same split as every other gate — a pure rule with a unit test, a thin
+  CLI — and no new dependency: Node's `crypto` plus two big-endian words of the PNG header.
 - `blue/`: cross-site-scripting coverage hardened against generated payloads — a
   `selection_xss_structure` branch in the Sigma rule that matches the shape (an encoded pair of
   angle brackets, an inline `on*=` assignment) rather than a string sample, a sink-plus-decoder
