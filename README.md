@@ -26,7 +26,7 @@ on Linux, macOS and Windows.
 | Telemetry, SIEM, EDR, NDR, DFIR platforms | 17 | `blue/tools-check.mjs` |
 | First-hour playbooks | 17 | `blue/tools-check.mjs` |
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
-| Lab stack cards | 4 | `catalogue/check.mjs` |
+| Lab stack cards | 5 | `catalogue/check.mjs` |
 | Offline gates in `check` | 23 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
 
@@ -320,9 +320,9 @@ portable/                   offline bundle: the same data plus a read-only CLI, 
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
 portable/README.md          one-page guide: copy into a VM, run with node, no install
-catalogue/                  the four upstream projects, indexed and pinned to a commit
+catalogue/                  the five upstream projects, indexed and pinned to a commit
 catalogue/redteam-tools.json  121 public red-team projects in 14 categories, mapped to blue's ATT&CK coverage
-catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT and Giskard
+catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard and ARTEX
 catalogue/upstream.json    pinned commit, licence and archive fallback for each project
 catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)

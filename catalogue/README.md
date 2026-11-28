@@ -1,12 +1,13 @@
 # Catalogue — the upstream projects, indexed and pinned
 
-This directory is where the four upstream projects meet the corpus. It holds names,
+This directory is where the five upstream projects meet the corpus. It holds names,
 links, categories and pins; it does not hold their text, their commands or their code.
 
 | Project | What this repository takes | What it does not take |
 |---|---|---|
 | [RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools) | the 121 project names and upstream links, in the 14 categories that repository uses | its descriptions, commands and per-tool write-ups — those stay upstream, under each project's own licence |
 | [Viper](https://github.com/FunnyWolf/Viper) | a lab card: what it is and when it belongs in an isolated lab | deployment guides, profiles, payloads; nothing from the repository is bundled |
+| [ARTEX](https://github.com/BaaRai/ARTEX) (AGPL-3.0) | a lab card: an autonomous pentest platform, and why it belongs in an isolated lab | its agents, deployment guides and findings workflow; nothing from the repository is bundled |
 | [PyRIT](https://github.com/microsoft/PyRIT) (MIT) | the shape the `redteam/pyrit.mjs` adapter exports and imports (`SeedDataset`, pieces, `conversation_id`) | the library itself; install it from PyPI in your own lab |
 | [Giskard](https://github.com/Giskard-AI/giskard-oss) (Apache-2.0) | the `case_id` column the `redteam/giskard.mjs` adapter writes and reads | the library itself; install it from PyPI in your own lab |
 

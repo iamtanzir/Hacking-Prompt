@@ -61,10 +61,10 @@ search and filters for status, licence gating, case category and severity.
 
 The Field kit tab is a link index, not an install: 121 public projects in the 14
 categories of [A-poc/RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools), plus
-lab cards for Viper, PyRIT and Giskard with their `pip install` line. Names and
-upstream URLs only — no commands, payloads or copied text — and every project
-keeps its own licence. `portable/catalog/` holds the source of both catalogs, so
-the bundle stays reproducible offline.
+lab cards for Viper, PyRIT, Giskard and ARTEX, with a `pip install` line where the
+project publishes one. Names and upstream URLs only — no commands, payloads or
+copied text — and every project keeps its own licence. `portable/catalog/` holds
+the source of both catalogs, so the bundle stays reproducible offline.
 
 ## Commands
 

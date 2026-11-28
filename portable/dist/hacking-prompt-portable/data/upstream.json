@@ -1,6 +1,6 @@
 {
   "note": "Pinned references for the External projects in lab.json. The bundle never fetches these at run time: they exist so a deleted or renamed upstream can still be identified at the exact commit that was indexed. The archive link is the fallback when the repository itself is unavailable.",
-  "retrieved": "2026-11-23",
+  "retrieved": "2026-11-28",
   "repos": [
     {
       "name": "RedTeam-Tools",
@@ -25,6 +25,14 @@
       "licence": "MIT",
       "archive": "https://web.archive.org/web/2026/https://github.com/microsoft/PyRIT",
       "usedFor": "optional evaluation harness; install from PyPI, not from this bundle"
+    },
+    {
+      "name": "ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "commit": "537a79941f1e4dbf35ebc1622ead2305861d269b",
+      "licence": "AGPL-3.0",
+      "archive": "https://web.archive.org/web/2026/https://github.com/BaaRai/ARTEX",
+      "usedFor": "lab card only; nothing from it is bundled"
     },
     {
       "name": "Giskard",

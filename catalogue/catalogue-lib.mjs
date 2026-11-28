@@ -1,9 +1,9 @@
 /**
- * Catalogue rule: the four upstream projects this repository indexes, and what the
+ * Catalogue rule: the five upstream projects this repository indexes, and what the
  * index is allowed to claim about them.
  *
  *   catalogue/redteam-tools.json   121 upstream project links, in 14 categories
- *   catalogue/lab.json             the four projects as lab cards
+ *   catalogue/lab.json             the five projects as lab cards
  *   catalogue/upstream.json        pinned commit, licence and archive per project
  *
  * Two things are enforced here and nothing else:
