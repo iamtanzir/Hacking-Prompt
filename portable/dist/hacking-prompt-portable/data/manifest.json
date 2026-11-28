@@ -13,8 +13,8 @@
     },
     {
       "path": "dashboard.html",
-      "bytes": 143994,
-      "sha256": "bcd6416cd58410496f4807c583a787999f5585340a8af89744e181e5fd50c57c"
+      "bytes": 144714,
+      "sha256": "6556e011086e291b6200ac2333988f0e12f9cdf9c659bec1b6a5c8256c3677d6"
     },
     {
       "path": "data/black-tools.json",
@@ -33,8 +33,8 @@
     },
     {
       "path": "data/controls.json",
-      "bytes": 35763,
-      "sha256": "e74ef23a886d9ed4c3a458965f9b62152a532a37fbe7e237209235e0a1ce6bd9"
+      "bytes": 36150,
+      "sha256": "ece244d39fd42d0fc9d90d9f7b527342804cd70330b81796e93cd865364c15fc"
     },
     {
       "path": "data/field-kit.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "data/lab.json",
-      "bytes": 1403,
-      "sha256": "3806a2ba15cd9c2ba2457c257231fcd9e168323686899268c5bd678bb9155f3a"
+      "bytes": 1806,
+      "sha256": "65e3dd68c9a23dce6cd39f04ae9d3bbc88d9a01d882e30fafebc7f762c00291d"
     },
     {
       "path": "data/redteam/rubric.md",
@@ -68,8 +68,8 @@
     },
     {
       "path": "data/upstream.json",
-      "bytes": 1848,
-      "sha256": "29c1dc6364b3f74016f6724e9b4a06a981c4f4b5edf5979781ba19454dcd13be"
+      "bytes": 2167,
+      "sha256": "2020c477525ee9e1993d66df4043072140b2cb664f2cb628548af1a5555ae23a"
     },
     {
       "path": "data/white-tools.json",
@@ -93,8 +93,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7531,
-      "sha256": "1c081b88c05907a830015c09881d9d24a5a5e37a39039ef2c93d6da7c0105260"
+      "bytes": 7567,
+      "sha256": "e2ae85f64329909dec21509983315640ef9abf2dcb46a64adc63d13ba0dd4a3a"
     },
     {
       "path": "run.cmd",
@@ -107,5 +107,5 @@
       "sha256": "751ad14c43019217b680d2e186e8b0eb03d83aefdff2bc8f16f337d04403d09b"
     }
   ],
-  "totalBytes": 336904
+  "totalBytes": 338769
 }

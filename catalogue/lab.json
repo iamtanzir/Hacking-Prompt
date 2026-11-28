@@ -22,6 +22,12 @@
       "install": "pip install pyrit"
     },
     {
+      "name": "ARTEX",
+      "category": "Autonomous pentest platform",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "note": "Self-hosted, model-agnostic system that runs autonomous penetration-testing agents and keeps evidence for each finding. AGPL-3.0, so anything built on it stays open. Runs only inside an isolated lab network; its own README covers requirements and setup."
+    },
+    {
       "name": "Giskard",
       "category": "ML model testing",
       "url": "https://github.com/Giskard-AI/giskard-oss",

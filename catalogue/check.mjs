@@ -4,7 +4,7 @@
  *
  *   node catalogue/check.mjs
  *
- * Checks the four upstream projects this repository indexes and the 121-link
+ * Checks the five upstream projects this repository indexes and the 121-link
  * index built from RedTeam-Tools: every link is https and unique, every category
  * maps only to ATT&CK techniques the blue-team controls cover, and every project
  * is pinned to a commit with a licence note and an archive fallback. Categories

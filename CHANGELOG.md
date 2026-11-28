@@ -6,6 +6,10 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `catalogue/`: [ARTEX](https://github.com/BaaRai/ARTEX) as a fifth lab card and pin — a
+  self-hosted, model-agnostic autonomous pentest platform (Go and PostgreSQL, AGPL-3.0).
+  Card, link, pinned commit and archive fallback only; its agents, deployment and findings
+  workflow stay upstream under its own licence, and it belongs in an isolated lab network.
 - `scripts/assets.mjs`, `scripts/assets-lib.mjs` and `docs/assets/social-preview.lock.json`: a
   hash lock for the social-preview card. GitHub serves the PNG and not the SVG, so editing the
   source and forgetting the render left the uploaded card stale with nothing in the tree to
