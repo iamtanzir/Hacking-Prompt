@@ -13,7 +13,7 @@ on Linux, macOS and Windows.
 
 [![redteam eval checks](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml/badge.svg)](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml)
 
-![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-22-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
+![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-23-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
 
 | Measure | Count | What checks it |
 |---|---:|---|
@@ -27,7 +27,7 @@ on Linux, macOS and Windows.
 | First-hour playbooks | 17 | `blue/tools-check.mjs` |
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
 | Lab stack cards | 4 | `catalogue/check.mjs` |
-| Offline gates in `check` | 22 | `node scripts/auto.mjs check` |
+| Offline gates in `check` | 23 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
 
 <!-- stats:end -->
@@ -283,6 +283,21 @@ GitHub accepts PNG, JPG and GIF here and not SVG, so the PNG is committed beside
 re-render from; both are still frames of the same terminal as the banner, carry no counts, and
 repeat their text in `<title>`/`<desc>` for screen readers.
 
+Because the setting reads the PNG, editing only the SVG would leave the uploaded card stale
+while the source looked fixed. `docs/assets/social-preview.lock.json` records the sha256, size
+and dimensions of both files, and `node scripts/assets.mjs` — a step of
+`node scripts/auto.mjs check` — fails when one moves without the other and says which command
+fixes it:
+
+```bash
+node scripts/assets.mjs            # the check the gates run: hashes, 1280×640, 1 MB limit
+node scripts/assets.mjs --write    # re-record the lock, after the PNG has been re-rendered
+node scripts/assets.mjs --print    # the lock --write would produce, without writing it
+```
+
+The guard compares hashes, dimensions and the upload limit; it does not look at pixels, which
+would need a rasteriser in the gates. Review the render yourself before recording it.
+
 ## Layout
 
 ```
@@ -355,7 +370,9 @@ scripts/
 ├── check.sh                bash wrapper around `auto.mjs check`
 ├── achievements.mjs        git-derived achievement report: generates docs/achievement-report.md + docs/achievements.json, `--verify` re-checks both against the recorded commit
 ├── agent-surface.mjs       CLI: audits AGENTS.md, skills, hooks and agent configuration
-└── agent-surface-lib.mjs   pure audit rules (unit tested)
+├── agent-surface-lib.mjs   pure audit rules (unit tested)
+├── assets.mjs              CLI: the social-preview PNG still matches the SVG it was rendered from
+└── assets-lib.mjs          pure hash-pair rule (unit tested)
 .github/workflows/
 └── redteam.yml             CI: validate cases, smoke-test every tool
 redteam/

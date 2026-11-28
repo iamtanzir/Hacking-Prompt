@@ -1,0 +1,13 @@
+{
+  "what": "sha256 of the social-preview SVG and of the PNG rendered from it. Written by `node scripts/assets.mjs --write`; checked by `node scripts/auto.mjs check`.",
+  "svg": {
+    "sha256": "7a243450099783ab56143821b5d389bbb40763e1fc3f235ad811805bf90e1663",
+    "bytes": 7252
+  },
+  "png": {
+    "sha256": "ccdbbf5642fe6ac698c338949514d2734ea1f03b5f7ccd79bed55611cd81f3e3",
+    "bytes": 323579,
+    "width": 1280,
+    "height": 640
+  }
+}

@@ -53,6 +53,7 @@ node lab/pipeline.mjs --stub --limit 5   # export → run → import → score, 
 node teams/check.mjs                    # the colour packs agree
 node scripts/agent-surface.mjs          # audit this repo's own agent surface
 node scripts/achievements.mjs --verify  # committed report still matches git
+node scripts/assets.mjs                 # the social-preview PNG still matches its SVG
 ```
 
 The portable bundle under `portable/dist/` is generated: run `node portable/build.mjs` and
