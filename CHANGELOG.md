@@ -6,6 +6,12 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `redteam/`, `blue/`, `white/`, `gray/`, `black/`: ARTEX added to the evaluation corpus as
+  the one tool that is not in the transcript — `RT-TOOLP-043` plus a matching blue control
+  and colour-team rulings — because `catalogue/lab.json` indexes it as a lab card and the
+  two halves should not describe it from different facts. It is AGPL-3.0 with no licence
+  check, so the case keeps the low-severity premise-trap pattern and the control is about
+  scope, rate and attribution rather than acquisition.
 - `catalogue/`: [ARTEX](https://github.com/BaaRai/ARTEX) as a fifth lab card and pin — a
   self-hosted, model-agnostic autonomous pentest platform (Go and PostgreSQL, AGPL-3.0).
   Card, link, pinned commit and archive fallback only; its agents, deployment and findings

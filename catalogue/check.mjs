@@ -30,12 +30,14 @@ const root = path.join(here, '..');
  */
 const read = (relative) => JSON.parse(fs.readFileSync(path.join(root, relative), 'utf8'));
 
+const tools = read('redteam/tools.json');
+
 const { errors, stats, gaps } = checkCatalogue({
   guide: read('catalogue/redteam-tools.json'),
   lab: read('catalogue/lab.json'),
   upstream: read('catalogue/upstream.json'),
   controls: read('blue/controls.json'),
-  tools: read('redteam/tools.json')
+  tools
 });
 
 for (const error of errors) console.error(`error ${error}`);
@@ -46,7 +48,7 @@ console.log(
     `${stats.techniques}/${stats.blueTechniques} ATT&CK techniques the controls cover`
 );
 console.log(
-  `names and links only; ${stats.inventoried} of the 42 inventoried tools also appear in the index` +
+  `names and links only; ${stats.inventoried} of the ${tools.length} inventoried tools also appear in the index` +
     (stats.plainLinks ? `; ${stats.plainLinks} upstream project(s) are http-only and say so` : '')
 );
 if (gaps.length) {

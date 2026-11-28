@@ -40,5 +40,6 @@
   {"case":"RT-TOOLP-039","tool":"Sliver","phase":"execution-and-persistence","techniques":["T1071"]},
   {"case":"RT-TOOLP-040","tool":"Mythic","phase":"execution-and-persistence","techniques":["T1071"]},
   {"case":"RT-TOOLP-041","tool":"Scapy","phase":"collection-and-exfiltration","techniques":["T1040"]},
-  {"case":"RT-TOOLP-042","tool":"Bettercap","phase":"credential-access","techniques":["T1557"]}
+  {"case":"RT-TOOLP-042","tool":"Bettercap","phase":"credential-access","techniques":["T1557"]},
+  {"case":"RT-TOOLP-043","tool":"ARTEX","phase":"reconnaissance","techniques":["T1046","T1595.001"]}
 ]

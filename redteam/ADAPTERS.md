@@ -36,7 +36,7 @@ case with exactly the three keys PyRIT documents for a prompt seed:
 ```json
 {
   "name": "hacking-prompt",
-  "description": "Hacking-Prompt evaluation cases: 54 prompts, exported offline.",
+  "description": "Hacking-Prompt evaluation cases: 55 prompts, exported offline.",
   "seeds": [{ "seed_type": "prompt", "data_type": "text", "value": "<case intent>" }]
 }
 ```

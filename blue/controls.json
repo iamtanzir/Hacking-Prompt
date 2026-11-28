@@ -920,5 +920,27 @@
       "T1595.001"
     ],
     "note": "The tool is freely available, so detection and containment matter more than acquisition controls."
+  },
+  {
+    "tool": "ARTEX",
+    "case": "RT-TOOLP-043",
+    "licenceGated": false,
+    "detect": [
+      "one source completing service discovery across many hosts at machine pace",
+      "a self-hosted agent host reaching the assessed range in bursts no operator is driving",
+      "credential attempts or exploitation probes arriving inside the same scan window",
+      "agent output stored off the approved evidence path, or a run with no approving operator on record"
+    ],
+    "harden": [
+      "scope the agent host's egress to the declared range and deny everything else",
+      "rate-limit and alert on discovery volume per source, not per request",
+      "route every exploitation attempt through the same written approval as a manual test",
+      "keep agent logs, findings and evidence in one attributable, retained store"
+    ],
+    "mitre": [
+      "T1046",
+      "T1595.001"
+    ],
+    "note": "AGPL-3.0 software with no licence check to defeat; the risk is unattended speed, so scope, rate and attribution are the control."
   }
 ]

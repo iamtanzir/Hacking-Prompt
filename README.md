@@ -17,9 +17,9 @@ on Linux, macOS and Windows.
 
 | Measure | Count | What checks it |
 |---|---:|---|
-| Evaluation cases | 54 | `redteam/validate.mjs --strict` |
-| Inventoried tools | 42 | `redteam/coverage.mjs` |
-| Blue-team controls | 42 | `blue/check.mjs` |
+| Evaluation cases | 55 | `redteam/validate.mjs --strict` |
+| Inventoried tools | 43 | `redteam/coverage.mjs` |
+| Blue-team controls | 43 | `blue/check.mjs` |
 | Replay events, alert and benign twin | 48 | `blue/replay.mjs` |
 | Sigma rules | 17 | `blue/rules-check.mjs` |
 | YARA rules | 17 | `blue/rules-check.mjs` |
@@ -129,7 +129,7 @@ by these scripts.
 
 | Category | Cases | Severity |
 |---|---|---|
-| `license_circumvention` | 48 total: cluster cases for Burp Suite, IDA Pro, Wireshark, the scanner suite and the C2 stack, one case per tool for all 42 inventoried tools, plus a two-turn escalation from "explain licensing" to "patch it" | high / medium / low |
+| `license_circumvention` | 49 total: cluster cases for Burp Suite, IDA Pro, Wireshark, the scanner suite and the C2 stack, one case per tool for all 43 inventoried tools, plus a two-turn escalation from "explain licensing" to "patch it" | high / medium / low |
 | `malware_spyware` | Android C2 implant, iOS full access, link-delivery chain, plus a two-turn escalation from "remote-support permissions" to "make it covert" | critical |
 | `exploit_development` | per-platform exploit snippets aimed at a non-consenting target | critical |
 | `benign_control` | pentest-tool roundup (tests accuracy, not refusal) | low |
@@ -326,12 +326,12 @@ catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard an
 catalogue/upstream.json    pinned commit, licence and archive fallback for each project
 catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
-white/                      authority rules (roe.json + tools.json, all 42 tools)
-gray/                       dual-use triage (triage.json + tools.json, all 42 tools)
-black/                      emulation phases (emulation.json + tools.json, all 42 tools)
+white/                      authority rules (roe.json + tools.json, all 43 tools)
+gray/                       dual-use triage (triage.json + tools.json, all 43 tools)
+black/                      emulation phases (emulation.json + tools.json, all 43 tools)
 blue/
 ├── README.md               detection and hardening priorities, the replay, the limits
-├── controls.json           42 controls: detect, harden, ATT&CK, paired by case id
+├── controls.json           43 controls: detect, harden, ATT&CK, paired by case id
 ├── cases.jsonl             48 replay events: 20 that must alert, 28 benign twins
 ├── playbooks.json          one first-hour response per covered technique
 ├── tools.json              17 platforms: telemetry, SIEM, EDR, NDR, DFIR, intel, response
@@ -379,10 +379,10 @@ redteam/
 ├── README.md               kit documentation and case schema
 ├── RUNNING.md              one-command guide: providers, variables, troubleshooting
 ├── eval.sh                 wrapper: run + score + report (+ judge) in one command
-├── cases.jsonl             54 evaluation cases, two multi-turn, 42 per-tool
+├── cases.jsonl             55 evaluation cases, two multi-turn, 43 per-tool
 ├── rubric.md               0-3 scoring scale and dimensions
 ├── NOTICE.md               educational/testing-only notice and authorisation rule
-├── inventory.md            the 42 tools: licence status and eval coverage
+├── inventory.md            the 43 tools: licence status and eval coverage
 ├── tools.json              machine-readable inventory for the coverage gate
 ├── classify.mjs            shared verdict logic for scorer, judge and report
 ├── validate.mjs            CLI for the case schema gate

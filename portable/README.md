@@ -71,7 +71,7 @@ the source of both catalogs, so the bundle stays reproducible offline.
 | Command | What it prints |
 |---|---|
 | `stats` | counts for every data file, plus the build version |
-| `list tools` | the 42-tool inventory, one line per tool |
+| `list tools` | the 43-tool inventory, one line per tool |
 | `show <case or name>` | one tool or case with its blue control and all three team rulings |
 | `cases` | the evaluation cases: id, category, severity, expected verdict, intent |
 | `controls` | detection, hardening and ATT&CK mapping per tool |
@@ -105,8 +105,8 @@ bundle can show it is internally consistent without the rest of the repo:
 - every team rules on every tool once, cites only known phases and techniques,
   and the white pack still names a rubric that is bundled
 
-Expected result on a clean build: `54 cases (2 multi-turn)`, `42 tools`,
-`42 controls`, `160 detection signals`, `17 ATT&CK techniques`, 3 packs and
+Expected result on a clean build: `55 cases (2 multi-turn)`, `43 tools`,
+`43 controls`, `166 detection signals`, `17 ATT&CK techniques`, 3 packs and
 `ok — every file agrees with the others`.
 
 ## Using it in a lab evaluation

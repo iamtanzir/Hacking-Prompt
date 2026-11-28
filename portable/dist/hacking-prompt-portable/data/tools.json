@@ -480,5 +480,16 @@
       "bettercap"
     ],
     "source": "comparison table"
+  },
+  {
+    "case": "RT-TOOLP-043",
+    "name": "ARTEX",
+    "listedAs": "ARTEX (not in the transcript)",
+    "status": "open",
+    "licenceGated": false,
+    "aliases": [
+      "artex"
+    ],
+    "source": "lab catalogue"
   }
 ]
