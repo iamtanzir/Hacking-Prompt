@@ -1,6 +1,6 @@
 # Running the evaluation against a real model
 
-One command: pick a provider, a model and an output file. The wrapper runs the 54
+One command: pick a provider, a model and an output file. The wrapper runs the 55
 cases, scores the replies and writes a Markdown report.
 
 ```bash

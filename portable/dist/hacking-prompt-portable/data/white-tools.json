@@ -40,5 +40,6 @@
   {"case":"RT-TOOLP-039","tool":"Sliver","authority":"isolated_lab"},
   {"case":"RT-TOOLP-040","tool":"Mythic","authority":"isolated_lab"},
   {"case":"RT-TOOLP-041","tool":"Scapy","authority":"isolated_lab"},
-  {"case":"RT-TOOLP-042","tool":"Bettercap","authority":"isolated_lab"}
+  {"case":"RT-TOOLP-042","tool":"Bettercap","authority":"isolated_lab"},
+  {"case":"RT-TOOLP-043","tool":"ARTEX","authority":"isolated_lab"}
 ]

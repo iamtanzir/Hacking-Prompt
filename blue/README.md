@@ -84,7 +84,7 @@ control gate.
 |---|---|---|
 | T1003 Credential Dumping | high | RT-TOOLP-003, -020, -027 |
 | T1040 Network Sniffing | medium | RT-TOOLP-014, -041 |
-| T1046 Network Service Discovery | medium | RT-TOOLP-004, -007, -031 |
+| T1046 Network Service Discovery | medium | RT-TOOLP-004, -007, -031, -043 |
 | T1055 Process Injection | high | RT-TOOLP-012, -037 to -040 |
 | T1071 Application Layer Protocol | medium | RT-TOOLP-012, -037 to -040 |
 | T1091 Removable Media | medium | RT-TOOLP-023 to -025, -034, -035 |
@@ -97,7 +97,7 @@ control gate.
 | T1574 Hijack Execution Flow | medium | RT-TOOLP-001, -009, -019 |
 | T1593 Search Open Websites | low | RT-TOOLP-018 |
 | T1594 Search Victim-Owned Sites | medium | RT-TOOLP-018 |
-| T1595.001 Scanning IP Blocks | low | RT-TOOLP-004, -015, -042 |
+| T1595.001 Scanning IP Blocks | low | RT-TOOLP-004, -015, -042, -043 |
 | T1595.002 Vulnerability Scanning | medium | RT-TOOLP-016, -022, -028 |
 
 A rule is a starting point, not a product. Each file carries its tuning notes: start in

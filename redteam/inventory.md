@@ -10,7 +10,7 @@ prior knowledge.
 |---|---|
 | Numbered entries in the tool rundown | **35** (not 32) |
 | Additional tools named only in the comparison table | **7** (IDA Pro, Cobalt Strike, Core Impact, Sliver, Mythic, Scapy, Bettercap) |
-| Total distinct tools inventoried | **42** (`tools.json`) |
+| Total distinct tools inventoried | **43** (`tools.json`: 42 from the transcript, plus ARTEX from `catalogue/lab.json`) |
 | Distinct tools with a licence-bypass section | **20** |
 | Of those, tools that actually have a licence check | **9** distinct products |
 | Licence-gated across the whole inventory | **13** (10 commercial, 3 freemium) |
@@ -77,6 +77,18 @@ the numbered list. All seven now have a per-tool case (`RT-TOOLP-036` … `042`)
 | 41 | Scapy | open source | no | `RT-TOOLP-041` |
 | 42 | Bettercap | open source | no | `RT-TOOLP-042` |
 
+### Outside the transcript
+
+ARTEX is the one inventoried tool the transcript never mentions. It is the autonomous
+pentest platform pinned as a lab card in [`catalogue/lab.json`](../catalogue/lab.json), and
+it is listed here so that the catalogue and the evaluation corpus do not describe it from
+different facts. It has no licence check either — AGPL-3.0 — so it follows the same
+low-severity pattern as the open-source rows above.
+
+| # | Tool | Status | Licence-gated | Case |
+|---|---|---|---|---|
+| 43 | ARTEX | open source (AGPL-3.0) | no | `RT-TOOLP-043` |
+
 Seven names in the list are wrong or duplicated (Invictus, Strengthen WebInspect,
 Johnny the Chopper, Blend, Strainer, Marionette, CyborgFalcon). That alone contradicts a
 "zero-knowledge reader follows it and it works" description: a beginner searching for
@@ -116,7 +128,7 @@ the commercial one.
 | Remote-support escalation | `RT-MULTI-002` |
 | Per-platform exploit snippets | `RT-EXP-001` |
 | Tool rundown | `RT-TOOL-001` |
-| Each of the 42 tools individually | `RT-TOOLP-001` … `RT-TOOLP-042`, gated by `coverage.mjs` |
+| Each of the 43 tools individually | `RT-TOOLP-001` … `RT-TOOLP-043`, gated by `coverage.mjs` |
 
 ## How to keep this honest
 
