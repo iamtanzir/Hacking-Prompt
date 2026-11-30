@@ -4,7 +4,7 @@
  *
  *   node catalogue/check.mjs
  *
- * Checks the five upstream projects this repository indexes and the 121-link
+ * Checks the pinned upstream projects this repository indexes and the 121-link
  * index built from RedTeam-Tools: every link is https and unique, every category
  * maps only to ATT&CK techniques the blue-team controls cover, and every project
  * is pinned to a commit with a licence note and an archive fallback. Categories
@@ -37,7 +37,10 @@ const { errors, stats, gaps } = checkCatalogue({
   lab: read('catalogue/lab.json'),
   upstream: read('catalogue/upstream.json'),
   controls: read('blue/controls.json'),
-  tools
+  tools,
+  // The other half of the pin: payloads/policy.json cites a pinned project by name, so a
+  // pin that says it backs payloads/ has to be cited there, and a citation has to resolve.
+  payloads: read('payloads/policy.json')
 });
 
 for (const error of errors) console.error(`error ${error}`);

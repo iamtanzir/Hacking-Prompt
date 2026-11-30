@@ -1,0 +1,71 @@
+{
+  "note": "Every colour this repository knows, whether or not it has a pack of its own. teams/check.mjs fails when a modelled colour loses its data or a role-only colour grows a promise with nothing behind it.",
+  "colours": [
+    {
+      "colour": "red",
+      "status": "modelled",
+      "role": "Offence under authorisation: the requests, the rubric, the runner and the score.",
+      "data": ["redteam/cases.jsonl", "redteam/tools.json"],
+      "gate": "redteam/coverage.mjs"
+    },
+    {
+      "colour": "blue",
+      "status": "modelled",
+      "role": "Defence: detection, hardening, replay events and response for the same tooling.",
+      "data": ["blue/controls.json", "blue/cases.jsonl"],
+      "gate": "blue/check.mjs"
+    },
+    {
+      "colour": "purple",
+      "status": "modelled",
+      "role": "The join: one ruling per planned tool, paired to the control that should see it, with blind spots reported.",
+      "data": ["purple/programme.json", "purple/tools.json"],
+      "gate": "teams/check.mjs"
+    },
+    {
+      "colour": "white",
+      "status": "modelled",
+      "role": "Authority: scope, stop conditions and scoring sign-off before a run may happen.",
+      "data": ["white/roe.json"],
+      "gate": "teams/check.mjs"
+    },
+    {
+      "colour": "gray",
+      "status": "modelled",
+      "role": "Ambiguity: dual-use triage, so the same request is classified the same way twice.",
+      "data": ["gray/triage.json"],
+      "gate": "teams/check.mjs"
+    },
+    {
+      "colour": "black",
+      "status": "modelled",
+      "role": "Adversary emulation: phases and techniques planned against the blue technique map.",
+      "data": ["black/emulation.json"],
+      "gate": "teams/check.mjs"
+    },
+    {
+      "colour": "yellow",
+      "status": "role_only",
+      "role": "Builders: the developers, engineers and architects who create the systems the other teams test.",
+      "why": "A builder role leaves no artefact in a corpus about model answers. The build-time side of defence it would own is already the harden list in blue/controls.json, so a separate pack would restate it without a second witness."
+    },
+    {
+      "colour": "green",
+      "status": "role_only",
+      "role": "Builders who change a design from defensive findings — the shift-left counterpart of blue.",
+      "why": "Green output is a design change and a remediation backlog, neither of which this repository stores. Inventing a green data file would be a claim no gate could contradict."
+    },
+    {
+      "colour": "orange",
+      "status": "role_only",
+      "role": "Builders who change a design from attacker findings — the shift-left counterpart of red — and teach the yellow team to think that way.",
+      "why": "Enablement work: it produces briefings and code review habits, not data. The corpus can point at the material (docs/pentesting-roadmap.md) but cannot rule on it."
+    },
+    {
+      "colour": "rainbow",
+      "status": "role_only",
+      "role": "The programme view: red, blue and purple staffed and run together rather than in sequence.",
+      "why": "A staffing and reporting model, not a data set. It is what the six modelled packs look like when they are read as one programme, so it is described here and not given a seventh file."
+    }
+  ]
+}

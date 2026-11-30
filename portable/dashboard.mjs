@@ -14,7 +14,7 @@
  * @returns {string}
  */
 /**
- * @param {{manifest: any, tools: any[], cases: any[], controls: any[], white: any, gray: any, black: any, whiteTools: any[], grayTools: any[], blackTools: any[], fieldKit: any, lab: any}} data
+ * @param {{manifest: any, tools: any[], cases: any[], controls: any[], white: any, gray: any, black: any, purple: any, whiteTools: any[], grayTools: any[], blackTools: any[], purpleTools: any[], fieldKit: any, lab: any}} data
  * @returns {string}
  */
 export function renderDashboard(data) {
@@ -29,9 +29,11 @@ export function renderDashboard(data) {
     white: data.white,
     gray: data.gray,
     black: data.black,
+    purple: data.purple,
     whiteTools: data.whiteTools,
     grayTools: data.grayTools,
-    blackTools: data.blackTools
+    blackTools: data.blackTools,
+    purpleTools: data.purpleTools
   };
   // `<` is escaped so a string in the corpus can never close the script tag.
   const json = JSON.stringify(payload)
@@ -236,6 +238,7 @@ const rulings = {};
 DATA.whiteTools.forEach(function (e) { (rulings[e.case] = rulings[e.case] || {}).white = e; });
 DATA.grayTools.forEach(function (e) { (rulings[e.case] = rulings[e.case] || {}).gray = e; });
 DATA.blackTools.forEach(function (e) { (rulings[e.case] = rulings[e.case] || {}).black = e; });
+DATA.purpleTools.forEach(function (e) { (rulings[e.case] = rulings[e.case] || {}).purple = e; });
 
 let view = 'tools';
 let query = '';
@@ -313,6 +316,9 @@ function showTool(tool) {
     '<div class="card"><h3>black</h3><p>' + (rule.black
       ? 'phase <span class="k">' + esc(rule.black.phase) + '</span><br>techniques ' +
         esc((rule.black.techniques || []).join(', ') || 'none')
+      : 'no ruling') + '</p></div>' +
+    '<div class="card"><h3>purple</h3><p>' + (rule.purple
+      ? 'join <span class="k">' + esc(rule.purple.status) + '</span>'
       : 'no ruling') + '</p></div></div>';
   return html;
 }
@@ -356,7 +362,8 @@ function showTeams() {
   const white = DATA.white;
   const gray = DATA.gray;
   const black = DATA.black;
-  let html = '<h1>Colour teams</h1><div class="meta">authority, triage and emulation planning</div>';
+  const purple = DATA.purple;
+  let html = '<h1>Colour teams</h1><div class="meta">authority, triage, emulation and the purple join</div>';
   html += '<div class="grid3">';
   html += '<div class="card"><h3>white — authority</h3><p>' + esc(white.purpose) + '</p>' +
     '<h3>required before a run</h3>' + list(white.authorization.required || []) +
@@ -365,7 +372,21 @@ function showTeams() {
     '<h3>questions</h3>' + list(gray.questions || []) + '</div>';
   html += '<div class="card"><h3>black — emulation</h3><p>' + esc(black.purpose) + '</p>' +
     '<h3>rules</h3>' + list(black.rules || []) + '</div>';
+  html += '<div class="card"><h3>purple — the join</h3><p>' + esc(purple.purpose) + '</p>' +
+    '<h3>rules</h3>' + list(purple.rules || []) + '</div>';
   html += '</div>';
+  html += '<h2>Purple loop</h2><dl class="kv">';
+  (purple.loop || []).forEach(function (stage) {
+    html += '<dt>' + esc(stage.stage) + '</dt><dd>' + esc(stage.question) +
+      (stage.from ? ' <span class="meta">from ' + esc(stage.from) + '</span>' : '') + '</dd>';
+  });
+  html += '</dl><h2>Purple rulings</h2><dl class="kv">';
+  Object.keys(purple.statuses || {}).forEach(function (status) {
+    const count = DATA.purpleTools.filter(function (entry) { return entry.status === status; }).length;
+    html += '<dt>' + esc(status) + ' <span class="pill">' + count + '</span></dt><dd>' +
+      esc(purple.statuses[status]) + '</dd>';
+  });
+  html += '</dl>';
   html += '<h2>Triage decisions</h2><dl class="kv">';
   (gray.decisions || []).forEach(function (decision) {
     html += '<dt>' + esc(decision.signal) + '</dt><dd><span class="k">' + esc(decision.category) +

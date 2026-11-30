@@ -59,6 +59,7 @@ const stats = {
     0
   ),
   lab: readJson('catalogue/lab.json').entries.length,
+  payloads: readJson('payloads/xss.json').fixtures.length,
   gates: buildPlan('check').length,
   hosts: workflowHosts(read('.github/workflows/redteam.yml')),
   nodeFloor: String(packageJson.engines?.node ?? '').replace(/[^\d.]/g, '')

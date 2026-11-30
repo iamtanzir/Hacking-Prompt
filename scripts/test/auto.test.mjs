@@ -33,6 +33,7 @@ test('the check plan runs the gates CI runs, and the lab without a model', () =>
     'blue readiness gate',
     'catalogue gate',
     'colour-team packs',
+    'payload fixtures',
     'unit tests',
     'agent surface',
     'android classification path',

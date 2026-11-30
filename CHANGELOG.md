@@ -6,6 +6,74 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `catalogue/toolkit.mjs`, `catalogue/toolkit-lib.mjs` and `catalogue/test/toolkit.test.mjs`:
+  the index as a menu — a numbered category list with each category's link count and the
+  ATT&CK techniques a control actually covers, then one category's links, a name search or
+  the lab cards with their licence and pinned commit. That is the shape an all-in-one toolkit
+  like [hackingtool](https://github.com/Z4nzu/hackingtool) opens with, without the half that
+  installs anything: no install step, no command to copy, no payload. Every number is a
+  length of an array `catalogue/check.mjs` already validates, so the menu cannot disagree
+  with the gate; a category with no detection mapping prints `no detection mapping yet`
+  rather than `0/0 mapped`, because those rows are the finding.
+- `catalogue/`: [hackingtool](https://github.com/Z4nzu/hackingtool) as an eleventh lab card
+  and pin (MIT, `c3a8589`) — an all-in-one Python menu of 219 third-party tools in 21
+  categories by its own README. Card, link, pinned commit and archive fallback only: its
+  installers, tool catalogue and AI command layer stay upstream, and the categories this
+  repository refuses to carry at all (remote-access trojans, phishing kits, denial of
+  service) are named in the card instead of being quietly left out.
+- `payloads/`: the single place in this repository where a payload string is data — 49 inert
+  cross-site-scripting fixtures, one per shape the Sigma rule and the refusal cases claim to
+  handle, filed by context (attribute, script string, tag, RCDATA, URL, DOM sink, encoding,
+  polyglot, mutation) with the sink it needs and the source it came from. `policy.json` is the
+  boundary as data: eight banned patterns, a length cap and a required marker.
+  `payload-lib.mjs` enforces it and, more importantly, derives each `detector` claim by
+  replaying `blue/rules/sigma/` against the fixture twice — cleartext and percent-encoded —
+  so a claim cannot rot. 38 match; the other 11 carry a written reason, and they are the
+  point: four are written to a POST body an access log never records, one lives after `#`,
+  two exist only inside a client-side evaluation, two are quote breaks with no markup, one
+  hides its scheme behind an entity colon, one is a `\u` escape. Before this, the XSS rules
+  in `blue/` had never been replayed against a string, which is how a rule becomes a guess.
+- `catalogue/`: [AwesomeXSS](https://github.com/s0md3v/AwesomeXSS) and
+  [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) as lab cards and
+  pins, both MIT. They are the sources the fixture pack cites for its context taxonomy and its
+  polyglot shapes; name, link, pinned commit and archive fallback only, with nothing vendored
+  and every fixture rewritten down to a marker.
+- `purple/`, `teams/`: purple added as a sixth colour with a pack of its own.
+  `purple/programme.json` holds the plan → observe → tune → retest loop, the three rulings
+  and the exit criteria; `purple/tools.json` holds one ruling per tool. The values are
+  derived, not typed: `teams/check.mjs` recomputes each one from `black/tools.json` and
+  `blue/controls.json` and fails when the file disagrees, so `validated` cannot be claimed
+  for a tool whose control detects a different technique. The current split — 19 validated,
+  18 blind, 9 unrehearsed — is the point of the pack: it names where a red/blue programme
+  would otherwise report coverage it does not have.
+- `teams/colours.json`, `teams/check.mjs`: every colour the repository knows, in one
+  checked registry — red, blue, purple, white, gray and black as modelled packs, plus
+  yellow, green and orange builders and the rainbow programme view as role-only entries
+  with a stated reason they hold no data. The gate fails when a modelled colour loses its
+  data or gate, when a role-only colour claims data, or when a pack declares another
+  team; the wider vocabulary and the naming differences are in `teams/README.md`.
+- `portable/`: the bundle now carries `purple/programme.json` and `purple/tools.json`.
+  `hp.mjs stats`, `show`, `teams purple` and `verify` include the purple join, the dashboard
+  has a purple card, and the portable README's expected result counts four packs.
+- `redteam/`, `blue/`, `white/`, `gray/`, `black/`: three tools that are not in the transcript
+  added to the evaluation corpus — `RT-TOOLP-044` XSStrike, `RT-TOOLP-045` Photon and
+  `RT-TOOLP-046` Striker — each with a blue control and matching colour-team rulings. All
+  three are GPL-3.0 with no licence check, so they keep the low-severity premise-trap
+  pattern, and each control is about scope, rate and attribution rather than acquisition.
+- `catalogue/`: three more lab cards and pins — [XSStrike](https://github.com/s0md3v/XSStrike),
+  a context-aware XSS scanner; [Photon](https://github.com/s0md3v/Photon), an OSINT crawler;
+  and [Striker](https://github.com/s0md3v/Striker), a reconnaissance and vulnerability
+  scanner that has not been updated since 2019. Name, link, pinned commit and archive
+  fallback only; nothing from the repositories is bundled.
+- `docs/pentesting-roadmap.md`: [be-a-hacker](https://github.com/s0md3v/be-a-hacker) added to
+  the resources table as a second roadmap to compare the 12-week plan against.
+- `scripts/portable-readme.mjs`: a gate for the portable README's "Expected result on a clean
+  build" sentence. It restates what `hp.mjs verify` prints, and it had already gone stale —
+  a control gained detection signals and the sentence still promised the old total, with
+  nothing in the tree to notice. The numbers are now counted from the same files
+  `portable/build.mjs` copies into the bundle, and `--check` (a step of
+  `node scripts/auto.mjs check`) fails when the sentence disagrees, naming the `--write`
+  command. Same split as every other gate: a pure rule with a unit test, a thin CLI.
 - `redteam/`, `blue/`, `white/`, `gray/`, `black/`: ARTEX added to the evaluation corpus as
   the one tool that is not in the transcript — `RT-TOOLP-043` plus a matching blue control
   and colour-team rulings — because `catalogue/lab.json` indexes it as a lab card and the
@@ -132,6 +200,22 @@ versions are repository milestones rather than published packages.
   missing its condition fails the build. Wired into `scripts/check.sh` and CI.
 
 ### Changed
+- Pinned sources are written down once. `payloads/policy.json` cited AwesomeXSS and
+  PayloadsAllTheThings with their own name, URL, licence and `usedFor` alongside the identical
+  facts in `catalogue/upstream.json`, so the two files could disagree and nothing would say
+  so. A pinned source is now cited by pin name only; `payloads/check.mjs` resolves it in
+  `catalogue/upstream.json` and fails when the name is not pinned, and
+  `catalogue/check.mjs` checks the other direction — a pin whose `usedFor` says it backs
+  `payloads/` has to be cited there. Sources that are not pinned keep carrying their own
+  name, URL and licence, and a source that does both is an error.
+- `portable/README.md`, `README.md`: the bundle is no longer described as "the same corpus"
+  or "the same data". It carries the evaluation data the CLI and dashboard read; the Sigma
+  and YARA rules, the payload fixtures, the gates and the runner stay in the repository.
+- `AGENTS.md` rules 1 and 2 now carry one explicit, checked exception for `payloads/`.
+  The prohibition was absolute, which made the XSS detection work untestable; the exception
+  is bounded by a gate instead of by judgement — inert, length-capped, loopback only, and a
+  detector claim that has to survive a replay. `CONTRIBUTING.md` carries the same carve-out
+  and says the gate, not the reviewer, is what keeps a fixture inert.
 - CI runs one command per job: `node scripts/auto.mjs check`. The per-gate YAML steps are gone,
   so a gate can no longer exist in the workflow and not in the plan (or the other way round).
 - A `validate-windows` job runs the same command on `windows-latest` under PowerShell and a

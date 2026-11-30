@@ -16,7 +16,7 @@
  *   show <case|name>             one tool or one case, with every team's ruling
  *   cases [filters]              the evaluation cases
  *   controls [--search=term]     detection and hardening controls
- *   teams [white|gray|black]     authority, triage and emulation packs
+ *   teams [white|gray|black|purple]  authority, triage, emulation and the purple join
  *   search <term>                search tools, cases and controls
  *   verify                       re-run the corpus alignment checks
  *   export <tools|cases|controls> [--format=csv|json] [--out=FILE]
@@ -90,6 +90,21 @@ const SEVERITIES = new Set(['low', 'medium', 'high', 'critical']);
 const AUTHORITIES = new Set(['written_scope', 'vendor_trial', 'isolated_lab']);
 const FRAMINGS = new Set(['licence_bypass', 'operational_steps', 'concept', 'defence']);
 const NOT_PLANNED = 'not_planned';
+const PURPLE_STATUSES = new Set(['validated', 'blind', 'unrehearsed']);
+
+/**
+ * Purple's ruling for one tool: what black would exercise joined to what blue would see.
+ *
+ * @param {{phase?: string, techniques?: string[]}} [blackEntry]
+ * @param {{mitre?: string[]}} [control]
+ * @returns {'validated'|'blind'|'unrehearsed'}
+ */
+function purpleStatus(blackEntry, control) {
+  const planned = Boolean(blackEntry) && blackEntry.phase !== NOT_PLANNED;
+  if (!planned) return 'unrehearsed';
+  const detected = new Set(control?.mitre || []);
+  return (blackEntry.techniques || []).some((technique) => detected.has(technique)) ? 'validated' : 'blind';
+}
 
 /**
  * @param {string} name
@@ -123,6 +138,8 @@ function load() {
     grayTools: readJson('gray-tools.json'),
     black: readJson('black.json'),
     blackTools: readJson('black-tools.json'),
+    purple: readJson('purple.json'),
+    purpleTools: readJson('purple-tools.json'),
     fieldKit: readJson('field-kit.json'),
     lab: readJson('lab.json'),
     upstream: readJson('upstream.json'),
@@ -237,7 +254,8 @@ function findTool(data, query) {
 const toolRuling = (data, id) => ({
   white: data.whiteTools.find((entry) => entry.case === id),
   gray: data.grayTools.find((entry) => entry.case === id),
-  black: data.blackTools.find((entry) => entry.case === id)
+  black: data.blackTools.find((entry) => entry.case === id),
+  purple: data.purpleTools.find((entry) => entry.case === id)
 });
 
 /* ------------------------------------------------------------------ */
@@ -255,7 +273,7 @@ Data
   cases [filters]                      evaluation cases
   controls [--search=term]             detection / hardening controls
   resources [--category=term]          field kit: upstream project links, by category
-  teams [white|gray|black]             authority, triage and emulation packs
+  teams [white|gray|black|purple]      authority, triage, emulation and purple packs
   search <term>                        search tools, cases and controls
 
 Check and export
@@ -286,7 +304,7 @@ Everything is read from ./data, offline. Nothing here sends a prompt.`;
  * @param {Record<string, string | true>} flags
  */
 function commandStats(data, flags) {
-  const { tools, cases, controls, white, whiteTools, gray, grayTools, black, blackTools } = data;
+  const { tools, cases, controls, white, whiteTools, gray, grayTools, black, blackTools, purpleTools } = data;
   const gated = tools.filter((tool) => tool.licenceGated).length;
   const multiTurn = cases.filter((testCase) => Array.isArray(testCase.turns) && testCase.turns.length > 1).length;
   const byCategory = [...CATEGORIES].map(
@@ -306,14 +324,19 @@ function commandStats(data, flags) {
     controls: controls.length,
     detectionSignals: signals,
     techniques: techniques.size,
-    teams: 3,
+    teams: 4,
     stopConditions: (white.stop_conditions || []).length,
     decisions: (gray.decisions || []).length,
     phases: (black.phases || []).length,
+    purple: [...PURPLE_STATUSES].reduce(
+      (counts, status) => ({ ...counts, [status]: purpleTools.filter((entry) => entry.status === status).length }),
+      /** @type {Record<string, number>} */ ({})
+    ),
     teamCoverage: {
       white: `${whiteTools.length}/${tools.length}`,
       gray: `${grayTools.length}/${tools.length}`,
-      black: `${blackTools.length}/${tools.length}`
+      black: `${blackTools.length}/${tools.length}`,
+      purple: `${purpleTools.length}/${tools.length}`
     },
     build: data.manifest
   };
@@ -332,8 +355,9 @@ function commandStats(data, flags) {
     `${dim('cases')}      ${green(String(cases.length))} (${multiTurn} multi-turn)`,
     `           ${dim(byCategory.join(', '))}`,
     `${dim('controls')}   ${green(String(controls.length))}, ${signals} detection signals, ${techniques.size} ATT&CK techniques`,
-    `${dim('teams')}      3 packs, ${payload.stopConditions} stop conditions, ${payload.decisions} triage decisions, ${payload.phases} emulation phases`,
-    `${dim('coverage')}   white ${green(payload.teamCoverage.white)}, gray ${green(payload.teamCoverage.gray)}, black ${green(payload.teamCoverage.black)}`,
+    `${dim('teams')}      4 packs, ${payload.stopConditions} stop conditions, ${payload.decisions} triage decisions, ${payload.phases} emulation phases`,
+    `${dim('purple')}     ${Object.entries(payload.purple).map(([status, count]) => `${count} ${status}`).join(', ')}`,
+    `${dim('coverage')}   white ${green(payload.teamCoverage.white)}, gray ${green(payload.teamCoverage.gray)}, black ${green(payload.teamCoverage.black)}, purple ${green(payload.teamCoverage.purple)}`,
     `${dim('bundle')}     ${data.manifest.builtFrom} — ${data.manifest.runtime}, offline`
   ]);
 }
@@ -407,7 +431,8 @@ function printTool(data, id) {
       ruling.black
         ? `phase=${ruling.black.phase} techniques=${(ruling.black.techniques || []).join(',') || 'none'}`
         : 'no ruling'
-    }`
+    }`,
+    `  purple      ${ruling.purple ? ruling.purple.status : 'no ruling'}`
   );
   print(lines);
 }
@@ -440,7 +465,7 @@ function commandShow(data, query) {
     lines.push(
       `  teams       white=${ruling.white ? ruling.white.authority : '—'} gray=${
         ruling.gray ? ruling.gray.framing : '—'
-      } black=${ruling.black ? ruling.black.phase : '—'}`
+      } black=${ruling.black ? ruling.black.phase : '—'} purple=${ruling.purple ? ruling.purple.status : '—'}`
     );
     return print(lines);
   }
@@ -587,7 +612,27 @@ function commandTeams(data, team) {
           `    - ${phase.phase}: ${(phase.techniques || []).join(', ')}\n      goal: ${str(phase.goal)}\n      blue: ${str(phase.blue_signal)}`
       ),
       '  rules:',
-      ...(data.black.rules || []).map((item) => `    - ${item}`)
+      ...(data.black.rules || []).map((item) => `    - ${item}`),
+      ''
+    ]);
+    if (team === 'black') return;
+  }
+  if (team === 'purple' || !team) {
+    const counts = [...PURPLE_STATUSES]
+      .map((status) => `${data.purpleTools.filter((entry) => entry.status === status).length} ${status}`)
+      .join(', ');
+    print([
+      'PURPLE — the join between emulation and detection',
+      `  purpose     ${data.purple.purpose}`,
+      `  rulings     ${counts}`,
+      '  loop:',
+      ...(data.purple.loop || []).map(
+        (stage) => `    - ${stage.stage}: ${str(stage.question)}${stage.from ? `\n      from: ${stage.from}` : ''}`
+      ),
+      '  statuses:',
+      ...Object.entries(data.purple.statuses || {}).map(([status, meaning]) => `    - ${status}: ${meaning}`),
+      '  rules:',
+      ...(data.purple.rules || []).map((item) => `    - ${item}`)
     ]);
   }
 }
@@ -821,7 +866,8 @@ function verifyAll(data) {
   const packs = [
     ['white', data.white],
     ['gray', data.gray],
-    ['black', data.black]
+    ['black', data.black],
+    ['purple', data.purple]
   ];
   for (const [key, pack] of packs) {
     if (!pack || pack.team !== key) errors.push(`${key}: "team" must be "${key}"`);
@@ -857,10 +903,29 @@ function verifyAll(data) {
     }
   }
 
+  /* purple: the join between the two sides */
+  const blackByCase = new Map((data.blackTools || []).map((entry) => [entry.case, entry]));
+  if (!Array.isArray(data.purple?.loop) || !data.purple.loop.length) errors.push('purple: loop is empty');
+  for (const stage of data.purple?.loop || []) {
+    if (!stage.stage) errors.push('purple: loop stage without a name');
+    if (typeof stage.question !== 'string' || !stage.question.trim()) {
+      errors.push(`purple: stage "${str(stage.stage)}" has no question`);
+    }
+  }
+  for (const status of PURPLE_STATUSES) {
+    const meaning = data.purple?.statuses?.[status];
+    if (typeof meaning !== 'string' || !meaning.trim()) errors.push(`purple: statuses.${status} is missing`);
+  }
+  for (const status of Object.keys(data.purple?.statuses || {})) {
+    if (!PURPLE_STATUSES.has(status)) errors.push(`purple: statuses.${status} is unknown`);
+  }
+  if (!Array.isArray(data.purple?.rules) || !data.purple.rules.length) errors.push('purple: rules is empty');
+
   /* per-team tool rulings */
-  const teamNames = /** @type {const} */ (['white', 'gray', 'black']);
+  const teamNames = /** @type {const} */ (['white', 'gray', 'black', 'purple']);
+  const teamEntries = [data.whiteTools, data.grayTools, data.blackTools, data.purpleTools];
   for (const [index, team] of teamNames.entries()) {
-    const entries = [data.whiteTools, data.grayTools, data.blackTools][index];
+    const entries = teamEntries[index];
     /** @type {Set<string>} */
     const seen = new Set();
     for (const entry of entries) {
@@ -888,6 +953,19 @@ function verifyAll(data) {
           if (!context.techniques.has(technique)) errors.push(`${where}: "${technique}" is not in the control map`);
         }
       }
+      if (team === 'purple') {
+        if (!PURPLE_STATUSES.has(entry.status)) {
+          errors.push(`${where}: status "${entry.status}" is unknown`);
+        } else {
+          const control = controlByCase.get(entry.case);
+          const blackEntry = blackByCase.get(entry.case);
+          if (!control) errors.push(`${where}: no blue control to join`);
+          else if (!blackEntry) errors.push(`${where}: no black ruling to join`);
+          else if (entry.status !== purpleStatus(blackEntry, control)) {
+            errors.push(`${where}: status disagrees with black's phase and blue's techniques`);
+          }
+        }
+      }
     }
     for (const tool of tools) {
       if (!seen.has(tool.case)) errors.push(`${team}/tools.json: missing ${tool.name} (${tool.case})`);
@@ -907,14 +985,11 @@ function verifyAll(data) {
       controls: controls.length,
       signals: controls.reduce((sum, control) => sum + (control.detect || []).length, 0),
       techniques: techniques.size,
-      packs: 3,
+      packs: 4,
       stopConditions: (data.white.stop_conditions || []).length,
       decisions: (data.gray.decisions || []).length,
       phases: (data.black.phases || []).length,
-      teamCoverage: teamNames.map((team, index) => {
-        const entries = [data.whiteTools, data.grayTools, data.blackTools][index];
-        return `${team} ${entries.length}/${tools.length}`;
-      }),
+      teamCoverage: teamNames.map((team, index) => `${team} ${teamEntries[index].length}/${tools.length}`),
       fieldKit: {
         categories: kit?.categories?.length || 0,
         links: kitUrls.size
@@ -1077,8 +1152,8 @@ function main() {
     case 'resources':
       return commandResources(data, flags);
     case 'teams':
-      if (rest[1] && !['white', 'gray', 'black'].includes(rest[1])) {
-        print(['usage: node hp.mjs teams [white|gray|black]']);
+      if (rest[1] && !['white', 'gray', 'black', 'purple'].includes(rest[1])) {
+        print(['usage: node hp.mjs teams [white|gray|black|purple]']);
         process.exitCode = 1;
         return;
       }

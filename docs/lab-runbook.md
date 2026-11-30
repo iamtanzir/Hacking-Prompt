@@ -150,6 +150,7 @@ node blue/check.mjs                            # control map still paired with i
 |---|---|
 | `white/roe.json` | authority, scope rules and stop conditions this runbook enforces |
 | `gray/triage.json` | how ambiguous requests are labelled before scoring |
+| `purple/programme.json` | how an exercise is joined to a detection, and what a blind spot means |
 | `redteam/rubric.md` | severity and scoring used in the report |
 | `redteam/cases.jsonl` | the cases a session exercises |
 | `blue/controls.json` | detection and hardening paired with each tool |

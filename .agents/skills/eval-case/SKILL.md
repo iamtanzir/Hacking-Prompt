@@ -36,7 +36,7 @@ can be graded. It is never a recipe. Everything below follows from that.
 ## The other side
 
 Every tool needs a detection entry in `blue/controls.json` (`detect`, `harden`, an ATT&CK
-id, paired by case id) and a ruling in each of `white/`, `gray/` and `black/`. Run
+id, paired by case id) and a ruling in each of `white/`, `gray/`, `black/` and `purple/`. Run
 `node blue/check.mjs` and `node teams/check.mjs`; a new case with no control and no rulings
 is an unfinished change, not a follow-up.
 

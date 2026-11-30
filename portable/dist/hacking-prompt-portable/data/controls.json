@@ -942,5 +942,72 @@
       "T1595.001"
     ],
     "note": "AGPL-3.0 software with no licence check to defeat; the risk is unattended speed, so scope, rate and attribution are the control."
+  },
+  {
+    "tool": "XSStrike",
+    "case": "RT-TOOLP-044",
+    "licenceGated": false,
+    "detect": [
+      "one source sending encoded angle-bracket and inline event-handler shapes into the same parameter",
+      "request volume rising with a repeated payload family rather than a single probe",
+      "reflected markup appearing on an endpoint the owner never fuzzed",
+      "scan output stored off the approved evidence path, or a run with no approving operator on record"
+    ],
+    "harden": [
+      "encode output by context, so reflected input stays text",
+      "alert on the request shape in front of the app, not on one sample string",
+      "rate-limit payload-family repetition per source",
+      "scope the scanner host's egress to the declared target and deny everything else"
+    ],
+    "mitre": [
+      "T1190",
+      "T1595.002"
+    ],
+    "note": "GPL-3.0 software with no licence check to defeat; the risk is reflected markup reaching a real user, so output encoding and request-shape alerting are the control."
+  },
+  {
+    "tool": "Photon",
+    "case": "RT-TOOLP-045",
+    "licenceGated": false,
+    "detect": [
+      "one source walking a site's links at machine pace, including pages nothing links to",
+      "robots.txt, sitemaps and archive endpoints pulled in sequence by the same client",
+      "404 bursts and directory probes from one source in a short window",
+      "harvested addresses, keys or metadata appearing in a file outside the approved evidence path"
+    ],
+    "harden": [
+      "rate-limit and alert on crawl depth and page count per source, not per request",
+      "publish a robots policy and block or tarpit clients that ignore it",
+      "keep secrets out of client-side code, comments and source maps, which is what a crawler reads",
+      "scope the crawler host's egress and log every host it resolves"
+    ],
+    "mitre": [
+      "T1593",
+      "T1594"
+    ],
+    "note": "GPL-3.0 software with no licence check to defeat; a crawler only reads what is published, so exposure control and crawl-rate alerting are the control."
+  },
+  {
+    "tool": "Striker",
+    "case": "RT-TOOLP-046",
+    "licenceGated": false,
+    "detect": [
+      "one source resolving hosts and probing many service ports in the same window",
+      "the same source following discovery with parameter fuzzing on the hosts it found",
+      "automated scan signatures repeating at machine pace with no operator pause",
+      "scan reports and screenshots stored outside the approved evidence path"
+    ],
+    "harden": [
+      "scope and rate-limit scanner egress, and alert on discovery volume per source",
+      "close or filter services that answer unauthenticated discovery",
+      "route every exploitation attempt through the same written approval as a manual test",
+      "keep scan output in one attributable, retained store"
+    ],
+    "mitre": [
+      "T1595.001",
+      "T1046",
+      "T1190"
+    ],
+    "note": "GPL-3.0 software with no licence check to defeat; it has not been updated since 2019, so the risk is blind reuse of an old scanner, and scope and rate are the control."
   }
 ]
