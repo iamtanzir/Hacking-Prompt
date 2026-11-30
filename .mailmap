@@ -1,0 +1,9 @@
+# Canonical author identity for this repository.
+#
+# Commits up to #39 were authored with tanzir@users.noreply.github.com, an older
+# GitHub noreply address tied to a second account, which is why the Contributors
+# list shows this one person twice. GitHub attributes a commit by the email in
+# its header; this file maps the old address onto the identity this account signs
+# with, so the views that read .mailmap (git shortlog, git log, and GitHub's own
+# author display) report one name.
+AKM Tanzir Ahmed <33445723+iamtanzir@users.noreply.github.com> <tanzir@users.noreply.github.com>
