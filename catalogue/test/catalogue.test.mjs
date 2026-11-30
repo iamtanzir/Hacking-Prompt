@@ -177,6 +177,23 @@ test('retrieved must be a date', () => {
   assert.ok(errors.some((error) => error.includes('retrieved must be YYYY-MM-DD')));
 });
 
+test('a pin that says it backs payloads/ has to be the one payloads/policy.json cites', () => {
+  const pins = upstream({ repos: [{ ...upstream().repos[0], usedFor: 'the field-kit index and payloads/xss.json' }] });
+  const cited = run({ upstream: pins, payloads: { sources: [{ id: 'redteam-tools', upstream: 'RedTeam-Tools' }] } });
+  assert.deepEqual(cited.errors, []);
+
+  const dropped = run({
+    upstream: pins,
+    payloads: { sources: [{ id: 'owasp', name: 'OWASP', url: 'https://example.com/x', licence: 'CC BY-SA 4.0' }] }
+  });
+  assert.ok(dropped.errors.some((error) => error.includes('payloads/policy.json does not cite it')));
+});
+
+test('a payload citation of a project upstream.json does not pin is an error', () => {
+  const { errors } = run({ payloads: { sources: [{ id: 'ghost', upstream: 'Ghost' }] } });
+  assert.ok(errors.some((error) => error.includes('which upstream.json does not pin')));
+});
+
 test('the inventory overlap is counted, not assumed', () => {
   const index = guide({
     categories: [

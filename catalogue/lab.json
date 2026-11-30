@@ -33,6 +33,36 @@
       "url": "https://github.com/Giskard-AI/giskard-oss",
       "note": "Open-source testing library for ML models: robustness, bias and prompt-injection checks with reports.",
       "install": "pip install giskard"
+    },
+    {
+      "name": "XSStrike",
+      "category": "Cross-site-scripting scanner",
+      "url": "https://github.com/s0md3v/XSStrike",
+      "note": "Python XSS scanner that reads the response with several parsers and builds its probes from that context instead of replaying a fixed list. GPL-3.0. Point it only at a target you host or have written permission to test."
+    },
+    {
+      "name": "Photon",
+      "category": "OSINT crawler",
+      "url": "https://github.com/s0md3v/Photon",
+      "note": "Fast Python crawler for open-source intelligence: URLs, parameters, files, keys and metadata from a site. GPL-3.0. Crawl only sites whose terms and your authorisation allow it."
+    },
+    {
+      "name": "Striker",
+      "category": "Reconnaissance and vulnerability scanner",
+      "url": "https://github.com/s0md3v/Striker",
+      "note": "Python scanner that maps a target's hosts and services, then tests the parameters it found. GPL-3.0, and unmaintained since 2019, so treat its output as a starting point. Isolated lab network only."
+    },
+    {
+      "name": "AwesomeXSS",
+      "category": "Cross-site-scripting corpus",
+      "url": "https://github.com/s0md3v/AwesomeXSS",
+      "note": "Index of XSS contexts, filter behaviour and bypass notes. MIT. Linked because `payloads/xss.json` files its fixtures under the same context taxonomy; nothing from the repository is copied, and every fixture in this repository is inert and gated. Point it only at a target you host or have written permission to test."
+    },
+    {
+      "name": "PayloadsAllTheThings",
+      "category": "Payload reference",
+      "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+      "note": "Broad payload reference, XSS section included. MIT. Named as the source of the polyglot and mutation shapes this repository reduces to a marker so they can be replayed against its rules. The rest of the collection stays upstream under its own licence."
     }
   ]
 }

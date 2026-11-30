@@ -1,9 +1,9 @@
 /**
- * Catalogue rule: the five upstream projects this repository indexes, and what the
+ * Catalogue rule: the ten upstream projects this repository indexes, and what the
  * index is allowed to claim about them.
  *
  *   catalogue/redteam-tools.json   121 upstream project links, in 14 categories
- *   catalogue/lab.json             the five projects as lab cards
+ *   catalogue/lab.json             the ten projects as lab cards
  *   catalogue/upstream.json        pinned commit, licence and archive per project
  *
  * Two things are enforced here and nothing else:
@@ -22,6 +22,7 @@
  * @typedef {{name: string, source: string, sourceUrl: string, note: string, categories: Category[]}} Guide
  * @typedef {{name: string, note: string, entries: {name: string, category: string, url: string, note: string, install?: string}[]}} Lab
  * @typedef {{note: string, retrieved: string, repos: {name: string, url: string, commit: string, licence: string, archive: string, usedFor: string}[]}} Upstream
+ * @typedef {{sources?: {id?: string, upstream?: string}[]}} PayloadPolicy
  *
  * @typedef {Object} CatalogueStats
  * @property {number} categories
@@ -198,6 +199,39 @@ function checkSources(lab, upstream, fail) {
 }
 
 /**
+ * One fact, one file. A pinned project's name, link, licence and commit live in
+ * `upstream.json`; `payloads/policy.json` cites it by that name instead of repeating the
+ * URL and the licence. `payload-lib.mjs` checks that every citation resolves here, and this
+ * checks the other direction: a pin whose `usedFor` says it backs `payloads/` has to be the
+ * one the policy cites, so removing the citation cannot leave the pin claiming an
+ * attribution nothing makes any more.
+ *
+ * @param {Upstream} upstream
+ * @param {PayloadPolicy | undefined} payloads
+ * @param {(message: string) => void} fail
+ */
+function checkPayloadCitations(upstream, payloads, fail) {
+  if (!payloads) return;
+  const pinned = new Set((upstream.repos ?? []).map((repo) => repo.name));
+  /** @type {Set<string>} */
+  const cited = new Set();
+  for (const source of payloads.sources ?? []) {
+    const pin = source.upstream;
+    if (!filled(pin)) continue;
+    cited.add(String(pin));
+    if (!pinned.has(String(pin))) {
+      fail(`payloads/policy.json: source "${source.id ?? '?'}" cites "${pin}", which upstream.json does not pin`);
+    }
+  }
+  for (const repo of upstream.repos ?? []) {
+    if (!filled(repo.name) || !filled(repo.usedFor)) continue;
+    if (/\bpayloads\//.test(repo.usedFor) && !cited.has(repo.name)) {
+      fail(`upstream.json: ${repo.name} says it backs payloads/, but payloads/policy.json does not cite it`);
+    }
+  }
+}
+
+/**
  * @param {Guide} guide
  * @param {Tool[]} tools
  * @returns {number} how many inventoried tools also appear in the upstream index
@@ -215,7 +249,7 @@ function inventoried(guide, tools) {
 }
 
 /**
- * @param {{guide: Guide, lab: Lab, upstream: Upstream, controls: Control[], tools: Tool[]}} input
+ * @param {{guide: Guide, lab: Lab, upstream: Upstream, controls: Control[], tools: Tool[], payloads?: PayloadPolicy}} input
  * @returns {{errors: string[], stats: CatalogueStats, gaps: string[]}}
  */
 export function checkCatalogue(input) {
@@ -228,6 +262,7 @@ export function checkCatalogue(input) {
   const blue = new Set(input.controls.flatMap((control) => control.mitre ?? []));
   const guide = checkGuide(input.guide, blue, fail);
   const upstreams = checkSources(input.lab, input.upstream, fail);
+  checkPayloadCitations(input.upstream, input.payloads, fail);
 
   return {
     errors,

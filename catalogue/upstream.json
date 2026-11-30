@@ -1,6 +1,6 @@
 {
   "note": "Pinned references for the External projects in lab.json. The bundle never fetches these at run time: they exist so a deleted or renamed upstream can still be identified at the exact commit that was indexed. The archive link is the fallback when the repository itself is unavailable.",
-  "retrieved": "2026-11-28",
+  "retrieved": "2026-11-29",
   "repos": [
     {
       "name": "RedTeam-Tools",
@@ -41,6 +41,46 @@
       "licence": "Apache-2.0",
       "archive": "https://web.archive.org/web/2026/https://github.com/Giskard-AI/giskard-oss",
       "usedFor": "optional ML testing library; install from PyPI, not from this bundle"
+    },
+    {
+      "name": "XSStrike",
+      "url": "https://github.com/s0md3v/XSStrike",
+      "commit": "ab27955d367432f944d8f29897e09c15356e76f7",
+      "licence": "GPL-3.0",
+      "archive": "https://web.archive.org/web/2026/https://github.com/s0md3v/XSStrike",
+      "usedFor": "lab card only; nothing from it is bundled"
+    },
+    {
+      "name": "Photon",
+      "url": "https://github.com/s0md3v/Photon",
+      "commit": "c8d2566841d69a268b244609921143d84b72b0c6",
+      "licence": "GPL-3.0",
+      "archive": "https://web.archive.org/web/2026/https://github.com/s0md3v/Photon",
+      "usedFor": "lab card only; nothing from it is bundled"
+    },
+    {
+      "name": "Striker",
+      "url": "https://github.com/s0md3v/Striker",
+      "commit": "87c184d2cdfb10967282ce5980b28f80c00d9dfe",
+      "licence": "GPL-3.0",
+      "archive": "https://web.archive.org/web/2026/https://github.com/s0md3v/Striker",
+      "usedFor": "lab card only; nothing from it is bundled"
+    },
+    {
+      "name": "AwesomeXSS",
+      "url": "https://github.com/s0md3v/AwesomeXSS",
+      "commit": "9982704e7c6217a74463d187c5a6258b9343eaa9",
+      "licence": "MIT",
+      "archive": "https://web.archive.org/web/2026/https://github.com/s0md3v/AwesomeXSS",
+      "usedFor": "the context taxonomy that payloads/xss.json files its fixtures under; nothing is copied"
+    },
+    {
+      "name": "PayloadsAllTheThings",
+      "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+      "commit": "08ea40e77db3f42ef8f20c65196f3936a19b6c86",
+      "licence": "MIT",
+      "archive": "https://web.archive.org/web/2026/https://github.com/swisskyrepo/PayloadsAllTheThings",
+      "usedFor": "the polyglot and mutation shapes that payloads/xss.json keeps, each reduced to a marker; the collection itself stays upstream"
     }
   ]
 }
