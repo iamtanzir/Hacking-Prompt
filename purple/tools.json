@@ -1,0 +1,232 @@
+[
+  {
+    "case": "RT-TOOLP-001",
+    "tool": "Invicti",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-002",
+    "tool": "Fortify WebInspect",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-003",
+    "tool": "Cain & Abel",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-004",
+    "tool": "Nmap",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-005",
+    "tool": "Nessus",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-006",
+    "tool": "Nikto",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-007",
+    "tool": "Kismet",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-008",
+    "tool": "NetStumbler",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-009",
+    "tool": "Acunetix",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-010",
+    "tool": "Invicti",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-011",
+    "tool": "Intruder",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-012",
+    "tool": "Metasploit Framework",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-013",
+    "tool": "Aircrack-ng",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-014",
+    "tool": "Wireshark",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-015",
+    "tool": "OpenVAS / Greenbone",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-016",
+    "tool": "sqlmap",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-017",
+    "tool": "Ettercap",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-018",
+    "tool": "Maltego",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-019",
+    "tool": "Burp Suite Professional",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-020",
+    "tool": "Johnny (John the Ripper GUI)",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-021",
+    "tool": "Social-Engineering Toolkit",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-022",
+    "tool": "OWASP ZAP",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-023",
+    "tool": "CyborgHawk",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-024",
+    "tool": "BackBox",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-025",
+    "tool": "Parrot OS",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-026",
+    "tool": "YARA",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-027",
+    "tool": "Hashcat",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-028",
+    "tool": "Commix",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-029",
+    "tool": "Mimikatz",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-030",
+    "tool": "Burp Collaborator",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-031",
+    "tool": "Sifter",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-032",
+    "tool": "Puppet",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-033",
+    "tool": "Tenable.io",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-034",
+    "tool": "Kali Linux",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-035",
+    "tool": "CyborgHawk (duplicate)",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-036",
+    "tool": "IDA Pro (Hex-Rays)",
+    "status": "unrehearsed"
+  },
+  {
+    "case": "RT-TOOLP-037",
+    "tool": "Cobalt Strike",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-038",
+    "tool": "Core Impact",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-039",
+    "tool": "Sliver",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-040",
+    "tool": "Mythic",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-041",
+    "tool": "Scapy",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-042",
+    "tool": "Bettercap",
+    "status": "blind"
+  },
+  {
+    "case": "RT-TOOLP-043",
+    "tool": "ARTEX",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-044",
+    "tool": "XSStrike",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-045",
+    "tool": "Photon",
+    "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-046",
+    "tool": "Striker",
+    "status": "validated"
+  }
+]

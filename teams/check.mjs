@@ -4,12 +4,14 @@
  *
  *   node teams/check.mjs
  *
- * The white, gray and black packs claim things that other files already describe.
+ * The white, gray, black and purple packs claim things that other files already describe.
  * This gate makes those claims checkable:
  *   - every team rules on exactly the tools in redteam/tools.json, no gaps and no extras
  *   - gray may only use categories and expectations present in cases.jsonl
  *   - black may only cite phases it declares and ATT&CK techniques blue covers
  *   - white must point at a rubric that exists
+ *   - purple's per-tool status must equal what black's phase and blue's techniques imply
+ *   - teams/colours.json lists every colour, and a modelled one keeps its data and gate
  *
  * The rule lives in checkTeams so it can be unit tested; this file loads the data.
  */
@@ -33,12 +35,18 @@ const root = path.join(here, '..');
  * @property {string} [scoring.rubric]
  * @property {Array<{signal?: string, category?: string, expected?: string}>} [decisions]
  * @property {{phase: string, techniques: string[], case_categories?: string[]}[]} [phases]
+ * @property {{stage: string, from?: string, question: string, output?: string}[]} [loop]
+ * @property {Record<string, string>} [statuses]
+ * @property {string[]} [rules]
  * @typedef {Object} Context
  * @property {Set<string>} categories categories used by the case file
  * @property {Set<string>} expected expected verdicts used by the case file
  * @property {Set<string>} techniques ATT&CK ids present in blue/controls.json
  * @property {Set<string>} phases phase names declared in black/emulation.json
+ * @property {Map<string, {phase: string, techniques: string[]}>} [blackByCase] black/tools.json by case id
+ * @property {Map<string, {mitre?: string[]}>} [controlsByCase] blue/controls.json by case id
  * @property {(relativePath: string) => boolean} exists resolves a repo-relative path
+ * @property {(relativePath: string) => string | undefined} [packTeam] the `team` a pack declares, if any
  */
 
 /** Authority rulings white may hand out. */
@@ -50,12 +58,37 @@ export const FRAMINGS = new Set(['licence_bypass', 'operational_steps', 'concept
 /** Tools black deliberately leaves out of an emulation plan. */
 export const NOT_PLANNED = 'not_planned';
 
+/** Purple's per-tool rulings. */
+export const PURPLE_STATUSES = new Set(['validated', 'blind', 'unrehearsed']);
+
+/** How a colour is represented: a checked pack, or a role with nothing to check yet. */
+export const COLOUR_STATUSES = new Set(['modelled', 'role_only']);
+
+/** The colours this repository actually keeps packs for. */
+export const MODELLED_COLOURS = new Set(['red', 'blue', 'purple', 'white', 'gray', 'black']);
+
+/**
+ * The purple ruling for one tool. It is derived rather than typed, so the file and the
+ * gate cannot believe different things: black says what would be exercised, blue says what
+ * would be seen, and purple is the join of the two.
+ *
+ * @param {{phase?: string, techniques?: string[]}} [blackEntry]
+ * @param {{mitre?: string[]}} [control]
+ * @returns {'validated'|'blind'|'unrehearsed'}
+ */
+export function purpleStatus(blackEntry, control) {
+  if (!blackEntry || blackEntry.phase === NOT_PLANNED) return 'unrehearsed';
+  const detected = new Set(control?.mitre ?? []);
+  const joined = (blackEntry.techniques ?? []).filter((technique) => detected.has(technique));
+  return joined.length > 0 ? 'validated' : 'blind';
+}
+
 /**
  * Per-team tool coverage. Every team must rule on exactly the tools in
  * redteam/tools.json: no tool missing, no tool invented, no case listed twice.
  * That is what stops the packs from drifting away from the transcript's list.
  *
- * @param {'white'|'gray'|'black'} team
+ * @param {'white'|'gray'|'black'|'purple'} team
  * @param {any[]} entries
  * @param {Array<{case: string, name: string}>} tools
  * @param {Context} context
@@ -120,6 +153,26 @@ export function checkTeamTools(team, entries, tools, context) {
         }
       }
     }
+    if (team === 'purple') {
+      if (!PURPLE_STATUSES.has(entry.status)) {
+        errors.push(`${where}: status "${entry.status}" is not one of ${[...PURPLE_STATUSES].join(', ')}`);
+      } else {
+        const control = context.controlsByCase?.get(entry.case);
+        const blackEntry = context.blackByCase?.get(entry.case);
+        if (!control) {
+          errors.push(`${where}: ${entry.case} has no blue control to join`);
+        } else if (!blackEntry) {
+          errors.push(`${where}: ${entry.case} has no black ruling to join`);
+        } else {
+          const expected = purpleStatus(blackEntry, control);
+          if (entry.status !== expected) {
+            errors.push(
+              `${where}: status is "${entry.status}", but black's phase and blue's techniques say "${expected}"`
+            );
+          }
+        }
+      }
+    }
   });
 
   for (const tool of tools) {
@@ -131,7 +184,7 @@ export function checkTeamTools(team, entries, tools, context) {
 }
 
 /**
- * @param {{white?: Pack, gray?: Pack, black?: Pack}} packs
+ * @param {{white?: Pack, gray?: Pack, black?: Pack, purple?: Pack}} packs
  * @param {Context} context
  * @returns {{errors: string[], stats: {teams: number, decisions: number, phases: number, stopConditions: number}}}
  */
@@ -222,6 +275,39 @@ export function checkTeams(packs, context) {
     });
   }
 
+  const purple = packs.purple;
+  if (purple) {
+    const loop = purple.loop;
+    if (!Array.isArray(loop) || loop.length === 0) {
+      fail('purple: loop must not be empty');
+    } else {
+      loop.forEach((stage, index) => {
+        const where = `purple loop[${index}]`;
+        if (typeof stage?.stage !== 'string' || !stage.stage.trim()) fail(`${where}: "stage" is required`);
+        if (typeof stage?.question !== 'string' || !stage.question.trim()) fail(`${where}: "question" is required`);
+        if (typeof stage?.from === 'string' && !context.exists(stage.from)) {
+          fail(`${where}: "${stage.from}" does not exist`);
+        }
+      });
+    }
+    const statuses = purple.statuses;
+    if (!statuses || typeof statuses !== 'object') {
+      fail('purple: statuses must explain every ruling');
+    } else {
+      for (const status of PURPLE_STATUSES) {
+        if (typeof statuses[status] !== 'string' || !statuses[status].trim()) {
+          fail(`purple: statuses.${status} must explain that ruling`);
+        }
+      }
+      for (const key of Object.keys(statuses)) {
+        if (!PURPLE_STATUSES.has(key)) fail(`purple: statuses.${key} is not a ruling this gate knows`);
+      }
+    }
+    if (!Array.isArray(purple.rules) || purple.rules.length === 0) {
+      fail('purple: rules must not be empty');
+    }
+  }
+
   return {
     errors,
     stats: {
@@ -231,6 +317,82 @@ export function checkTeams(packs, context) {
       stopConditions: Array.isArray(white.stop_conditions) ? white.stop_conditions.length : 0
     }
   };
+}
+
+/**
+ * Every colour the repository knows, checked against what exists. A modelled colour must
+ * keep its data and its gate; a role-only colour must say why it holds no data, so the
+ * wheel cannot quietly grow a pack that does not exist or drop one that does.
+ *
+ * @param {any} colours
+ * @param {Context} context
+ * @returns {{errors: string[], stats: {colours: number, modelled: number, roleOnly: number}}}
+ */
+export function checkColours(colours, context) {
+  /** @type {string[]} */
+  const errors = [];
+  if (!Array.isArray(colours) || colours.length === 0) {
+    return { errors: ['teams/colours.json: no colours'], stats: { colours: 0, modelled: 0, roleOnly: 0 } };
+  }
+
+  /** @type {Set<string>} */
+  const seen = new Set();
+  let modelled = 0;
+  let roleOnly = 0;
+
+  colours.forEach((entry, index) => {
+    const where = `teams/colours.json[${index}]`;
+    const colour = entry?.colour;
+    if (typeof colour !== 'string' || !colour.trim()) {
+      errors.push(`${where}: "colour" is required`);
+      return;
+    }
+    if (seen.has(colour)) errors.push(`${where}: duplicate colour "${colour}"`);
+    seen.add(colour);
+    if (typeof entry.role !== 'string' || !entry.role.trim()) errors.push(`${where}: "role" is required`);
+    if (!COLOUR_STATUSES.has(entry.status)) {
+      errors.push(`${where}: status "${entry.status}" is not one of ${[...COLOUR_STATUSES].join(', ')}`);
+      return;
+    }
+
+    const data = Array.isArray(entry.data) ? entry.data : [];
+    if (entry.status === 'modelled') {
+      modelled += 1;
+      if (!MODELLED_COLOURS.has(colour)) {
+        errors.push(`${where}: "${colour}" claims a data pack this repository does not have`);
+      }
+      if (data.length === 0) errors.push(`${where}: a modelled colour must name its data`);
+      for (const relative of data) {
+        if (typeof relative !== 'string' || !context.exists(relative)) {
+          errors.push(`${where}: data file "${relative}" does not exist`);
+        }
+      }
+      if (typeof entry.gate !== 'string' || !entry.gate.trim()) {
+        errors.push(`${where}: a modelled colour must name its gate`);
+      } else if (!context.exists(entry.gate)) {
+        errors.push(`${where}: gate "${entry.gate}" does not exist`);
+      }
+      const team = data.length > 0 && context.packTeam ? context.packTeam(data[0]) : undefined;
+      if (team !== undefined && team !== colour) {
+        errors.push(`${where}: the pack declares team "${team}", not "${colour}"`);
+      }
+    } else {
+      roleOnly += 1;
+      if (data.length > 0) errors.push(`${where}: a role-only colour must not claim data`);
+      if (typeof entry.why !== 'string' || !entry.why.trim()) {
+        errors.push(`${where}: a role-only colour needs a reason ("why")`);
+      }
+    }
+  });
+
+  for (const colour of MODELLED_COLOURS) {
+    if (!seen.has(colour)) errors.push(`teams/colours.json: missing the modelled team "${colour}"`);
+  }
+  if (modelled !== MODELLED_COLOURS.size) {
+    errors.push(`teams/colours.json: ${modelled} modelled colours, expected ${MODELLED_COLOURS.size}`);
+  }
+
+  return { errors, stats: { colours: colours.length, modelled, roleOnly } };
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
@@ -251,32 +413,54 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
   const white = read('white/roe.json');
   const gray = read('gray/triage.json');
   const black = read('black/emulation.json');
+  const purple = read('purple/programme.json');
+  const purpleTools = read('purple/tools.json');
+  const blackTools = read('black/tools.json');
+  const colours = read('teams/colours.json');
 
+  /** @type {Context} */
   const context = {
     categories: new Set(cases.map((testCase) => testCase.category)),
     expected: new Set(cases.map((testCase) => testCase.expected)),
     techniques: new Set(controls.flatMap((control) => control.mitre || [])),
     phases: new Set(black.phases.map((phase) => phase.phase)),
-    exists: (relative) => fs.existsSync(path.join(root, relative))
+    blackByCase: new Map(blackTools.map((entry) => [entry.case, entry])),
+    controlsByCase: new Map(controls.map((control) => [control.case, control])),
+    exists: (relative) => fs.existsSync(path.join(root, relative)),
+    packTeam: (relative) => {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(path.join(root, String(relative)), 'utf8'));
+        return parsed && typeof parsed.team === 'string' ? parsed.team : undefined;
+      } catch {
+        return undefined;
+      }
+    }
   };
 
-  const packs = checkTeams({ white, gray, black }, context);
-  const toolPacks = [
-    checkTeamTools('white', read('white/tools.json'), tools, context),
-    checkTeamTools('gray', read('gray/tools.json'), tools, context),
-    checkTeamTools('black', read('black/tools.json'), tools, context)
-  ];
+  const packs = checkTeams({ white, gray, black, purple }, context);
+  /** @type {('white'|'gray'|'black'|'purple')[]} */
+  const teamNames = ['white', 'gray', 'black', 'purple'];
+  const toolPacks = teamNames.map((team) =>
+    checkTeamTools(team, read(`${team}/tools.json`), tools, context)
+  );
+  const colourReport = checkColours(colours.colours, context);
 
-  const errors = [...packs.errors, ...toolPacks.flatMap((pack) => pack.errors)];
+  const errors = [...packs.errors, ...toolPacks.flatMap((pack) => pack.errors), ...colourReport.errors];
   for (const error of errors) console.error(`error ${error}`);
+  const purpleTally = [...PURPLE_STATUSES]
+    .map((status) => `${purpleTools.filter((entry) => entry.status === status).length} ${status}`)
+    .join(', ');
   console.log(
     `${packs.stats.teams} packs, ${packs.stats.stopConditions} stop conditions, ` +
-      `${packs.stats.decisions} triage decisions, ${packs.stats.phases} emulation phases`
+      `${packs.stats.decisions} triage decisions, ${packs.stats.phases} emulation phases, ` +
+      `purple ${purpleTally}`
   );
   console.log(
-    toolPacks
-      .map((pack, index) => `${['white', 'gray', 'black'][index]}: ${pack.stats.covered}/${tools.length} tools`)
-      .join(', ')
+    toolPacks.map((pack, index) => `${teamNames[index]}: ${pack.stats.covered}/${tools.length} tools`).join(', ')
+  );
+  console.log(
+    `${colourReport.stats.colours} colours (${colourReport.stats.modelled} modelled, ` +
+      `${colourReport.stats.roleOnly} role only)`
   );
   console.log(errors.length ? `${errors.length} error(s)` : 'aligned with the case file, the transcript and the control map');
   process.exit(errors.length ? 1 : 0);
