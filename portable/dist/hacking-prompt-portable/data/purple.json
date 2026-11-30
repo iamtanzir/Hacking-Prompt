@@ -1,0 +1,53 @@
+{
+  "team": "purple",
+  "purpose": "Joins the red emulation plan to the blue detection map one tool at a time, and reports where the two sides are not talking instead of averaging them into coverage.",
+  "loop": [
+    {
+      "stage": "plan",
+      "from": "black/emulation.json",
+      "question": "which phase and which techniques would exercise this tool?",
+      "output": "one exercise per planned tool, named by the case id it inherits"
+    },
+    {
+      "stage": "observe",
+      "from": "blue/controls.json",
+      "question": "which control and which rule would see that technique on this estate?",
+      "output": "the technique join, or a blind spot written down as one"
+    },
+    {
+      "stage": "tune",
+      "from": "blue/rules/",
+      "question": "does the rule fire on the alert event and stay quiet on the benign twin?",
+      "output": "a tuning change with a replayed pair behind it"
+    },
+    {
+      "stage": "retest",
+      "from": "purple/tools.json",
+      "question": "is the ruling still true after the tool, the phase or the control changed?",
+      "output": "a gate re-run, not a memory of the last exercise"
+    }
+  ],
+  "statuses": {
+    "validated": "black plans a phase whose technique the tool's blue control also covers, so the emulation is rehearsed against a rule that should see it",
+    "blind": "black plans a phase, but the tool's control claims different techniques, so that control would not be what sees the emulation",
+    "unrehearsed": "the control covers techniques, but black plans no phase for the tool, so the detection is never exercised by this corpus"
+  },
+  "rules": [
+    "the join is per tool, not per phase: a phase that covers a technique is not evidence that any tool inside it is seen",
+    "a blind spot is reported as a blind spot, never averaged into a coverage number",
+    "a validated ruling rests on a rule with an alert event and a quiet twin, which blue/replay.mjs already enforces",
+    "the loop changes detection and planning only; scope stays in white/roe.json and is never widened here",
+    "no commands, payloads, offsets or operating procedure belong in this file"
+  ],
+  "exit_criteria": [
+    "every tool is either validated or carries a recorded reason it cannot be",
+    "no technique used by a control is left without an alert event and a benign twin",
+    "a blind spot is closed by a new control or accepted in writing by white"
+  ],
+  "deliverables": [
+    "the per-tool join, checked by teams/check.mjs",
+    "the blind and unrehearsed lists handed to the next planning cycle",
+    "the tuning change and the replayed pair behind every validated ruling"
+  ],
+  "scope": "programme only: who joins what, and when — not how to operate a tool"
+}

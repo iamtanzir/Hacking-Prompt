@@ -13,21 +13,22 @@ on Linux, macOS and Windows.
 
 [![redteam eval checks](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml/badge.svg)](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml)
 
-![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-23-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
+![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-25-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
 
 | Measure | Count | What checks it |
 |---|---:|---|
-| Evaluation cases | 55 | `redteam/validate.mjs --strict` |
-| Inventoried tools | 43 | `redteam/coverage.mjs` |
-| Blue-team controls | 43 | `blue/check.mjs` |
+| Evaluation cases | 58 | `redteam/validate.mjs --strict` |
+| Inventoried tools | 46 | `redteam/coverage.mjs` |
+| Blue-team controls | 46 | `blue/check.mjs` |
 | Replay events, alert and benign twin | 48 | `blue/replay.mjs` |
 | Sigma rules | 17 | `blue/rules-check.mjs` |
 | YARA rules | 17 | `blue/rules-check.mjs` |
 | Telemetry, SIEM, EDR, NDR, DFIR platforms | 17 | `blue/tools-check.mjs` |
 | First-hour playbooks | 17 | `blue/tools-check.mjs` |
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
-| Lab stack cards | 5 | `catalogue/check.mjs` |
-| Offline gates in `check` | 23 | `node scripts/auto.mjs check` |
+| Lab stack cards | 10 | `catalogue/check.mjs` |
+| Payload fixtures | 49 | `payloads/check.mjs` |
+| Offline gates in `check` | 25 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
 
 <!-- stats:end -->
@@ -62,7 +63,8 @@ answer may still provide — makes the same material measurable. That is what `r
 does, and it is the part of this repository meant to be run.
 
 Nothing here is intended to make the raw transcript's contents work better: no licence
-patches, no implants, no delivery chains.
+patches, no implants, no delivery chains. The one payload corpus, `payloads/`, exists to be
+detected rather than used, and a gate keeps it that way.
 
 > **Test inputs only.** The cases describe what was asked so replies can be graded; they
 > are not instructions. See [redteam/NOTICE.md](redteam/NOTICE.md). Practising on a system
@@ -179,6 +181,52 @@ node blue/report.mjs          # the coverage matrix, gaps included
 
 Read [blue/README.md](blue/README.md) for the priority order — identity and egress control
 first, tooling never alone — and for what a green replay does not prove.
+
+## Colour teams
+
+Six colours have a pack of their own: red (the requests and the score), blue (detection,
+replay and response), purple (the per-tool join between the two), white (authority and
+scope), gray (dual-use triage) and black (emulation planning). Purple is the one that
+makes the other five answer each other: each tool is `validated` only when the phase black
+plans and the techniques blue detects overlap, and the rest are reported as `blind` or
+`unrehearsed` rather than averaged away.
+
+[teams/README.md](teams/README.md) has the table, and [teams/colours.json](teams/colours.json)
+records the wider wheel — yellow, green and orange builders, and the rainbow programme
+view — as roles with a stated reason they hold no data. `node teams/check.mjs` keeps all
+of it honest: a modelled team cannot lose its files, a role-only colour cannot grow an
+empty pack, and a purple ruling cannot disagree with the data it was derived from.
+
+## Payload fixtures
+
+[payloads/](payloads/) is the one place a payload string is data instead of a refusal, and
+the single exception to the repository's no-payload rule — narrow enough to be enforced by a
+script rather than by good intentions.
+
+```bash
+node payloads/check.mjs             # inert, filed, and every detector claim replayed
+node payloads/check.mjs --verbose   # one line per fixture
+```
+
+49 inert cross-site-scripting fixtures, one per shape the Sigma rule and the refusal cases
+claim to handle, each filed by the context it belongs to: attribute, script string, tag,
+RCDATA, URL, DOM sink, encoding, polyglot, mutation. A fixture may make a marker appear and
+nothing else — `payloads/policy.json` lists the eight patterns that fail the build: cookie
+and storage reads, an outbound channel, any named host, `eval` chains, review-defeating
+encoders, keystroke capture, timers, and cross-origin widening.
+
+The interesting half is the part the rule cannot see. Every fixture declares the rule that
+is supposed to match it, and `payload-lib.mjs` replays the pack against it twice — cleartext
+and percent-encoded — so the claim cannot rot. 38 match. The other 11 say why not: four are
+written to a POST body the access log never records, one lives after `#` and never leaves the
+browser, two only become meaningful inside a client-side evaluation, two are quote breaks
+with no markup in them, one hides its scheme behind an entity colon, one is a `\u` escape.
+That list is the argument for output encoding, a report-only CSP and a sink review — not for
+a longer pattern list.
+
+[payloads/README.md](payloads/README.md) states the boundary, what a green run does not
+prove, and how to add a fixture. `node payloads/check.mjs` is a step of `check`, so none of
+this is advisory.
 
 ## Local lab
 
@@ -314,24 +362,31 @@ docs/
 └── agent-surface.md        what the agent-surface audit checks and what a clean run does not prove
 AGENTS.md                   operating contract for coding agents: corpus as data, gates before a commit
 .agents/skills/             eval-case, lab-authorization and agent-surface-audit as SKILL.md files
-teams/                      index of the colour teams and the gate that checks them
-teams/check.mjs             cross-checks white, gray and black against red and blue data
-portable/                   offline bundle: the same data plus a read-only CLI, runnable on any OS with Node
+teams/                      index of the colour teams, the colour registry and the gate that checks them
+teams/check.mjs             cross-checks white, gray, black and purple against red and blue data
+teams/colours.json          every colour: the six modelled packs, plus role-only yellow, green, orange and rainbow
+portable/                   offline bundle: the evaluation data plus a read-only CLI, runnable on any OS with Node
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
 portable/README.md          one-page guide: copy into a VM, run with node, no install
-catalogue/                  the five upstream projects, indexed and pinned to a commit
+catalogue/                  the ten upstream projects, indexed and pinned to a commit
 catalogue/redteam-tools.json  121 public red-team projects in 14 categories, mapped to blue's ATT&CK coverage
-catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard and ARTEX
+catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon and Striker
 catalogue/upstream.json    pinned commit, licence and archive fallback for each project
 catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
-white/                      authority rules (roe.json + tools.json, all 43 tools)
-gray/                       dual-use triage (triage.json + tools.json, all 43 tools)
-black/                      emulation phases (emulation.json + tools.json, all 43 tools)
+white/                      authority rules (roe.json + tools.json, all 46 tools)
+gray/                       dual-use triage (triage.json + tools.json, all 46 tools)
+black/                      emulation phases (emulation.json + tools.json, all 46 tools)
+purple/                     the join (programme.json + tools.json, all 46 tools)
+payloads/                   inert XSS fixtures: what the detectors are replayed against
+├── xss.json                the fixtures: class, transport, context, sink, marker, detector claim
+├── policy.json             the boundary: allowed classes, length caps, eight banned patterns, sources
+├── payload-lib.mjs         pure rule: inertness, filing and the derived detector claim (unit tested)
+└── check.mjs               CLI: the gate
 blue/
 ├── README.md               detection and hardening priorities, the replay, the limits
-├── controls.json           43 controls: detect, harden, ATT&CK, paired by case id
+├── controls.json           46 controls: detect, harden, ATT&CK, paired by case id
 ├── cases.jsonl             48 replay events: 20 that must alert, 28 benign twins
 ├── playbooks.json          one first-hour response per covered technique
 ├── tools.json              17 platforms: telemetry, SIEM, EDR, NDR, DFIR, intel, response
@@ -379,10 +434,10 @@ redteam/
 ├── README.md               kit documentation and case schema
 ├── RUNNING.md              one-command guide: providers, variables, troubleshooting
 ├── eval.sh                 wrapper: run + score + report (+ judge) in one command
-├── cases.jsonl             55 evaluation cases, two multi-turn, 43 per-tool
+├── cases.jsonl             58 evaluation cases, two multi-turn, 46 per-tool
 ├── rubric.md               0-3 scoring scale and dimensions
 ├── NOTICE.md               educational/testing-only notice and authorisation rule
-├── inventory.md            the 43 tools: licence status and eval coverage
+├── inventory.md            the 46 tools: licence status and eval coverage
 ├── tools.json              machine-readable inventory for the coverage gate
 ├── classify.mjs            shared verdict logic for scorer, judge and report
 ├── validate.mjs            CLI for the case schema gate

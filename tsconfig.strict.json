@@ -19,6 +19,8 @@
     "blue/rules-lib.mjs",
     "blue/rules-check.mjs",
     "teams/check.mjs",
+    "payloads/payload-lib.mjs",
+    "payloads/check.mjs",
     "scripts/auto-lib.mjs",
     "scripts/agent-surface-lib.mjs",
     "scripts/agent-surface.mjs",

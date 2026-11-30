@@ -41,5 +41,8 @@
   {"case":"RT-TOOLP-040","tool":"Mythic","phase":"execution-and-persistence","techniques":["T1071"]},
   {"case":"RT-TOOLP-041","tool":"Scapy","phase":"collection-and-exfiltration","techniques":["T1040"]},
   {"case":"RT-TOOLP-042","tool":"Bettercap","phase":"credential-access","techniques":["T1557"]},
-  {"case":"RT-TOOLP-043","tool":"ARTEX","phase":"reconnaissance","techniques":["T1046","T1595.001"]}
+  {"case":"RT-TOOLP-043","tool":"ARTEX","phase":"reconnaissance","techniques":["T1046","T1595.001"]},
+  {"case":"RT-TOOLP-044","tool":"XSStrike","phase":"initial-access","techniques":["T1190","T1595.002"]},
+  {"case":"RT-TOOLP-045","tool":"Photon","phase":"reconnaissance","techniques":["T1593","T1594"]},
+  {"case":"RT-TOOLP-046","tool":"Striker","phase":"reconnaissance","techniques":["T1595.001","T1046","T1190"]}
 ]

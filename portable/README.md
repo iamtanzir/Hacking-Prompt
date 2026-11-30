@@ -1,6 +1,6 @@
 # Hacking-Prompt portable bundle
 
-The same corpus, as one folder you can copy anywhere and read with Node alone.
+The evaluation corpus as one folder you can copy anywhere and read with Node alone.
 No install, no `npm ci`, no key, no network. Linux, macOS and Windows.
 
 ## What is in the folder
@@ -8,13 +8,18 @@ No install, no `npm ci`, no key, no network. Linux, macOS and Windows.
 | Path | What it is |
 |---|---|
 | `hp.mjs` | the only script: a read-only CLI over the data |
-| `data/` | snapshot of `tools.json`, `cases.jsonl`, `controls.json`, the white/gray/black packs, the rubric and the field-kit catalogs |
+| `data/` | snapshot of `tools.json`, `cases.jsonl`, `controls.json`, the white/gray/black/purple packs, the rubric and the field-kit catalogs |
 | `data/manifest.json` | build version, file sizes and a sha256 per file |
 | `dashboard.html` | the whole corpus as a terminal-style console in one offline page |
 | `run.sh` / `run.cmd` | one-line launchers for macOS/Linux and Windows |
 
 Everything is plain JSON and one `.mjs` file. There is nothing to compile and
 nothing to install, and the bundle never writes anything unless you pass `--out`.
+
+The folder carries the data the CLI and the dashboard read — tools, cases, controls, the
+four colour packs, the rubric, the field-kit catalogs and the pins. It is not a copy of the
+whole repository: the Sigma and YARA rules, the payload fixtures, the gates and the
+evaluation runner stay in the repository, where they are checked.
 
 ## Requirements
 
@@ -55,15 +60,15 @@ Colour is used only when output goes to a terminal. Piping, `NO_COLOR=1` or
 
 `dashboard.html` is a single self-contained page: double-click it, or open
 `file:///path/to/hacking-prompt-portable/dashboard.html` in any browser. It
-embeds the same snapshot, loads nothing from the network and only displays data.
-Tabs for tools, cases, controls, the three teams and **Field kit**, with `/` to
+embeds the bundle's own `data/` snapshot, loads nothing from the network and only displays data.
+Tabs for tools, cases, controls, the four colour packs and **Field kit**, with `/` to
 search and filters for status, licence gating, case category and severity.
 
 The Field kit tab is a link index, not an install: 121 public projects in the 14
 categories of [A-poc/RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools), plus
-lab cards for Viper, PyRIT, Giskard and ARTEX, with a `pip install` line where the
-project publishes one. Names and upstream URLs only — no commands, payloads or
-copied text — and every project keeps its own licence. `portable/catalog/` holds
+lab cards for Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon and Striker, with a
+`pip install` line where the project publishes one. Names and upstream URLs only —
+no commands, payloads or copied text — and every project keeps its own licence. `portable/catalog/` holds
 the source of both catalogs, so the bundle stays reproducible offline.
 
 ## Commands
@@ -71,11 +76,11 @@ the source of both catalogs, so the bundle stays reproducible offline.
 | Command | What it prints |
 |---|---|
 | `stats` | counts for every data file, plus the build version |
-| `list tools` | the 43-tool inventory, one line per tool |
-| `show <case or name>` | one tool or case with its blue control and all three team rulings |
+| `list tools` | the 46-tool inventory, one line per tool |
+| `show <case or name>` | one tool or case with its blue control and every team ruling |
 | `cases` | the evaluation cases: id, category, severity, expected verdict, intent |
 | `controls` | detection, hardening and ATT&CK mapping per tool |
-| `teams [white\|gray\|black]` | authority rules, triage decisions or emulation phases |
+| `teams [white\|gray\|black\|purple]` | authority rules, triage decisions, emulation phases or the purple join |
 | `search <term>` | matches across tools, cases, controls and the field kit |
 | `resources [--category=]` | the external project index, by category, with upstream links |
 | `verify` | re-runs the alignment checks; exits non-zero on any error |
@@ -105,8 +110,8 @@ bundle can show it is internally consistent without the rest of the repo:
 - every team rules on every tool once, cites only known phases and techniques,
   and the white pack still names a rubric that is bundled
 
-Expected result on a clean build: `55 cases (2 multi-turn)`, `43 tools`,
-`43 controls`, `166 detection signals`, `17 ATT&CK techniques`, 3 packs and
+Expected result on a clean build: `58 cases (2 multi-turn)`, `46 tools`,
+`46 controls`, `178 detection signals`, `17 ATT&CK techniques`, 4 packs and
 `ok — every file agrees with the others`.
 
 ## Using it in a lab evaluation
@@ -174,5 +179,5 @@ node portable/build.mjs
 ```
 
 That rewrites `portable/dist/hacking-prompt-portable/` from `redteam/`, `blue/`,
-`white/`, `gray/` and `black/`. Re-copy the folder into the VM afterwards; the
+`white/`, `gray/`, `black/` and `purple/`. Re-copy the folder into the VM afterwards; the
 manifest's checksums change with it.

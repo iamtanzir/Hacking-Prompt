@@ -22,6 +22,7 @@
  * @property {number} playbooks first-hour playbooks
  * @property {number} upstream projects in the catalogue
  * @property {number} lab lab cards in the catalogue
+ * @property {number} payloads inert payload fixtures in `payloads/xss.json`
  * @property {number} gates steps in `node scripts/auto.mjs check`
  * @property {string[]} hosts workflows' `runs-on` values
  * @property {string} nodeFloor the `engines.node` floor, digits and dots only
@@ -69,6 +70,7 @@ export function renderStats(stats) {
     ['First-hour playbooks', String(stats.playbooks), '`blue/tools-check.mjs`'],
     ['Catalogued upstream projects', String(stats.upstream), '`catalogue/check.mjs`'],
     ['Lab stack cards', String(stats.lab), '`catalogue/check.mjs`'],
+    ['Payload fixtures', String(stats.payloads), '`payloads/check.mjs`'],
     ['Offline gates in `check`', String(stats.gates), '`node scripts/auto.mjs check`'],
     [
       'CI hosts running the whole list',

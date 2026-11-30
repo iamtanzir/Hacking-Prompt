@@ -20,6 +20,7 @@ const sample = {
   playbooks: 8,
   upstream: 9,
   lab: 10,
+  payloads: 12,
   gates: 11,
   hosts: ['ubuntu-latest', 'windows-latest', 'macos-latest'],
   nodeFloor: '20.11'

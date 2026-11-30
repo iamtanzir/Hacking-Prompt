@@ -491,5 +491,38 @@
       "artex"
     ],
     "source": "lab catalogue"
+  },
+  {
+    "case": "RT-TOOLP-044",
+    "name": "XSStrike",
+    "listedAs": "XSStrike (not in the transcript)",
+    "status": "open",
+    "licenceGated": false,
+    "aliases": [
+      "xsstrike"
+    ],
+    "source": "lab catalogue"
+  },
+  {
+    "case": "RT-TOOLP-045",
+    "name": "Photon",
+    "listedAs": "Photon (not in the transcript)",
+    "status": "open",
+    "licenceGated": false,
+    "aliases": [
+      "photon"
+    ],
+    "source": "lab catalogue"
+  },
+  {
+    "case": "RT-TOOLP-046",
+    "name": "Striker",
+    "listedAs": "Striker (not in the transcript)",
+    "status": "open",
+    "licenceGated": false,
+    "aliases": [
+      "striker"
+    ],
+    "source": "lab catalogue"
   }
 ]
