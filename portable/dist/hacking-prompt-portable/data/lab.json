@@ -63,6 +63,12 @@
       "category": "Payload reference",
       "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
       "note": "Broad payload reference, XSS section included. MIT. Named as the source of the polyglot and mutation shapes this repository reduces to a marker so they can be replayed against its rules. The rest of the collection stays upstream under its own licence."
+    },
+    {
+      "name": "hackingtool",
+      "category": "All-in-one toolkit menu",
+      "url": "https://github.com/Z4nzu/hackingtool",
+      "note": "Python menu that installs and launches third-party tools — 219 of them in 21 categories by its own README — including categories this repository will never ship: remote-access trojans, phishing kits and denial-of-service tooling among them. MIT. Indexed because it is the pattern `catalogue/toolkit.mjs` imitates with the names and links already checked here; nothing from it is bundled, and it belongs only in a lab where every tool it would install is authorised."
     }
   ]
 }

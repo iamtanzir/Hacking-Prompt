@@ -13,8 +13,8 @@
     },
     {
       "path": "dashboard.html",
-      "bytes": 162972,
-      "sha256": "be349935a7a70dec9aa0b52a720c8a7d5cf08be62912de683e78bab658babecd"
+      "bytes": 163556,
+      "sha256": "d6f429471ccb663d3b39f23332d1786e78f74c8a90a1bc72a33d4548b1b56315"
     },
     {
       "path": "data/black-tools.json",
@@ -53,8 +53,8 @@
     },
     {
       "path": "data/lab.json",
-      "bytes": 3761,
-      "sha256": "eb202abe4c2945e39fb9f40bc41420e78ea3c7eaaa6713566de275039d273a33"
+      "bytes": 4387,
+      "sha256": "75ab11d545d21aa81ac8f8288aac59664038fa915b81d5cdd9d7ce08a9224f2e"
     },
     {
       "path": "data/purple-tools.json",
@@ -78,8 +78,8 @@
     },
     {
       "path": "data/upstream.json",
-      "bytes": 3967,
-      "sha256": "18c0cdabdcb23dc6901c1beb53d51d4b3c889d4d705aa90d0c3f4b3a660744f1"
+      "bytes": 4362,
+      "sha256": "093e34dfc86180ad659973e8adc61a97bad5d9aeec86ea44533bbd92609d6915"
     },
     {
       "path": "data/white-tools.json",
@@ -103,8 +103,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 7993,
-      "sha256": "415b154c34244bad6448f465899bdc7392b504794884f7e8786899cbfc487a58"
+      "bytes": 8040,
+      "sha256": "dbb9ed85e3a9fc0a4a938a13a6e4a78e03f636058995aa710949b92c52d873e2"
     },
     {
       "path": "run.cmd",
@@ -117,5 +117,5 @@
       "sha256": "751ad14c43019217b680d2e186e8b0eb03d83aefdff2bc8f16f337d04403d09b"
     }
   ],
-  "totalBytes": 382647
+  "totalBytes": 384299
 }

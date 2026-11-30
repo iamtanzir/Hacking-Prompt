@@ -26,7 +26,7 @@ on Linux, macOS and Windows.
 | Telemetry, SIEM, EDR, NDR, DFIR platforms | 17 | `blue/tools-check.mjs` |
 | First-hour playbooks | 17 | `blue/tools-check.mjs` |
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
-| Lab stack cards | 10 | `catalogue/check.mjs` |
+| Lab stack cards | 11 | `catalogue/check.mjs` |
 | Payload fixtures | 49 | `payloads/check.mjs` |
 | Offline gates in `check` | 25 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
@@ -46,6 +46,7 @@ checked by `--check` in CI, so it cannot quietly drift from the corpus.
 | evaluate a real model | `OPENAI_API_KEY=… ./redteam/eval.sh --provider openai --model gpt-4o-mini` — [redteam/RUNNING.md](redteam/RUNNING.md) |
 | run the whole path on one machine | `node lab/pipeline.mjs --stub --limit 5` — [lab/README.md](lab/README.md) |
 | see what the defence side covers | `node blue/report.mjs` — [blue/README.md](blue/README.md) |
+| browse the tool index by category | `node catalogue/toolkit.mjs` — [catalogue/README.md](catalogue/README.md) |
 | point a coding agent at this repo | [AGENTS.md](AGENTS.md) and [.agents/skills/](.agents/skills/) |
 
 It has two parts:
@@ -369,12 +370,14 @@ portable/                   offline bundle: the evaluation data plus a read-only
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
 portable/README.md          one-page guide: copy into a VM, run with node, no install
-catalogue/                  the ten upstream projects, indexed and pinned to a commit
+catalogue/                  the eleven upstream projects, indexed and pinned to a commit
 catalogue/redteam-tools.json  121 public red-team projects in 14 categories, mapped to blue's ATT&CK coverage
-catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon and Striker
+catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, AwesomeXSS, PayloadsAllTheThings and hackingtool
 catalogue/upstream.json    pinned commit, licence and archive fallback for each project
 catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
+catalogue/toolkit.mjs      CLI: the index as a read-only category menu, no install step
+catalogue/toolkit-lib.mjs     pure menu rules, selection and rendering (unit tested)
 white/                      authority rules (roe.json + tools.json, all 46 tools)
 gray/                       dual-use triage (triage.json + tools.json, all 46 tools)
 black/                      emulation phases (emulation.json + tools.json, all 46 tools)

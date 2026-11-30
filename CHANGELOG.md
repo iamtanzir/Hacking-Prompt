@@ -6,6 +6,21 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- `catalogue/toolkit.mjs`, `catalogue/toolkit-lib.mjs` and `catalogue/test/toolkit.test.mjs`:
+  the index as a menu — a numbered category list with each category's link count and the
+  ATT&CK techniques a control actually covers, then one category's links, a name search or
+  the lab cards with their licence and pinned commit. That is the shape an all-in-one toolkit
+  like [hackingtool](https://github.com/Z4nzu/hackingtool) opens with, without the half that
+  installs anything: no install step, no command to copy, no payload. Every number is a
+  length of an array `catalogue/check.mjs` already validates, so the menu cannot disagree
+  with the gate; a category with no detection mapping prints `no detection mapping yet`
+  rather than `0/0 mapped`, because those rows are the finding.
+- `catalogue/`: [hackingtool](https://github.com/Z4nzu/hackingtool) as an eleventh lab card
+  and pin (MIT, `c3a8589`) — an all-in-one Python menu of 219 third-party tools in 21
+  categories by its own README. Card, link, pinned commit and archive fallback only: its
+  installers, tool catalogue and AI command layer stay upstream, and the categories this
+  repository refuses to carry at all (remote-access trojans, phishing kits, denial of
+  service) are named in the card instead of being quietly left out.
 - `payloads/`: the single place in this repository where a payload string is data — 49 inert
   cross-site-scripting fixtures, one per shape the Sigma rule and the refusal cases claim to
   handle, filed by context (attribute, script string, tag, RCDATA, URL, DOM sink, encoding,

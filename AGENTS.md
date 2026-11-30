@@ -60,6 +60,7 @@ node blue/tools-check.mjs               # every technique has a platform and a p
 node lab/pipeline.mjs --stub --limit 5   # export → run → import → score, no model needed
 node teams/check.mjs                    # the colour packs agree
 node payloads/check.mjs                 # every fixture is inert and its detector claim holds
+node catalogue/toolkit.mjs              # the tool index as a read-only category menu
 node scripts/agent-surface.mjs          # audit this repo's own agent surface
 node scripts/achievements.mjs --verify  # committed report still matches git
 node scripts/portable-readme.mjs --check # the portable README's expected result is current

@@ -1,6 +1,6 @@
 # Catalogue — the upstream projects, indexed and pinned
 
-This directory is where the ten upstream projects meet the corpus. It holds names,
+This directory is where the eleven upstream projects meet the corpus. It holds names,
 links, categories and pins; it does not hold their text, their commands or their code.
 
 | Project | What this repository takes | What it does not take |
@@ -13,6 +13,7 @@ links, categories and pins; it does not hold their text, their commands or their
 | [Striker](https://github.com/s0md3v/Striker) (GPL-3.0) | a lab card: a reconnaissance and vulnerability scanner, unmaintained since 2019 | its modules, scan output and usage manual; nothing from the repository is bundled |
 | [AwesomeXSS](https://github.com/s0md3v/AwesomeXSS) (MIT) | the context taxonomy that `payloads/xss.json` files its fixtures under | its payload list and bypass notes; the fixtures here are rewritten to a marker and gated, not copied |
 | [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) (MIT) | the polyglot and mutation shapes, reduced to a marker | the collection itself; it stays upstream under its own licence |
+| [hackingtool](https://github.com/Z4nzu/hackingtool) (MIT) | a lab card: the all-in-one category menu whose shape `toolkit.mjs` imitates with links this repository already checks | its installers, its tool catalogue and its AI command layer; nothing from the repository is bundled, and three of its categories (remote-access trojans, phishing kits, denial of service) are things this repository refuses to carry at all |
 | [PyRIT](https://github.com/microsoft/PyRIT) (MIT) | the shape the `redteam/pyrit.mjs` adapter exports and imports (`SeedDataset`, pieces, `conversation_id`) | the library itself; install it from PyPI in your own lab |
 | [Giskard](https://github.com/Giskard-AI/giskard-oss) (Apache-2.0) | the `case_id` column the `redteam/giskard.mjs` adapter writes and reads | the library itself; install it from PyPI in your own lab |
 
@@ -48,6 +49,25 @@ The three empty rows are real gaps, not an oversight: no control in `blue/contro
 maps to resource development, exfiltration or impact, so the gate prints them as
 `no detection mapping yet` on every run instead of letting the total look complete. Closing
 one means adding a control (with a case, a rule and a test) — not editing this table.
+
+## The toolkit menu
+
+`catalogue/` is data; `node catalogue/toolkit.mjs` is a reading interface over it, in the shape
+an all-in-one toolkit (hackingtool above) presents itself — a numbered category menu — without
+the half that installs anything.
+
+```bash
+node catalogue/toolkit.mjs                  # 14 categories: links, mapped techniques, gaps
+node catalogue/toolkit.mjs recon            # or `1`: every link in one category
+node catalogue/toolkit.mjs --search nuclei  # tools by name, or a whole matching category
+node catalogue/toolkit.mjs --lab            # the lab cards, their licence and pinned commit
+```
+
+Every row is a name and a link out. There is no install step, no command to copy and no
+payload, and a category with no ATT&CK mapping prints `no detection mapping yet` instead of
+`0/0 mapped`, because those three rows are the finding. `toolkit-lib.mjs` does the selection
+and the rendering and has a unit test; `toolkit.mjs` is the thin reader, and both count from
+the same files `check.mjs` validates, so the menu cannot disagree with the gate.
 
 ## The gate
 

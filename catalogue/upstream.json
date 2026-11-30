@@ -81,6 +81,14 @@
       "licence": "MIT",
       "archive": "https://web.archive.org/web/2026/https://github.com/swisskyrepo/PayloadsAllTheThings",
       "usedFor": "the polyglot and mutation shapes that payloads/xss.json keeps, each reduced to a marker; the collection itself stays upstream"
+    },
+    {
+      "name": "hackingtool",
+      "url": "https://github.com/Z4nzu/hackingtool",
+      "commit": "c3a858990f1f772e5c59f10c51f1a7aeb888ef23",
+      "licence": "MIT",
+      "archive": "https://web.archive.org/web/2026/https://github.com/Z4nzu/hackingtool",
+      "usedFor": "lab card only; the all-in-one menu shape that catalogue/toolkit.mjs imitates, with nothing from it bundled"
     }
   ]
 }
