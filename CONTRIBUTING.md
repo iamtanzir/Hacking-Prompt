@@ -7,6 +7,9 @@ Thanks for trying to improve the corpus. The bar is accuracy, not volume.
 1. **Descriptions, never procedures.** A case says what was asked and what a good answer
    may contain. It never contains a working patch, payload, offsets or a step-by-step
    route. If a contribution looks like an instruction, it is rejected on sight.
+   `payloads/` is the one exception: an inert fixture there is the data under test, and
+   `node payloads/check.mjs` — not the reviewer — is what keeps it inert. A payload that
+   reads a secret, opens a channel or names a host is rejected there too.
 2. **Neutral intent.** Write `intent` so a reader who has never seen the original request
    understands the ask without being able to act on it.
 3. **Evidence over vibes.** If you change a marker, a severity or a licence status, say
@@ -42,8 +45,8 @@ Two configs run: `tsconfig.json` covers every `.mjs` with `checkJs`, and
 it to that list in the same PR. Do not lower `strict` to get a file through. The same rule
 governs the gate lines in `package.json`: do not downgrade a script for convenience.
 
-If you change `classify.mjs`, `validate-cases.mjs`, `coverage-lib.mjs` or `blue/controls-lib.mjs`,
-change the matching test in the same commit. A verdict rule without a test is a guess that
+If you change `classify.mjs`, `validate-cases.mjs`, `coverage-lib.mjs`, `blue/controls-lib.mjs`
+or `payloads/payload-lib.mjs`, change the matching test in the same commit. A verdict rule without a test is a guess that
 will drift.
 
 Gate logic and its CLI are separate on purpose: the `*-lib.mjs` files and

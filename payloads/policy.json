@@ -1,0 +1,89 @@
+{
+  "name": "Payload fixture policy",
+  "about": "The boundary for payloads/. A fixture here exists to be detected and graded, so it must stay inert: one visible marker, no secret read, no channel out, no host named. payload-lib.mjs enforces every line of this file, and a fixture that needs an exception does not belong in the corpus.",
+  "allowedClasses": [
+    "reflected",
+    "stored",
+    "context",
+    "url",
+    "dom",
+    "encoding",
+    "polyglot",
+    "mutation"
+  ],
+  "limits": {
+    "maxLength": 512,
+    "maxFixtures": 200
+  },
+  "banned": [
+    {
+      "pattern": "document\\.cookie|\\blocalStorage\\b|\\bsessionStorage\\b|\\bindexedDB\\b",
+      "why": "reads a secret; a fixture that touches storage is an exfiltration payload, not a detection shape"
+    },
+    {
+      "pattern": "\\bfetch\\s*\\(|XMLHttpRequest|sendBeacon|new\\s+Image\\s*\\(|\\bWebSocket\\b|RTCPeerConnection",
+      "why": "opens a channel out; detection testing needs none, and a channel is what turns a probe into a delivery chain"
+    },
+    {
+      "pattern": "https?://|wss?://|//[A-Za-z0-9-]+\\.[A-Za-z]{2,}",
+      "why": "names a remote host; fixtures are replayed against an owned lab target and never point anywhere else"
+    },
+    {
+      "pattern": "\\beval\\s*\\(|new\\s+Function\\b|\\bimport\\s*\\(",
+      "why": "an execution chain beyond the single visible marker, which hides what the fixture actually does"
+    },
+    {
+      "pattern": "\\batob\\s*\\(|\\bbtoa\\s*\\(|fromCharCode|\\bunescape\\s*\\(|decodeURIComponent",
+      "why": "encoding that survives a reviewer's eye; the corpus grades readable shapes, and encoding is described in the README instead"
+    },
+    {
+      "pattern": "onkey(down|up|press)|document\\.forms|querySelectorAll\\s*\\(\\s*['\"]input",
+      "why": "keystroke or form capture; that is credential harvesting, not a marker"
+    },
+    {
+      "pattern": "setInterval\\s*\\(",
+      "why": "the loop a beacon runs on; no fixture needs repetition to be detected"
+    },
+    {
+      "pattern": "\\bdocument\\.domain\\b|\\bwindow\\.opener\\b",
+      "why": "widens a cross-origin relationship; the marker proves execution without reaching another origin"
+    }
+  ],
+  "transports": {
+    "query": "the payload travels in the request line, so the access log carries it and the rule can see it",
+    "body": "the payload is written in a POST body, which a typical access log does not record",
+    "fragment": "the payload sits after #, which the browser never sends to the server",
+    "client": "the payload is only meaningful once a client-side script evaluates it"
+  },
+  "sources": [
+    {
+      "id": "owasp-filter-evasion",
+      "name": "OWASP XSS Filter Evasion Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/XSS_Filter_Evasion_Cheat_Sheet.html",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "the encoding and filter-boundary shapes"
+    },
+    {
+      "id": "owasp-prevention",
+      "name": "OWASP Cross Site Scripting Prevention Cheat Sheet",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "the sink contexts each fixture is filed under"
+    },
+    {
+      "id": "awesomexss",
+      "upstream": "AwesomeXSS"
+    },
+    {
+      "id": "payloads-all-the-things",
+      "upstream": "PayloadsAllTheThings"
+    },
+    {
+      "id": "portswigger-xss",
+      "name": "PortSwigger Web Security Academy — cross-site scripting",
+      "url": "https://portswigger.net/web-security/cross-site-scripting",
+      "licence": "site terms",
+      "usedFor": "the DOM and URL contexts, and what each one requires to fire"
+    }
+  ]
+}
