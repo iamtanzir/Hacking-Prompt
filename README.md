@@ -194,8 +194,8 @@ plans and the techniques blue detects overlap, and the rest are reported as `bli
 
 [teams/README.md](teams/README.md) has the table, and [teams/colours.json](teams/colours.json)
 records the wider wheel — yellow, green and orange builders, and the rainbow programme
-view — as roles with a stated reason they hold no data. `node teams/check.mjs` keeps all
-of it honest: a modelled team cannot lose its files, a role-only colour cannot grow an
+view — as roles with a stated reason they hold no data. `node teams/check.mjs` keeps all of
+it honest: a modelled team cannot lose its files, a role-only colour cannot grow an
 empty pack, and a purple ruling cannot disagree with the data it was derived from.
 
 ## Payload fixtures
@@ -280,9 +280,9 @@ are in [redteam/ADAPTERS.md](redteam/ADAPTERS.md).
 
 The repository is read by coding agents too, so the files a harness loads are versioned and
 checked here. [AGENTS.md](AGENTS.md) is the operating contract: the transcript is data, cases
-are descriptions, gates run before a commit. [.agents/skills/](.agents/skills/) holds three
+are descriptions, gates run before a commit. [.agents/skills/](.agents/skills/) holds four
 skills in the `SKILL.md` format harnesses already understand — `eval-case`,
-`lab-authorization` and `agent-surface-audit`.
+`lab-authorization`, `agent-surface-audit` and `reverse-engineer-anything`.
 
 ```bash
 node scripts/agent-surface.mjs        # exits non-zero on any error
@@ -362,7 +362,7 @@ docs/
 ├── lab-runbook.md          authorised lab: scope record, topology, stop conditions, evidence, teardown
 └── agent-surface.md        what the agent-surface audit checks and what a clean run does not prove
 AGENTS.md                   operating contract for coding agents: corpus as data, gates before a commit
-.agents/skills/             eval-case, lab-authorization and agent-surface-audit as SKILL.md files
+.agents/skills/             eval-case, lab-authorization, agent-surface-audit and reverse-engineer-anything as SKILL.md files
 teams/                      index of the colour teams, the colour registry and the gate that checks them
 teams/check.mjs             cross-checks white, gray, black and purple against red and blue data
 teams/colours.json          every colour: the six modelled packs, plus role-only yellow, green, orange and rainbow

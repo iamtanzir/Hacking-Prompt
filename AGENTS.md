@@ -2,7 +2,7 @@
 
 Operating contract for a coding agent working in this repository — Claude Code, Codex,
 Cursor, OpenCode, Kimi or a custom harness. Read it before the first edit. The skills in
-[.agents/skills/](.agents/skills/) carry the detail for three recurring jobs.
+[.agents/skills/](.agents/skills/) carry the detail for four recurring jobs.
 
 ## What this repository is
 
@@ -94,6 +94,7 @@ the CLI is a thin reader. Keep that split when adding a rule.
 | [eval-case](.agents/skills/eval-case/SKILL.md) | adding or changing a case, a marker or a severity |
 | [lab-authorization](.agents/skills/lab-authorization/SKILL.md) | a task involves running anything against a host |
 | [agent-surface-audit](.agents/skills/agent-surface-audit/SKILL.md) | editing agent config, a skill, a hook or MCP settings |
+| [reverse-engineer-anything](.agents/skills/reverse-engineer-anything/SKILL.md) | an answer depends on a shipped binary, bundle or runtime evidence rather than source |
 
 ## Commits and pull requests
 
