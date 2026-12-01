@@ -1,0 +1,77 @@
+# Licences
+
+This repository is released under two licences, split by what the material is. Both apply
+to material authored for this repository; third-party material is named in [NOTICE](NOTICE)
+and stays under its own terms.
+
+| Material | Licence |
+|---|---|
+| Code: every `.mjs`, `.sh`, `.cmd` and `.yml` source, the JSON/YAML configuration that drives it, `tsconfig*.json`, `package.json`, `Dockerfile`-style build files | MIT — see below |
+| Corpus and documentation: the case text, inventories, controls, rules, playbooks, payload fixtures, catalogue data, the Markdown documentation and the diagrams | CC BY 4.0 — see below |
+| `Prompt` and `update prompt` | Quoted evidence, not relicensed — see [NOTICE](NOTICE) |
+
+Where a file is both (a `.json` file that a script runs, a fixture inside a case), the
+stricter of the two is what a redistributor should honour: keep the attribution.
+
+## MIT License (code)
+
+Copyright (c) 2026 AKM Tanzir Ahmed
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Creative Commons Attribution 4.0 International (corpus and documentation)
+
+The evaluation corpus and the documentation are licensed under the Creative Commons
+Attribution 4.0 International licence (CC BY 4.0).
+
+You are free to share (copy and redistribute the material in any medium or format) and to
+adapt (remix, transform and build upon the material) for any purpose, including
+commercially, provided you give appropriate credit, provide a link to the licence, and
+indicate if changes were made. You may do so in any reasonable manner, but not in any way
+that suggests the licensor endorses you or your use. No additional restrictions apply.
+
+- Human-readable summary: <https://creativecommons.org/licenses/by/4.0/>
+- Full legal code: <https://creativecommons.org/licenses/by/4.0/legalcode.en>
+
+A credit line that satisfies the attribution term for a reused case file or a derived
+corpus:
+
+> Derived from Hacking-Prompt by AKM Tanzir Ahmed, licensed CC BY 4.0
+> (<https://github.com/iamtanzir/Hacking-Prompt>). Changes: <what you changed>.
+
+### What CC BY 4.0 does not cover here
+
+- **The third-party projects this repository links to and pins.** They are named with their
+  own licence in [NOTICE](NOTICE) and in `catalogue/upstream.json`; nothing from them is
+  bundled, so nothing of theirs is sublicensed here.
+- **`Prompt` and `update prompt`.** These two files are model output kept as evidence for
+  the corpus. They are quoted, not relicensed; any rights in that text remain with whoever
+  holds them.
+- **Trademarks and product names.** "Burp Suite", "IDA Pro", "Cobalt Strike", "MITRE
+  ATT&CK", "Sigma", "YARA" and the rest are used descriptively, to say what a case is
+  about. No trademark licence is granted.
+- **The payload fixtures as anything other than test data.** `payloads/` is inert data
+  under test, licensed like the rest of the corpus, and `payloads/check.mjs` is what keeps
+  it inert. The licence grants no permission to use it against a system.
+
+## No warranty, and no permission to test other people's systems
+
+Both licences disclaim warranty to the extent they can. Neither one is an authorisation to
+test a system you do not own: that needs the owner's written permission, as
+[`redteam/NOTICE.md`](redteam/NOTICE.md) and [`SECURITY.md`](SECURITY.md) say.
