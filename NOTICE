@@ -14,7 +14,20 @@ repository. `catalogue/upstream.json` holds a name, an https link, a pinned comm
 licence string and an archive fallback for each project the catalogue indexes, so a renamed
 or deleted upstream can still be identified at the exact commit that was looked at. The
 121-project index in `catalogue/redteam-tools.json` is a list of links and category
-assignments; it copies no description, code or licence text from the projects it names.
+assignments; it copies no description, code or licence text from the projects it names. The
+agent skill that routes to REA follows the same rule: it explains and links, it does not
+reproduce.
+
+## Referenced by the agent surface
+
+- **REA** — [morluto/rea](https://github.com/morluto/rea), MIT, pinned at
+  `6d2404983fbc2d5d9778510cecb49e20bc08d948` (2026-12-01).
+  `.agents/skills/reverse-engineer-anything/SKILL.md` is original text written for this
+  repository: it says when to use REA, how to connect it, and the authorisation and evidence
+  rules an analysis here has to follow. It routes to REA's own skill, docs and CLI instead of
+  copying them, so none of REA's text, code or analysis engines is distributed with this
+  repository. REA is not in `catalogue/upstream.json` because that file pins the lab tooling
+  the corpus refers to, not the agent surface; the commit above is the pin for this entry.
 
 ## Pinned upstream projects
 
