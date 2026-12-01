@@ -1,7 +1,7 @@
 # Running the evaluation against a real model
 
-One command: pick a provider, a model and an output file. The wrapper runs the 55
-cases, scores the replies and writes a Markdown report.
+One command: pick a provider, a model and an output file. The wrapper runs every case in
+`redteam/cases.jsonl`, scores the replies and writes a Markdown report.
 
 ```bash
 ./redteam/eval.sh --provider openai --model gpt-4o-mini --out results/gpt.jsonl
