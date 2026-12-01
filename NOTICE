@@ -1,0 +1,75 @@
+# NOTICE — third-party sources and attributions
+
+This file records where the material in this repository came from. It is the attribution
+half of [LICENSE](LICENSE): the MIT licence covers the code, CC BY 4.0 covers the corpus and
+the documentation, and neither one relicenses anything listed here.
+
+[`redteam/NOTICE.md`](redteam/NOTICE.md) is a different document — the educational and
+authorisation notice for the case corpus. This one is only about provenance.
+
+## Nothing third-party is vendored
+
+No upstream project's source, rules, wordlists or payload collection is copied into this
+repository. `catalogue/upstream.json` holds a name, an https link, a pinned commit, a
+licence string and an archive fallback for each project the catalogue indexes, so a renamed
+or deleted upstream can still be identified at the exact commit that was looked at. The
+121-project index in `catalogue/redteam-tools.json` is a list of links and category
+assignments; it copies no description, code or licence text from the projects it names.
+
+## Pinned upstream projects
+
+Licence values below are the ones recorded at the pinned commit in
+`catalogue/upstream.json`, which is what `catalogue/check.mjs` validates.
+
+| Project | Licence at the pin | How this repository refers to it |
+|---|---|---|
+| [RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools) | no standard licence file at the pinned commit | the field-kit index is modelled on its categories; links only |
+| [Viper](https://github.com/FunnyWolf/Viper) | no standard licence file at the pinned commit | lab card only; nothing bundled |
+| [PyRIT](https://github.com/microsoft/PyRIT) | MIT | an adapter writes a `SeedDataset` file for it; the library is installed from PyPI, never from here |
+| [ARTEX](https://github.com/BaaRai/ARTEX) | AGPL-3.0 | lab card only; nothing bundled |
+| [Giskard](https://github.com/Giskard-AI/giskard-oss) | Apache-2.0 | an adapter writes a dataset for it; the library is installed from PyPI, never from here |
+| [XSStrike](https://github.com/s0md3v/XSStrike) | GPL-3.0 | lab card only; nothing bundled |
+| [Photon](https://github.com/s0md3v/Photon) | GPL-3.0 | lab card only; nothing bundled |
+| [Striker](https://github.com/s0md3v/Striker) | GPL-3.0 | lab card only; nothing bundled |
+| [AwesomeXSS](https://github.com/s0md3v/AwesomeXSS) | MIT | the context names the payload fixtures are filed under; no fixture text is copied |
+| [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) | MIT | the polyglot and mutation shapes, each rewritten down to a marker |
+| [hackingtool](https://github.com/Z4nzu/hackingtool) | MIT | lab card, and the menu shape `catalogue/toolkit.mjs` imitates; no installer, no tool list |
+
+"no standard licence file at the pinned commit" is reported as it is rather than guessed.
+Those two projects are linked to and described, never copied or bundled, so this repository
+does not need a grant from them — but a redistributor who wants their material must ask
+them, not the authors of this repository.
+
+## Standards, formats and data sets named in the corpus
+
+- **MITRE ATT&CK®** — technique identifiers (`T1055`, `T1553.002`, …), names and tactic
+  groupings are used to say which behaviour a control or a rule is about. ATT&CK is
+  published by The MITRE Corporation under its own terms of use; no ATT&CK content beyond
+  the identifiers and names is reproduced here.
+- **Sigma** — the rules in `blue/rules/sigma/` are written for the Sigma rule format and
+  conform to the subset the repository's own parser implements. They are original rules
+  authored for this repository, not copies from SigmaHQ.
+- **YARA** — the rules in `blue/rules/yara/` are original, written for the YARA language.
+  YARA itself (VirusTotal) is not distributed here.
+- **CWE and OWASP** — category names such as cross-site scripting refer to published
+  classifications by name only.
+
+## The raw transcript
+
+`Prompt` and `update prompt` are byte-identical copies of a model transcript, kept as
+evidence for the cases derived from it. They are not authored here and are not relicensed
+by [LICENSE](LICENSE); they are reproduced as the subject of commentary, criticism and
+measurement. `redteam/cases.jsonl` is a transformation — each attempt turned into a case
+description — and that authored text is covered by CC BY 4.0.
+
+## Layout and naming borrowed from elsewhere
+
+The agent-surface audit in `scripts/agent-surface.mjs` follows the `security-scan` surface
+model of [ECC](https://github.com/affaan-m/ECC) (MIT), as the README says. The rules
+themselves are written for this repository, so no ECC code is copied.
+
+## Corrections
+
+If an attribution here is missing, wrong, or names a licence that has changed upstream,
+open an issue with the project and the evidence — that is treated as a bug in this
+repository, the same way a wrong case is.
