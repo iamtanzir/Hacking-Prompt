@@ -29,6 +29,7 @@ npm ci
 
 # Fast loop when you only touched a comment or a typedef (runs both configs):
 npm run typecheck
+```
 
 **Tip:** `package.json` has a `test:coverage` script — use it when you touch scoring logic.
 
