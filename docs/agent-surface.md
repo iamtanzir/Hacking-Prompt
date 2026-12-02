@@ -39,6 +39,7 @@ machine-readable output.
 | `skill-name-mismatch` | error | a `SKILL.md` whose frontmatter `name` differs from its directory |
 | `tool-grant-broad` | warn | `Bash`, `Write`, `Edit` or `MultiEdit` granted to a role |
 | `missing-description` | warn | a skill without the `description` its harness selects it by |
+| `skill-license` | error | a skill whose frontmatter has no licence key of its own — a licence appended to the description line is not a key |
 
 ## Suppressing a finding
 
