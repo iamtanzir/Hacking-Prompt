@@ -167,6 +167,16 @@ const scanFrontmatter = (file, findings, allowed) => {
         sample: '',
       });
     }
+    if (name && !keys.get('license') && !allowed.has('skill-license')) {
+      findings.push({
+        id: 'skill-license',
+        level: 'error',
+        path: file.path,
+        line: 1,
+        message: 'a skill should declare its licence as its own frontmatter key; a licence appended to another line is not one',
+        sample: '',
+      });
+    }
   }
 
   const tools = keys.get('tools');
@@ -243,7 +253,7 @@ export function scanAgentSurface(files) {
     findings,
     stats: {
       files: files.length,
-      rules: LINE_RULES.length + 4,
+      rules: LINE_RULES.length + 5,
       errors,
       warnings: findings.length - errors,
     },
