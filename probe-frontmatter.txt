@@ -1,5 +1,0 @@
----
-name: eval-case
-description: x
-license: MIT
----

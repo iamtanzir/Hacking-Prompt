@@ -41,7 +41,7 @@ no code is shared.
 | `tool-grant-all` | A role was given every tool | Name the tools the role needs |
 | `skill-name-mismatch` | Directory and frontmatter `name` disagree | Make them equal; harnesses address skills by name |
 | `missing-description` | A skill has no `description` | Add one: it is the trigger the model reads |
-| `skill-license` | A skill's licence is not a frontmatter key of its own (it sits at the end of another line) | Put `license: MIT` on its own line; a key inside a value is not parsed |
+| `frontmatter-inline-key` | A key sits at the end of another key's value, so no reader sees it | Put it on its own line; a key inside a value is not parsed |
 | `allow-without-reason` | A suppression has no reason | Write the reason, or fix the finding |
 
 ## Suppressing a finding
