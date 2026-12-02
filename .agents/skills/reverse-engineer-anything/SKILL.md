@@ -1,6 +1,7 @@
 ---
 name: reverse-engineer-anything
-description: Use when an answer depends on a shipped artifact — a native binary, an Electron/JavaScript bundle, a packaged app, a .NET assembly, an APK, firmware or recorded runtime evidence — rather than on source. Routes to REA (morluto/rea, MIT) through its MCP server or CLI, with this repository's authorisation, evidence and reporting rules. Skip it for ordinary analysis of a complete source repository. license: MIT
+description: Use when an answer depends on a shipped artifact — a native binary, an Electron/JavaScript bundle, a packaged app, a .NET assembly, an APK, firmware or recorded runtime evidence — rather than on source. Routes to REA (morluto/rea, MIT) through its MCP server or CLI, with this repository's authorisation, evidence and reporting rules. Skip it for ordinary analysis of a complete source repository.
+license: MIT
 ---
 
 # Reverse-engineering a shipped target

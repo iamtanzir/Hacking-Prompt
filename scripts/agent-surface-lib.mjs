@@ -133,8 +133,28 @@ const skillDirectory = (path) => {
  * @param {Set<string>} allowed
  */
 const scanFrontmatter = (file, findings, allowed) => {
-  const { keys } = parseFrontmatter(file.text);
+  const { keys, close } = parseFrontmatter(file.text);
   const directory = skillDirectory(file.path);
+
+  /**
+   * A frontmatter reader only sees a key that starts a line. A key written at the end of
+   * another key's value is part of that value and is lost silently — `description: …
+   * license: MIT` on one line declares no licence at all. That is what this rule catches.
+   */
+  const INLINE_KEY_RE = /\s(name|description|license|licence|tools|allowed-tools|model|version):\s/;
+  for (const line of file.text.split(/\r?\n/).slice(1, close === -1 ? 0 : close)) {
+    const value = line.match(/^[A-Za-z][\w-]*:\s*(.*)$/);
+    const inline = value && value[1].match(INLINE_KEY_RE);
+    if (!inline || allowed.has('frontmatter-inline-key')) continue;
+    findings.push({
+      id: 'frontmatter-inline-key',
+      level: 'error',
+      path: file.path,
+      line: 1,
+      message: `frontmatter key "${inline[1]}" sits inside another key's value, where no reader will see it as a key`,
+      sample: excerpt(line),
+    });
+  }
 
   if (directory !== null) {
     const name = keys.get('name');
@@ -243,7 +263,7 @@ export function scanAgentSurface(files) {
     findings,
     stats: {
       files: files.length,
-      rules: LINE_RULES.length + 4,
+      rules: LINE_RULES.length + 5,
       errors,
       warnings: findings.length - errors,
     },

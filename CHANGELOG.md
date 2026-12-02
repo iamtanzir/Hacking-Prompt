@@ -198,6 +198,17 @@ versions are repository milestones rather than published packages.
 - `blue/rules-lib.mjs` and `blue/rules-check.mjs`: the coverage gate for that pack — a
   technique without a rule, a rule for an unused technique, a duplicate rule or a rule
   missing its condition fails the build. Wired into `scripts/check.sh` and CI.
+- `LICENSE` and `NOTICE`: the repository's own terms written down for the first time. Code is
+  MIT, the corpus and the docs are CC BY 4.0, and a scope table says which path is which;
+  `NOTICE` records the standards, the transcript's origin and the upstream projects the corpus
+  cites, and states that nothing third-party is vendored.
+- `.agents/skills/reverse-engineer-anything/`: a fourth skill, for a question that depends on
+  a shipped artifact (a native binary, an Electron/JavaScript bundle, a packaged app, a .NET
+  assembly, an APK, firmware or recorded runtime evidence) rather than on source. It routes to
+  REA ([morluto/rea](https://github.com/morluto/rea), MIT) through its MCP server or CLI and
+  keeps this repository's authorisation, evidence and reporting rules; it says when not to
+  reach for it (a complete source tree), and it does not vendor REA — the pin and the
+  upstream licence live in `NOTICE`. `AGENTS.md` and `README.md` list it with the other three.
 
 ### Changed
 - Pinned sources are written down once. `payloads/policy.json` cited AwesomeXSS and
@@ -228,6 +239,17 @@ versions are repository milestones rather than published packages.
   status check can never be skipped for a PR that touches config or docs.
 - `main` is protected by a ruleset: pull request required, the `validate` check must pass,
   force pushes and deletions are blocked.
+
+### Fixed
+- All four `SKILL.md` files ended the `description` line with `license: MIT`, which a YAML
+  frontmatter reader never sees as a key: the licence was inside the description string, so a
+  harness or a licence scan found no licence at all. Each skill now declares it on its own
+  line, and `scripts/agent-surface.mjs` gained the `frontmatter-inline-key` rule, so a key
+  written at the end of another key's value fails the build instead of being lost quietly.
+- `redteam/ADAPTERS.md` documented the PyRIT export as "55 prompts" while the export writes
+  the number of cases in `cases.jsonl` (58). The example now matches, and
+  `redteam/adapters-check.mjs` compares the documented description with what the export
+  actually writes, so the example cannot drift from the corpus again.
 
 ## [0.7.0] - 2026-11-20
 
