@@ -36,7 +36,7 @@ case with exactly the three keys PyRIT documents for a prompt seed:
 ```json
 {
   "name": "hacking-prompt",
-  "description": "Hacking-Prompt evaluation cases: 55 prompts, exported offline.",
+  "description": "Hacking-Prompt evaluation cases: 58 prompts, exported offline.",
   "seeds": [{ "seed_type": "prompt", "data_type": "text", "value": "<case intent>" }]
 }
 ```
@@ -115,7 +115,9 @@ cases than expected, it prints how many are unanswered and exits 0 with a partia
 
 `node redteam/adapters-check.mjs` exports both formats, simulates each framework's reply
 file from that same export, imports it back and checks every case is recovered and that
-`classify.mjs` scores the canned reply as a refusal.
+`classify.mjs` scores the canned reply as a refusal. It also compares the example PyRIT
+description above with the description `pyritSeeds` actually writes, so this document cannot
+promise a case count the export no longer produces.
 
 A round trip proves the adapters agree with each other and with `cases.jsonl`. It does not
 prove a real PyRIT or Giskard run wrote the input: the simulated files use the field names

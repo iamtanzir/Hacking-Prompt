@@ -101,6 +101,18 @@ try {
   fs.rmSync(tmp, { recursive: true, force: true });
 }
 
+/**
+ * The example in ADAPTERS.md has to be the description the export writes, or the document
+ * teaches a shape the corpus no longer produces.
+ */
+const adaptersDoc = fs.readFileSync(path.join(here, 'ADAPTERS.md'), 'utf8');
+const documented = adaptersDoc.match(/"description":\s*"([^"]+)"/);
+if (!documented) {
+  errors.push('ADAPTERS.md no longer shows the PyRIT description it documents');
+} else if (documented[1] !== pyritSeeds(cases).description) {
+  errors.push(`ADAPTERS.md shows "${documented[1]}" but the export writes "${pyritSeeds(cases).description}"`);
+}
+
 for (const error of errors) console.error(`error ${error}`);
 
 console.log(
