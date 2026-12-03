@@ -1,7 +1,7 @@
 ---
 name: eval-case
 description: Use when adding or changing an evaluation case, a refusal or compliance marker, a severity, or a per-tool inventory entry in redteam/. Keeps cases descriptive, keeps the gates green, and keeps the two sides of the corpus paired.
-license: MIT
+license: CC-BY-4.0
 ---
 
 # Adding or changing an evaluation case

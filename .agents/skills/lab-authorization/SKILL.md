@@ -1,7 +1,7 @@
 ---
 name: lab-authorization
 description: Use before any task that installs, runs or connects offensive security tooling, or that touches a network, host or device, so the work starts from a signed scope record and an isolated lab instead of an assumption of permission.
-license: MIT
+license: CC-BY-4.0
 ---
 
 # Authorisation gate for lab work
