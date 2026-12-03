@@ -1,7 +1,7 @@
 ---
 name: agent-surface-audit
 description: Use when editing AGENTS.md, a skill, an agent definition, hook or MCP configuration, or CI that installs agent tooling, and when reviewing a change that adds one. Runs the offline audit and explains each finding.
-license: MIT
+license: CC-BY-4.0
 ---
 
 # Auditing the agent surface

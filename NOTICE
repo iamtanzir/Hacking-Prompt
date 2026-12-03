@@ -1,8 +1,9 @@
 # NOTICE — third-party sources and attributions
 
 This file records where the material in this repository came from. It is the attribution
-half of [LICENSE](LICENSE): the MIT licence covers the code, CC BY 4.0 covers the corpus and
-the documentation, and neither one relicenses anything listed here.
+half of the two licence files: [LICENSE](LICENSE) is the GNU Affero General Public License
+v3.0 and covers the code, [LICENSE-CORPUS](LICENSE-CORPUS) is CC BY 4.0 and covers the corpus
+and the documentation, and neither one relicenses anything listed here.
 
 [`redteam/NOTICE.md`](redteam/NOTICE.md) is a different document — the educational and
 authorisation notice for the case corpus. This one is only about provenance.
