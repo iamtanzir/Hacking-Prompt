@@ -13,7 +13,7 @@ on Linux, macOS and Windows.
 
 [![redteam eval checks](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml/badge.svg)](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml)
 
-![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-25-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
+![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-26-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
 
 | Measure | Count | What checks it |
 |---|---:|---|
@@ -28,7 +28,7 @@ on Linux, macOS and Windows.
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
 | Lab stack cards | 11 | `catalogue/check.mjs` |
 | Payload fixtures | 49 | `payloads/check.mjs` |
-| Offline gates in `check` | 25 | `node scripts/auto.mjs check` |
+| Offline gates in `check` | 26 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
 
 <!-- stats:end -->
