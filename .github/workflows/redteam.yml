@@ -2,6 +2,10 @@ name: redteam eval checks
 
 on:
   push:
+    # Every path a gate reads belongs here, not only the ones that look like code. A
+    # licence file, a skill under `.agents/`, a payload fixture or the portable bundle
+    # changes what `node scripts/auto.mjs check` verifies, so a push that touches one must
+    # run the checks; a filter that misses an input is a change merged with no CI run.
     paths:
       - 'redteam/**'
       - 'blue/**'
@@ -12,8 +16,20 @@ on:
       - 'catalogue/**'
       - 'lab/**'
       - 'agents/**'
+      - 'payloads/**'
+      - 'portable/**'
       - 'scripts/**'
       - 'docs/**'
+      # The agent-surface audit walks these directories, so an edit under one is audited.
+      - '.agents/**'
+      - '.claude/**'
+      - '.codex/**'
+      - '.cursor/**'
+      - '.opencode/**'
+      - '.continue/**'
+      - 'LICENSE'
+      - 'LICENSE-CORPUS'
+      - 'NOTICE'
       - '*.md'
       - '*.json'
       - 'tsconfig*.json'
