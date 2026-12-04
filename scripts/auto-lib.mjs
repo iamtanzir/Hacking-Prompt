@@ -51,11 +51,11 @@ export const PLATFORM_SUPPORT = /** @type {Record<PlatformKind, Capability>} */ 
   windows: {
     label: 'Windows',
     gates: 'yes',
-    shell: 'PowerShell, cmd (`scripts\\auto.cmd`) or Git Bash',
+    shell: 'PowerShell, cmd (`scripts\\\\auto.cmd`) or Git Bash',
     docker: 'yes',
     agentZero: 'yes',
-    portable: 'yes — `node portable\\hp.mjs` or `run.cmd`',
-    notes: 'No bash needed: `node scripts/auto.mjs` is the entry point, `scripts\\auto.cmd` is the double-click wrapper.'
+    portable: 'yes — `node portable\\\\hp.mjs` or `run.cmd`',
+    notes: 'No bash needed: `node scripts/auto.mjs` is the entry point, `scripts\\\\auto.cmd` is the double-click wrapper.'
   },
   android: {
     label: 'Android (Termux)',
@@ -143,6 +143,7 @@ export function buildPlan(command, options = {}) {
     { title: 'catalogue gate', args: ['catalogue/check.mjs'] },
     { title: 'colour-team packs', args: ['teams/check.mjs'] },
     { title: 'payload fixtures', args: ['payloads/check.mjs'] },
+    { title: 'licence gate', args: ['scripts/license-check.mjs'] },
     { title: 'typecheck', kind: 'tsc', project: 'tsconfig.json' },
     { title: 'typecheck (strict subset)', kind: 'tsc', project: 'tsconfig.strict.json' },
     { title: 'unit tests', args: ['--test', '--experimental-test-coverage'] },
