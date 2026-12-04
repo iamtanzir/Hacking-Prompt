@@ -152,6 +152,7 @@ export function buildPlan(command, options = {}) {
     { title: 'social preview card', args: ['scripts/assets.mjs'] },
     { title: 'android classification path', args: ['scripts/termux-check.mjs'] },
     { title: 'agent surface', args: ['scripts/agent-surface.mjs'] },
+    { title: 'licence gate', args: ['scripts/license-check.mjs'] },
     { title: 'evaluation adapters', args: ['redteam/adapters-check.mjs'] },
     { title: 'lab pipeline (stub model)', args: ['lab/pipeline.mjs', '--stub', '--limit', '5', '--out', '{tmp}/lab'] },
     { title: 'blue coverage matrix', args: ['blue/report.mjs', '--out', '{tmp}/blue-coverage.md'] },
