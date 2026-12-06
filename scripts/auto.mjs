@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * One entry point for every host. No bash, no `make`, no wrapper to install.
  *

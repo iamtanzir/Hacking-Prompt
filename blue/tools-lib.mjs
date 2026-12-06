@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Pure rules for the blue-platform inventory (`blue/tools.json`).
  *

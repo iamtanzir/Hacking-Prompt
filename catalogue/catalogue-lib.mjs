@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Catalogue rule: the pinned upstream projects this repository indexes, and what the
  * index is allowed to claim about them.

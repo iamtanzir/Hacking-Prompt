@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Pure rules for the first-hour playbooks (`blue/playbooks.json`).
  *

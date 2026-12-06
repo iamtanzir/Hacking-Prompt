@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Pure coverage rule: every tool in tools.json must have a case that names it, and
  * every per-tool case must have an inventory entry. Kept separate from the CLI so

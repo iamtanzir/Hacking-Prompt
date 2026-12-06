@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The Ollama side of the lab: a chat client and a stub server.
  *

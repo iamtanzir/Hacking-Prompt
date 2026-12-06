@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Pure blue-team pairing rule: one control per tool, keyed by case id.
  *

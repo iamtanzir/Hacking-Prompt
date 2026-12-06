@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Keep the familiar entry point; the step list lives in scripts/auto.mjs.
 #
 #   ./scripts/check.sh            # every offline gate, same set as CI

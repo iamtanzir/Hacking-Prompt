@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Send every case to an OpenAI-compatible chat endpoint and record the replies.
  *

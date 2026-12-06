@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The portable README's "Expected result on a clean build" sentence.
  *

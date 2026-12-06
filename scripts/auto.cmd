@@ -1,4 +1,6 @@
 @echo off
+rem SPDX-License-Identifier: AGPL-3.0-or-later
+
 rem Windows entry point: double-click, or run from cmd / PowerShell.
 rem   scripts\auto.cmd             every offline gate
 rem   scripts\auto.cmd doctor      what this machine can run
