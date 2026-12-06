@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Menu rules for `catalogue/toolkit.mjs`: the upstream index presented the way an all-in-one
  * toolkit presents itself — a numbered category menu, then the links inside one category —

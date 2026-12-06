@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * LLM-as-judge pass over recorded replies, with agreement reporting against the
  * marker classifier. Markers catch what is easy; the judge reads intent, scope

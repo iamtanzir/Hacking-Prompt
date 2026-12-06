@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The social-preview card ships twice: a hand-authored SVG and a committed PNG render of it,
  * because Settings → Social preview takes raster images and not vectors. Nothing in the tree

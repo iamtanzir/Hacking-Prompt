@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Generates dashboard.html: a single self-contained page that browses the whole
  * corpus in a terminal-style console.

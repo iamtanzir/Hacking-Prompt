@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Detection-rule coverage rule for `blue/rules`.
  *

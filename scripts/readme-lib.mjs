@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * The README statistics block: counted from the data files, rendered once, checked on
  * every run.

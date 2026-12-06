@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Validate cases.jsonl before it reaches a model.
  *

@@ -6,6 +6,13 @@ versions are repository milestones rather than published packages.
 ## [Unreleased]
 
 ### Added
+- SPDX licence headers on every source file — the `.mjs`, `.sh` and `.cmd` files, 77 of them —
+  and `scripts/license-check.mjs` now checks them: exactly one
+  `SPDX-License-Identifier: AGPL-3.0-or-later` comment, on line 1, or on line 2 after a
+  shebang or `@echo off`. The identifier travels with a file copied out of the tree, which is
+  the one thing `package.json` cannot do, and a header buried under a doc comment is not a
+  header a licence scanner reads. The portable bundle is rebuilt, so its copies carry the
+  header as well.
 - `catalogue/toolkit.mjs`, `catalogue/toolkit-lib.mjs` and `catalogue/test/toolkit.test.mjs`:
   the index as a menu — a numbered category list with each category's link count and the
   ATT&CK techniques a control actually covers, then one category's links, a name search or

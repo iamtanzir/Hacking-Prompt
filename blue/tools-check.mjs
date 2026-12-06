@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Blue-readiness gate: can you see each technique, and do you know what to do first?
  *

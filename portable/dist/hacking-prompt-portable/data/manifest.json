@@ -8,8 +8,8 @@
   "files": [
     {
       "path": "check-upstream.mjs",
-      "bytes": 2504,
-      "sha256": "24ee433ee2fe89c72f79470dc5b6ded43ed834cded25d20eeb40f434eb0cdd2a"
+      "bytes": 2551,
+      "sha256": "deea1f44f39e8e20e782570a2fd5ec4981b7723b308ac355338122c845826dce"
     },
     {
       "path": "dashboard.html",
@@ -93,8 +93,8 @@
     },
     {
       "path": "hp.mjs",
-      "bytes": 46453,
-      "sha256": "52e650a79c0fa9684cf3e61de17b15633be0ee29522161e9b9c93f2721fac050"
+      "bytes": 46500,
+      "sha256": "8560f38c5fbcf239635caaf9c3389dd6011c355695ae4bdfb9509281c666b371"
     },
     {
       "path": "index.html",
@@ -108,14 +108,14 @@
     },
     {
       "path": "run.cmd",
-      "bytes": 119,
-      "sha256": "8f7ece93a98302f5ef6f2f056355c8d8bfe7accd0c76c1013ee15d7e2316d616"
+      "bytes": 173,
+      "sha256": "8eeae1a2276abe46f45086080abcea8f008590e32f1fd793cb29acc104048dc3"
     },
     {
       "path": "run.sh",
-      "bytes": 186,
-      "sha256": "751ad14c43019217b680d2e186e8b0eb03d83aefdff2bc8f16f337d04403d09b"
+      "bytes": 232,
+      "sha256": "54bf59f485430ac5f400dbab55acd6b858fa6b1cc34eafcddffdd21a360f38f6"
     }
   ],
-  "totalBytes": 384299
+  "totalBytes": 384493
 }

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Exercise the Android/Termux row of `docs/platforms.md` on a desktop runner.
  *

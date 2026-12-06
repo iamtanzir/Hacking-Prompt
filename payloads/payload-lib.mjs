@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Payload fixture rule: what a fixture in `payloads/` may contain, and whether the
  * detection claim attached to it is true.

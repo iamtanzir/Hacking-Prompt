@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * Keep the two licences of this repository, and the names used for them, in agreement.
  *
@@ -10,7 +12,9 @@
  * licence the files no longer grant, and a NOTICE, the corpus licence or a skill's
  * frontmatter keeps an old name after a relicence. So this gate pins the LICENSE digest —
  * the AGPL text is copied byte for byte or it is not the AGPL — reads the SPDX string from
- * `package.json`, and requires every other place that names a licence to say the same thing.
+ * `package.json`, and requires every other place that names a licence to say the same thing,
+ * including the first lines of every source file, so the licence travels with a file that is
+ * copied out of the tree.
  *
  * The digest is taken over the text with CRLF folded to LF, so a Windows checkout that
  * keeps its line endings still passes; changing a single character of the licence, or a
@@ -125,6 +129,64 @@ for (const relative of skills) {
   }
 }
 
+/**
+ * Every source file names its licence in its own first lines. That identifier travels with a
+ * file when it is copied out of the tree, which is the one thing `package.json` cannot do;
+ * JSON, Markdown, the rule packs and the fixtures are data or prose, and JSON has no comment
+ * syntax, so `.mjs`, `.sh` and the `.cmd` launchers are the set. The line has to be first —
+ * after a shebang or `@echo off` where there is one — because a licence scanner reads the top
+ * of a file, not its middle, and exactly one, so a file cannot promise two licences.
+ */
+const SPDX = 'SPDX-License-Identifier: AGPL-3.0-or-later';
+const SOURCE_EXTENSIONS = ['.mjs', '.sh', '.cmd'];
+/** Directories that never hold repository source. */
+const NOT_SOURCE = new Set(['.git', 'node_modules']);
+
+/**
+ * @param {string} dir
+ * @returns {string[]} absolute paths of every source file under `dir`
+ */
+function sourceFiles(dir) {
+  /** @type {string[]} */
+  const found = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!NOT_SOURCE.has(entry.name)) found.push(...sourceFiles(full));
+      continue;
+    }
+    if (SOURCE_EXTENSIONS.includes(path.extname(entry.name))) found.push(full);
+  }
+  return found;
+}
+
+const sources = sourceFiles(root)
+  .map((full) => path.relative(root, full).split(path.sep).join('/'))
+  .sort();
+
+if (sources.length === 0) fail('found no .mjs/.sh/.cmd files to check; the walk is broken');
+
+for (const relative of sources) {
+  const lines = read(relative).split(/\r?\n/);
+  const first = (lines[0] ?? '').trim().toLowerCase();
+  const at = first.startsWith('#!') || first === '@echo off' ? 1 : 0;
+  const marker = relative.endsWith('.sh') ? '#' : relative.endsWith('.cmd') ? 'rem' : '//';
+  const expected = `${marker} ${SPDX}`;
+  // A tag in a comment is a licence claim, and there may be only one — the one on top. The
+  // same words inside a string (this gate names the tag to explain itself) claim nothing.
+  const tags = lines
+    .map((line, index) => ({ text: line.trim(), index }))
+    .filter(({ text }) => /^(?:\/\/|#|rem\b|::)/i.test(text) && text.includes('SPDX-License-Identifier'));
+  if (tags.length === 1 && tags[0].index === at && tags[0].text === expected) continue;
+  const why =
+    tags.length === 0
+      ? 'no SPDX comment line'
+      : tags.length > 1
+        ? `${tags.length} SPDX comment lines, so it promises more than one licence`
+        : `the SPDX line is on line ${tags[0].index + 1} as "${tags[0].text}", not on line ${at + 1} as "${expected}"`;
+  fail(`${relative} needs exactly "${expected}" on line ${at + 1}: ${why}`);
+}
+
 if (errors.length) {
   for (const message of errors) console.error(`error ${message}`);
   process.exit(1);
@@ -132,5 +194,5 @@ if (errors.length) {
 
 console.log(
   `licence gate ok — LICENSE sha256 ${actual.slice(0, 12)}…, code ${CODE_SPDX}, ` +
-    `corpus ${CORPUS_SPDX}, ${skills.length} skill file(s)`
+    `corpus ${CORPUS_SPDX}, ${skills.length} skill file(s), SPDX header on ${sources.length} source file(s)`
 );

@@ -1,3 +1,5 @@
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * A small, documented subset of Sigma — enough to replay the rules in
  * `blue/rules/sigma` against sample events, offline, in CI.

@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Run the whole evaluation against one real model, in one command.
 #
 #   OPENAI_API_KEY=... ./redteam/eval.sh --provider openai --model gpt-4o-mini --out results/gpt.jsonl
