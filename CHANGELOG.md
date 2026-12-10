@@ -5,7 +5,20 @@ versions are repository milestones rather than published packages.
 
 ## [Unreleased]
 
+### Changed
+- `app/public/logo.svg`: the hooded-figure banner redrawn as a standalone vector — inline
+  SVG, no bitmap, no embedded text, no watermark — with a green gradient, a faint glow and the
+  binary columns, glasses, skyline and bottle of the original. It is the app icon on every
+  target (Tauri `.ico`/`.icns`, Android mipmaps, the iOS 1024 app icon) and the header mark and
+  favicon in the reader; every generated icon came from that one file.
+
 ### Added
+- `app/`: the corpus as a read-only app for five platforms from one Vite build — Capacitor for
+  Android and iOS, Tauri 2 for Windows, macOS and Linux. Five views (overview, cases, tools
+  with their blue-team controls, platforms and playbooks, payload fixtures), search and
+  filters, no key, no network call, no native permission. `scripts/export-corpus.mjs` copies
+  the data into the bundle and `--check` fails the build when a case was added without a
+  re-export; `.github/workflows/app.yml` builds all five targets on their own hosts, unsigned.
 - SPDX licence headers on every source file — the `.mjs`, `.sh` and `.cmd` files, 77 of them —
   and `scripts/license-check.mjs` now checks them: exactly one
   `SPDX-License-Identifier: AGPL-3.0-or-later` comment, on line 1, or on line 2 after a

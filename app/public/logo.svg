@@ -1,0 +1,155 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="hp-logo-title">
+  <title id="hp-logo-title">Hacking-Prompt</title>
+  <defs>
+    <radialGradient id="hp-bg" cx="50%" cy="42%" r="78%">
+      <stop offset="0" stop-color="#0a2416"/>
+      <stop offset="0.55" stop-color="#05140c"/>
+      <stop offset="1" stop-color="#020906"/>
+    </radialGradient>
+    <radialGradient id="hp-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2fd45f" stop-opacity="0.26"/>
+      <stop offset="0.55" stop-color="#1aa746" stop-opacity="0.09"/>
+      <stop offset="1" stop-color="#1aa746" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hp-cloak" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="452">
+      <stop offset="0" stop-color="#8bfba8"/>
+      <stop offset="0.3" stop-color="#4ade74"/>
+      <stop offset="0.66" stop-color="#26b351"/>
+      <stop offset="1" stop-color="#15823a"/>
+    </linearGradient>
+    <linearGradient id="hp-hood" gradientUnits="userSpaceOnUse" x1="0" y1="118" x2="0" y2="370">
+      <stop offset="0" stop-color="#9dffb6"/>
+      <stop offset="0.45" stop-color="#4fe17b"/>
+      <stop offset="1" stop-color="#1e9c45"/>
+    </linearGradient>
+    <linearGradient id="hp-face" gradientUnits="userSpaceOnUse" x1="0" y1="166" x2="0" y2="306">
+      <stop offset="0" stop-color="#0c2717"/>
+      <stop offset="1" stop-color="#030f08"/>
+    </linearGradient>
+    <linearGradient id="hp-lens" gradientUnits="userSpaceOnUse" x1="0" y1="218" x2="0" y2="246">
+      <stop offset="0" stop-color="#f4fff6"/>
+      <stop offset="1" stop-color="#96eeac"/>
+    </linearGradient>
+    <filter id="hp-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="512" height="512" rx="92" fill="url(#hp-bg)"/>
+  <rect x="1" y="1" width="510" height="510" rx="91" fill="none" stroke="#1e5c33" stroke-opacity="0.55"/>
+  <ellipse cx="256" cy="270" rx="190" ry="170" fill="url(#hp-halo)"/>
+
+  <g fill="#4ce87a" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="700" text-anchor="middle" opacity="0.85" filter="url(#hp-glow)">
+    <text x="118" y="158">0</text>
+    <text x="118" y="191">0</text>
+    <text x="118" y="224">0</text>
+    <text x="118" y="257">0</text>
+    <text x="118" y="290">1</text>
+    <text x="118" y="323">0</text>
+    <text x="144" y="158">1</text>
+    <text x="144" y="191">1</text>
+    <text x="144" y="224">0</text>
+    <text x="144" y="257">1</text>
+    <text x="144" y="290">0</text>
+    <text x="144" y="323">1</text>
+    <text x="368" y="158">1</text>
+    <text x="368" y="191">0</text>
+    <text x="368" y="224">1</text>
+    <text x="368" y="257">1</text>
+    <text x="368" y="290">1</text>
+    <text x="368" y="323">0</text>
+    <text x="394" y="158">0</text>
+    <text x="394" y="191">1</text>
+    <text x="394" y="224">0</text>
+    <text x="394" y="257">0</text>
+    <text x="394" y="290">1</text>
+    <text x="394" y="323">1</text>
+  </g>
+
+  <path fill="url(#hp-cloak)" d="M256 290
+    C208 290 166 310 138 338
+    C118 358 106 384 102 410
+    C100 422 100 432 102 442
+    L138 428 L158 450 L182 424 L204 452 L228 426 L248 454 L262 426
+    L282 454 L304 424 L328 450 L350 424 L370 446 L400 428
+    C402 418 402 406 398 394
+    C390 364 372 342 348 324
+    C322 308 292 298 256 290 Z"/>
+
+  <path fill="url(#hp-hood)" d="M256 116
+    C238 144 222 174 214 204
+    C206 232 204 260 210 286
+    C213 299 214 311 210 321
+    C206 331 211 340 224 344
+    C240 349 272 349 288 344
+    C301 340 306 331 302 321
+    C298 311 299 299 302 286
+    C308 260 306 232 298 204
+    C290 174 274 144 256 116 Z"/>
+
+  <path fill="url(#hp-hood)" d="M258 122
+    C282 136 299 158 307 182
+    C295 172 283 168 271 168
+    C282 179 288 192 291 206
+    C280 194 266 186 250 184
+    C252 162 254 140 258 122 Z"/>
+
+  <path fill="none" stroke="#b6ffcc" stroke-opacity="0.20" stroke-width="1.6"
+    d="M244 196 C238 224 234 252 236 280 M282 196 C288 224 292 252 290 280"/>
+
+  <path fill="url(#hp-face)" d="M258 164
+    C235 164 218 188 214 220
+    C210 250 217 282 233 298
+    C245 310 271 310 283 298
+    C299 282 306 250 302 220
+    C298 188 281 164 258 164 Z"/>
+
+  <path fill="none" stroke="#7bf79c" stroke-opacity="0.25" stroke-width="1.5"
+    d="M258 164 C235 164 218 188 214 220 C210 250 217 282 233 298"/>
+
+  <g fill="url(#hp-lens)" stroke="#0a2a17" stroke-opacity="0.35" stroke-width="1">
+    <rect x="209" y="219" width="40" height="24" rx="4"/>
+    <rect x="263" y="219" width="40" height="24" rx="4"/>
+    <rect x="248" y="226" width="16" height="5" rx="2.5" stroke="none"/>
+    <rect x="200" y="226" width="10" height="5" rx="2.5" stroke="none"/>
+    <rect x="302" y="226" width="10" height="5" rx="2.5" stroke="none"/>
+  </g>
+
+  <g fill="#d9ffe4" opacity="0.5">
+    <rect x="184" y="210" width="14" height="1.6" rx="0.8"/>
+    <rect x="184" y="210" width="1.6" height="9" rx="0.8"/>
+    <rect x="314" y="210" width="14" height="1.6" rx="0.8"/>
+    <rect x="326" y="210" width="1.6" height="9" rx="0.8"/>
+  </g>
+
+  <g fill="#05130b">
+    <rect x="140" y="404" width="9" height="48"/>
+    <rect x="151" y="392" width="7" height="60"/>
+    <rect x="162" y="410" width="12" height="42"/>
+    <rect x="178" y="388" width="8" height="64"/>
+    <rect x="190" y="398" width="6" height="54"/>
+    <rect x="200" y="382" width="13" height="70"/>
+    <rect x="217" y="394" width="7" height="58"/>
+    <rect x="228" y="406" width="9" height="46"/>
+    <rect x="274" y="388" width="7" height="64"/>
+    <rect x="285" y="398" width="11" height="54"/>
+    <rect x="300" y="382" width="8" height="70"/>
+    <rect x="312" y="392" width="6" height="60"/>
+    <rect x="322" y="406" width="12" height="46"/>
+    <rect x="338" y="388" width="8" height="64"/>
+    <rect x="350" y="400" width="10" height="52"/>
+    <rect x="364" y="392" width="7" height="60"/>
+    <rect x="250" y="344" width="12" height="6" rx="1.5"/>
+    <rect x="252" y="350" width="8" height="12"/>
+    <path d="M252 362 C247 367 245 372 245 379 L245 438 C245 442 247 444 251 444 L261 444 C265 444 267 442 267 438 L267 379 C267 372 265 367 260 362 Z"/>
+  </g>
+
+  <g fill="#e4ffec" opacity="0.45">
+    <rect x="136" y="424" width="102" height="1.6" rx="0.8"/>
+    <rect x="274" y="424" width="106" height="1.6" rx="0.8"/>
+  </g>
+</svg>

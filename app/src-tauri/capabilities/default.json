@@ -1,0 +1,6 @@
+{
+  "identifier": "default",
+  "description": "Window creation only: the reader makes no IPC call, so it needs no other permission.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

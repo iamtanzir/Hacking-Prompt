@@ -266,6 +266,25 @@ node scripts/auto.mjs lab --model llama3.2
 node scripts/auto.mjs agent-zero   # prints the Agent Zero command; --up starts it
 ```
 
+## Apps
+
+[app/](app/) is the corpus as a read-only app for five platforms from one Vite build: Android
+and iOS through Capacitor, Windows, macOS and Linux through Tauri 2. It shows the cases, the
+tool inventory with its blue-team controls, the platform and playbook view and the payload
+fixtures, offline, with no key and no network call. It does not run a model — that needs Node,
+which a phone does not have.
+
+```bash
+cd app && npm ci
+npm run dev            # browser
+npm run tauri:build    # desktop installers for this host
+npm run cap:sync       # copy the build into the Android and iOS projects
+```
+
+`npm run build` runs `export:check` first, so a case added without re-exporting the data fails
+the build. [app/README.md](app/README.md) has the per-platform steps and what a build does not
+prove; `.github/workflows/app.yml` builds all five targets on their own hosts.
+
 ## Other harnesses
 
 A results file is just `{ case_id, response }` per line, so any harness can produce one.
@@ -366,6 +385,7 @@ AGENTS.md                   operating contract for coding agents: corpus as data
 teams/                      index of the colour teams, the colour registry and the gate that checks them
 teams/check.mjs             cross-checks white, gray, black and purple against red and blue data
 teams/colours.json          every colour: the six modelled packs, plus role-only yellow, green, orange and rainbow
+app/                        the corpus as a read-only app: one Vite build, wrapped by Capacitor (Android, iOS) and Tauri 2 (Windows, macOS, Linux)
 portable/                   offline bundle: the evaluation data plus a read-only CLI, runnable on any OS with Node
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/

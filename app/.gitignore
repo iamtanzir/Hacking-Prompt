@@ -1,0 +1,21 @@
+# Build output — `npm run build`, `npm run tauri build`, `npx cap sync`
+dist/
+node_modules/
+src-tauri/target/
+src-tauri/gen/
+
+# The iOS build products; the Xcode project itself is committed.
+ios/App/Pods/
+ios/App/build/
+ios/DerivedData/
+
+# Android build products; the Gradle project itself is committed.
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+android/app/src/main/assets/public/
+android/app/src/main/assets/capacitor.config.json
+android/app/src/main/assets/capacitor.plugins.json
+android/app/capacitor.build.gradle
