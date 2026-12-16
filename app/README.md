@@ -69,6 +69,17 @@ npm run cap:open:ios      # Xcode
 
 The app asks for no runtime permission on either platform: it reads bundled files only.
 
+## What a build proves
+
+The CI artifacts are unsigned and this repository carries no signing key. The Android job
+produces a debug APK, the iOS job a simulator build and the desktop jobs unsigned bundles.
+They prove the app compiles and packages on each host. They do not prove it installs on a
+locked-down device; that needs your own key and a test on real hardware.
+
+The app's own version is `0.1.0` (`package.json`, the Tauri config and both native projects).
+The version in the reader footer is the corpus version from the repository's root
+`package.json`.
+
 ## What this app does not do
 
 - It does not run a model, score a reply or call any API. The repository's scripts do that,

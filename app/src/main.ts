@@ -227,13 +227,15 @@ function nav(): HTMLElement {
   return el(
     'nav',
     { class: 'tabs' },
-    items.map((item) =>
-      el('a', {
+    items.map((item) => {
+      const link = el('a', {
         class: `tab${state.tab === item.id ? ' is-active' : ''}`,
         href: `#${item.id}`,
         text: item.count === null ? item.label : `${item.label} ${item.count}`
-      })
-    )
+      });
+      if (state.tab === item.id) link.setAttribute('aria-current', 'page');
+      return link;
+    })
   );
 }
 
@@ -320,6 +322,9 @@ function overviewView(): HTMLElement {
                         on: {
                           click: () => {
                             state.category = name;
+                            state.severity = 'all';
+                            state.query = '';
+                            state.selected = null;
                           }
                         }
                       })

@@ -11,6 +11,11 @@ versions are repository milestones rather than published packages.
   binary columns, glasses, skyline and bottle of the original. It is the app icon on every
   target (Tauri `.ico`/`.icns`, Android mipmaps, the iOS 1024 app icon) and the header mark and
   favicon in the reader; every generated icon came from that one file.
+- `scripts/`, `app/`: `node scripts/auto.mjs check` now runs the app corpus drift gate (27
+  offline gates), so a corpus edit without a re-export fails locally as well as in the app
+  build. The app's native version names (`versionName`, iOS `MARKETING_VERSION`) now match
+  `0.1.0`; the active tab carries `aria-current`, a category click clears the other filters,
+  and each workflow job has an explicit time limit.
 
 ### Added
 - `redteam/`, `blue/`, `white/`, `gray/`, `black/`, `purple/`, `catalogue/`: [Decepticon](https://github.com/BitterSecurity/Decepticon)

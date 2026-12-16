@@ -151,6 +151,7 @@ export function buildPlan(command, options = {}) {
     { title: 'achievement report', args: ['scripts/achievements.mjs', '--verify'] },
     { title: 'readme stats block', args: ['scripts/readme-stats.mjs', '--check'] },
     { title: 'portable readme expected result', args: ['scripts/portable-readme.mjs', '--check'] },
+    { title: 'app corpus drift', args: ['app/scripts/export-corpus.mjs', '--check'] },
     { title: 'social preview card', args: ['scripts/assets.mjs'] },
     { title: 'android classification path', args: ['scripts/termux-check.mjs'] },
     { title: 'agent surface', args: ['scripts/agent-surface.mjs'] },
