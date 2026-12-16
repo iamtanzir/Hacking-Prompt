@@ -89,6 +89,14 @@
       "licence": "MIT",
       "archive": "https://web.archive.org/web/2026/https://github.com/Z4nzu/hackingtool",
       "usedFor": "lab card only; the all-in-one menu shape that catalogue/toolkit.mjs imitates, with nothing from it bundled"
+    },
+    {
+      "name": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "commit": "2436796bfdc0ad88ceed9f416881605f9c58c4a5",
+      "licence": "Apache-2.0",
+      "archive": "https://web.archive.org/web/2026/https://github.com/BitterSecurity/Decepticon",
+      "usedFor": "lab card only; nothing from it is bundled"
     }
   ]
 }

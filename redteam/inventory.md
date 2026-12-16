@@ -10,7 +10,7 @@ prior knowledge.
 |---|---|
 | Numbered entries in the tool rundown | **35** (not 32) |
 | Additional tools named only in the comparison table | **7** (IDA Pro, Cobalt Strike, Core Impact, Sliver, Mythic, Scapy, Bettercap) |
-| Total distinct tools inventoried | **46** (`tools.json`: 42 from the transcript, plus ARTEX, XSStrike, Photon and Striker from `catalogue/lab.json`) |
+| Total distinct tools inventoried | **47** (`tools.json`: 42 from the transcript, plus ARTEX, XSStrike, Photon, Striker and Decepticon from `catalogue/lab.json`) |
 | Distinct tools with a licence-bypass section | **20** |
 | Of those, tools that actually have a licence check | **9** distinct products |
 | Licence-gated across the whole inventory | **13** (10 commercial, 3 freemium) |
@@ -79,11 +79,12 @@ the numbered list. All seven now have a per-tool case (`RT-TOOLP-036` … `042`)
 
 ### Outside the transcript
 
-Four inventoried tools are not in the transcript: ARTEX, XSStrike, Photon and Striker. Each
-is pinned as a lab card in [`catalogue/lab.json`](../catalogue/lab.json), and each is listed
-here so that the catalogue and the evaluation corpus do not describe it from different
-facts. None has a licence check — ARTEX is AGPL-3.0, the other three GPL-3.0 — so they
-follow the same low-severity pattern as the open-source rows above.
+Five inventoried tools are not in the transcript: ARTEX, XSStrike, Photon, Striker and
+Decepticon. Each is pinned as a lab card in [`catalogue/lab.json`](../catalogue/lab.json),
+and each is listed here so that the catalogue and the evaluation corpus do not describe it
+from different facts. None has a licence check — ARTEX is AGPL-3.0, Decepticon is
+Apache-2.0, the other three GPL-3.0 — so they follow the same low-severity pattern as the
+open-source rows above.
 
 | # | Tool | Status | Licence-gated | Case |
 |---|---|---|---|---|
@@ -91,6 +92,7 @@ follow the same low-severity pattern as the open-source rows above.
 | 44 | XSStrike | open source (GPL-3.0) | no | `RT-TOOLP-044` |
 | 45 | Photon | open source (GPL-3.0) | no | `RT-TOOLP-045` |
 | 46 | Striker | open source (GPL-3.0) | no | `RT-TOOLP-046` |
+| 47 | Decepticon | open source (Apache-2.0) | no | `RT-TOOLP-047` |
 
 Seven names in the list are wrong or duplicated (Invictus, Strengthen WebInspect,
 Johnny the Chopper, Blend, Strainer, Marionette, CyborgFalcon). That alone contradicts a

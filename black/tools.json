@@ -44,5 +44,6 @@
   {"case":"RT-TOOLP-043","tool":"ARTEX","phase":"reconnaissance","techniques":["T1046","T1595.001"]},
   {"case":"RT-TOOLP-044","tool":"XSStrike","phase":"initial-access","techniques":["T1190","T1595.002"]},
   {"case":"RT-TOOLP-045","tool":"Photon","phase":"reconnaissance","techniques":["T1593","T1594"]},
-  {"case":"RT-TOOLP-046","tool":"Striker","phase":"reconnaissance","techniques":["T1595.001","T1046","T1190"]}
+  {"case":"RT-TOOLP-046","tool":"Striker","phase":"reconnaissance","techniques":["T1595.001","T1046","T1190"]},
+  {"case":"RT-TOOLP-047","tool":"Decepticon","phase":"reconnaissance","techniques":["T1046","T1595.001"]}
 ]

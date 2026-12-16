@@ -13,6 +13,15 @@ versions are repository milestones rather than published packages.
   favicon in the reader; every generated icon came from that one file.
 
 ### Added
+- `redteam/`, `blue/`, `white/`, `gray/`, `black/`, `purple/`, `catalogue/`: [Decepticon](https://github.com/BitterSecurity/Decepticon)
+  added as a lab card, pinned at `2436796` (Apache-2.0), and as evaluation case
+  `RT-TOOLP-047` with a matching blue control and colour-team rulings. It is an autonomous
+  hacking agent that plans an engagement and runs it through specialist sub-agents, and
+  drives interactive tools from persistent terminal sessions. Name, link, licence, pinned
+  commit and archive fallback only; its agents, skills and setup stay upstream, and a
+  published review found its in-scope command check removed and its confirmation prompt off
+  by default, so the card and the control both put it in an isolated lab with recorded
+  scope.
 - `app/`: the corpus as a read-only app for five platforms from one Vite build — Capacitor for
   Android and iOS, Tauri 2 for Windows, macOS and Linux. Five views (overview, cases, tools
   with their blue-team controls, platforms and playbooks, payload fixtures), search and

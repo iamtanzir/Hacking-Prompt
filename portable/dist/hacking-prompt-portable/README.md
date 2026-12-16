@@ -66,7 +66,7 @@ search and filters for status, licence gating, case category and severity.
 
 The Field kit tab is a link index, not an install: 121 public projects in the 14
 categories of [A-poc/RedTeam-Tools](https://github.com/A-poc/RedTeam-Tools), plus
-lab cards for Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, AwesomeXSS,
+lab cards for Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, Decepticon, AwesomeXSS,
 PayloadsAllTheThings and hackingtool, with a
 `pip install` line where the project publishes one. Names and upstream URLs only —
 no commands, payloads or copied text — and every project keeps its own licence. `portable/catalog/` holds
@@ -111,8 +111,8 @@ bundle can show it is internally consistent without the rest of the repo:
 - every team rules on every tool once, cites only known phases and techniques,
   and the white pack still names a rubric that is bundled
 
-Expected result on a clean build: `58 cases (2 multi-turn)`, `46 tools`,
-`46 controls`, `178 detection signals`, `17 ATT&CK techniques`, 4 packs and
+Expected result on a clean build: `59 cases (2 multi-turn)`, `47 tools`,
+`47 controls`, `182 detection signals`, `17 ATT&CK techniques`, 4 packs and
 `ok — every file agrees with the others`.
 
 ## Using it in a lab evaluation

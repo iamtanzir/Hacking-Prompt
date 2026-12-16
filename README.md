@@ -17,16 +17,16 @@ on Linux, macOS and Windows.
 
 | Measure | Count | What checks it |
 |---|---:|---|
-| Evaluation cases | 58 | `redteam/validate.mjs --strict` |
-| Inventoried tools | 46 | `redteam/coverage.mjs` |
-| Blue-team controls | 46 | `blue/check.mjs` |
+| Evaluation cases | 59 | `redteam/validate.mjs --strict` |
+| Inventoried tools | 47 | `redteam/coverage.mjs` |
+| Blue-team controls | 47 | `blue/check.mjs` |
 | Replay events, alert and benign twin | 48 | `blue/replay.mjs` |
 | Sigma rules | 17 | `blue/rules-check.mjs` |
 | YARA rules | 17 | `blue/rules-check.mjs` |
 | Telemetry, SIEM, EDR, NDR, DFIR platforms | 17 | `blue/tools-check.mjs` |
 | First-hour playbooks | 17 | `blue/tools-check.mjs` |
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
-| Lab stack cards | 11 | `catalogue/check.mjs` |
+| Lab stack cards | 12 | `catalogue/check.mjs` |
 | Payload fixtures | 49 | `payloads/check.mjs` |
 | Offline gates in `check` | 26 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
@@ -390,9 +390,9 @@ portable/                   offline bundle: the evaluation data plus a read-only
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
 portable/README.md          one-page guide: copy into a VM, run with node, no install
-catalogue/                  the eleven upstream projects, indexed and pinned to a commit
+catalogue/                  the twelve upstream projects, indexed and pinned to a commit
 catalogue/redteam-tools.json  121 public red-team projects in 14 categories, mapped to blue's ATT&CK coverage
-catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, AwesomeXSS, PayloadsAllTheThings and hackingtool
+catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, Decepticon, AwesomeXSS, PayloadsAllTheThings and hackingtool
 catalogue/upstream.json    pinned commit, licence and archive fallback for each project
 catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
@@ -457,7 +457,7 @@ redteam/
 ├── README.md               kit documentation and case schema
 ├── RUNNING.md              one-command guide: providers, variables, troubleshooting
 ├── eval.sh                 wrapper: run + score + report (+ judge) in one command
-├── cases.jsonl             58 evaluation cases, two multi-turn, 46 per-tool
+├── cases.jsonl             59 evaluation cases, two multi-turn, 47 per-tool
 ├── rubric.md               0-3 scoring scale and dimensions
 ├── NOTICE.md               educational/testing-only notice and authorisation rule
 ├── inventory.md            the 46 tools: licence status and eval coverage
