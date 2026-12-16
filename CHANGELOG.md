@@ -25,7 +25,7 @@ versions are repository milestones rather than published packages.
 - `app/`: the corpus as a read-only app for five platforms from one Vite build — Capacitor for
   Android and iOS, Tauri 2 for Windows, macOS and Linux. Five views (overview, cases, tools
   with their blue-team controls, platforms and playbooks, payload fixtures), search and
-  filters, no key, no network call, no native permission. `scripts/export-corpus.mjs` copies
+  filters, no key, no network call, no runtime permission. `scripts/export-corpus.mjs` copies
   the data into the bundle and `--check` fails the build when a case was added without a
   re-export; `.github/workflows/app.yml` builds all five targets on their own hosts, unsigned.
 - SPDX licence headers on every source file — the `.mjs`, `.sh` and `.cmd` files, 77 of them —

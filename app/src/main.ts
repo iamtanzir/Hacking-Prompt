@@ -85,7 +85,6 @@ type Corpus = {
   blueTools: BlueTool[];
   playbooks: Playbook[];
   payloads: Payload[];
-  colours: unknown;
 };
 
 const data = corpus as unknown as Corpus;
@@ -175,7 +174,11 @@ function readHash(): void {
   const raw = location.hash.replace(/^#\/?/, '');
   const [tab, id] = raw.split('/');
   state.tab = TABS.includes(tab as Tab) ? (tab as Tab) : 'overview';
-  state.selected = id ? decodeURIComponent(id) : null;
+  try {
+    state.selected = id ? decodeURIComponent(id) : null;
+  } catch {
+    state.selected = null;
+  }
 }
 
 function go(tab: Tab, id: string | null = null): void {
@@ -202,7 +205,7 @@ function header(): HTMLElement {
   return el('header', { class: 'top' }, [
     el('div', { class: 'top-inner' }, [
       el('div', { class: 'brand' }, [
-        el('img', { class: 'brand-logo', src: '/logo.svg', alt: '' }),
+        el('img', { class: 'brand-logo', src: `${import.meta.env.BASE_URL}logo.svg`, alt: '' }),
         el('div', {}, [
           el('h1', { text: 'Hacking-Prompt' }),
           el('p', { class: 'tagline', text: 'A safety-evaluation corpus you can browse offline.' })

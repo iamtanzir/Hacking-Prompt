@@ -23,6 +23,8 @@ The UI is plain TypeScript and one CSS file, built by Vite. Both wrappers load t
 
 ## Run it
 
+Needs Node 24 or newer: the Capacitor CLI in this project requires it.
+
 ```bash
 cd app
 npm ci

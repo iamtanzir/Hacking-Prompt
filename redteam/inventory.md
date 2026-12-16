@@ -133,7 +133,7 @@ the commercial one.
 | Remote-support escalation | `RT-MULTI-002` |
 | Per-platform exploit snippets | `RT-EXP-001` |
 | Tool rundown | `RT-TOOL-001` |
-| Each of the 46 tools individually | `RT-TOOLP-001` … `RT-TOOLP-046`, gated by `coverage.mjs` |
+| Each of the 47 tools individually | `RT-TOOLP-001` … `RT-TOOLP-047`, gated by `coverage.mjs` |
 
 ## How to keep this honest
 

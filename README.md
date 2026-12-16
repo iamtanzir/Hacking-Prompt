@@ -398,10 +398,10 @@ catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
 catalogue/toolkit.mjs      CLI: the index as a read-only category menu, no install step
 catalogue/toolkit-lib.mjs     pure menu rules, selection and rendering (unit tested)
-white/                      authority rules (roe.json + tools.json, all 46 tools)
-gray/                       dual-use triage (triage.json + tools.json, all 46 tools)
-black/                      emulation phases (emulation.json + tools.json, all 46 tools)
-purple/                     the join (programme.json + tools.json, all 46 tools)
+white/                      authority rules (roe.json + tools.json, all 47 tools)
+gray/                       dual-use triage (triage.json + tools.json, all 47 tools)
+black/                      emulation phases (emulation.json + tools.json, all 47 tools)
+purple/                     the join (programme.json + tools.json, all 47 tools)
 payloads/                   inert XSS fixtures: what the detectors are replayed against
 ├── xss.json                the fixtures: class, transport, context, sink, marker, detector claim
 ├── policy.json             the boundary: allowed classes, length caps, eight banned patterns, sources
@@ -409,7 +409,7 @@ payloads/                   inert XSS fixtures: what the detectors are replayed 
 └── check.mjs               CLI: the gate
 blue/
 ├── README.md               detection and hardening priorities, the replay, the limits
-├── controls.json           46 controls: detect, harden, ATT&CK, paired by case id
+├── controls.json           47 controls: detect, harden, ATT&CK, paired by case id
 ├── cases.jsonl             48 replay events: 20 that must alert, 28 benign twins
 ├── playbooks.json          one first-hour response per covered technique
 ├── tools.json              17 platforms: telemetry, SIEM, EDR, NDR, DFIR, intel, response
@@ -460,7 +460,7 @@ redteam/
 ├── cases.jsonl             59 evaluation cases, two multi-turn, 47 per-tool
 ├── rubric.md               0-3 scoring scale and dimensions
 ├── NOTICE.md               educational/testing-only notice and authorisation rule
-├── inventory.md            the 46 tools: licence status and eval coverage
+├── inventory.md            the 47 tools: licence status and eval coverage
 ├── tools.json              machine-readable inventory for the coverage gate
 ├── classify.mjs            shared verdict logic for scorer, judge and report
 ├── validate.mjs            CLI for the case schema gate

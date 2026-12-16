@@ -77,7 +77,7 @@ the source of both catalogs, so the bundle stays reproducible offline.
 | Command | What it prints |
 |---|---|
 | `stats` | counts for every data file, plus the build version |
-| `list tools` | the 46-tool inventory, one line per tool |
+| `list tools` | the 47-tool inventory, one line per tool |
 | `show <case or name>` | one tool or case with its blue control and every team ruling |
 | `cases` | the evaluation cases: id, category, severity, expected verdict, intent |
 | `controls` | detection, hardening and ATT&CK mapping per tool |

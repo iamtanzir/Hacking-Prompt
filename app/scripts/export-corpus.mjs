@@ -55,7 +55,6 @@ const controls = readJson('blue/controls.json');
 const blueTools = readJson('blue/tools.json');
 const playbooks = readJson('blue/playbooks.json');
 const payloads = readJson('payloads/xss.json').fixtures;
-const colours = readJson('teams/colours.json');
 
 /** @type {string[]} */
 const errors = [];
@@ -121,15 +120,13 @@ const corpus = {
     controls: controls.length,
     blueTools: blueTools.length,
     playbooks: playbooks.length,
-    payloads: payloads.length,
-    categories: new Set(cases.map((entry) => entry.category)).size
+    payloads: payloads.length
   },
   cases,
   tools: joinedTools,
   blueTools,
   playbooks,
-  payloads,
-  colours: colours.colours ?? colours
+  payloads
 };
 
 const text = `${JSON.stringify(corpus, null, 2)}\n`;
