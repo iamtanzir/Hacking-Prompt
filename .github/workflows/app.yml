@@ -80,7 +80,13 @@ jobs:
         run: npx cap sync android
       - name: Assemble the debug APK
         working-directory: app/android
-        run: ./gradlew assembleDebug --no-daemon
+        run: |
+          # Maven Central sometimes answers 429 to a burst of runner requests; retry with a pause.
+          for attempt in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon --max-workers=2 && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 30
+          done
       - uses: actions/upload-artifact@v4
         with:
           name: android-debug-apk
