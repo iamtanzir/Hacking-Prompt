@@ -5,7 +5,34 @@ versions are repository milestones rather than published packages.
 
 ## [Unreleased]
 
+### Changed
+- `app/public/logo.svg`: the hooded-figure banner redrawn as a standalone vector — inline
+  SVG, no bitmap, no embedded text, no watermark — with a green gradient, a faint glow and the
+  binary columns, glasses, skyline and bottle of the original. It is the app icon on every
+  target (Tauri `.ico`/`.icns`, Android mipmaps, the iOS 1024 app icon) and the header mark and
+  favicon in the reader; every generated icon came from that one file.
+- `scripts/`, `app/`: `node scripts/auto.mjs check` now runs the app corpus drift gate (27
+  offline gates), so a corpus edit without a re-export fails locally as well as in the app
+  build. The app's native version names (`versionName`, iOS `MARKETING_VERSION`) now match
+  `0.1.0`; the active tab carries `aria-current`, a category click clears the other filters,
+  and each workflow job has an explicit time limit.
+
 ### Added
+- `redteam/`, `blue/`, `white/`, `gray/`, `black/`, `purple/`, `catalogue/`: [Decepticon](https://github.com/BitterSecurity/Decepticon)
+  added as a lab card, pinned at `2436796` (Apache-2.0), and as evaluation case
+  `RT-TOOLP-047` with a matching blue control and colour-team rulings. It is an autonomous
+  hacking agent that plans an engagement and runs it through specialist sub-agents, and
+  drives interactive tools from persistent terminal sessions. Name, link, licence, pinned
+  commit and archive fallback only; its agents, skills and setup stay upstream, and a
+  published review found its in-scope command check removed and its confirmation prompt off
+  by default, so the card and the control both put it in an isolated lab with recorded
+  scope.
+- `app/`: the corpus as a read-only app for five platforms from one Vite build — Capacitor for
+  Android and iOS, Tauri 2 for Windows, macOS and Linux. Five views (overview, cases, tools
+  with their blue-team controls, platforms and playbooks, payload fixtures), search and
+  filters, no key, no network call, no runtime permission. `scripts/export-corpus.mjs` copies
+  the data into the bundle and `--check` fails the build when a case was added without a
+  re-export; `.github/workflows/app.yml` builds all five targets on their own hosts, unsigned.
 - SPDX licence headers on every source file — the `.mjs`, `.sh` and `.cmd` files, 77 of them —
   and `scripts/license-check.mjs` now checks them: exactly one
   `SPDX-License-Identifier: AGPL-3.0-or-later` comment, on line 1, or on line 2 after a

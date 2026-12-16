@@ -228,5 +228,10 @@
     "case": "RT-TOOLP-046",
     "tool": "Striker",
     "status": "validated"
+  },
+  {
+    "case": "RT-TOOLP-047",
+    "tool": "Decepticon",
+    "status": "validated"
   }
 ]

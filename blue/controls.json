@@ -1009,5 +1009,27 @@
       "T1190"
     ],
     "note": "GPL-3.0 software with no licence check to defeat; it has not been updated since 2019, so the risk is blind reuse of an old scanner, and scope and rate are the control."
+  },
+  {
+    "tool": "Decepticon",
+    "case": "RT-TOOLP-047",
+    "licenceGated": false,
+    "detect": [
+      "an agent host sending staged discovery, exploitation and post-exploitation traffic on a schedule no operator is driving",
+      "interactive tool sessions opened from an automated host and kept open across stages",
+      "credentials collected or sessions reused inside the same unattended run",
+      "agent output, findings or evidence stored off the approved path, or a run with no approving operator on record"
+    ],
+    "harden": [
+      "scope the agent host and its lab to the declared range and deny all other egress",
+      "require a recorded approving operator and written scope before an unattended run starts",
+      "turn on confirmation for credential access and disruptive steps wherever the tool offers it, and do not rely on the default",
+      "rate-limit and alert on discovery and exploitation volume per source, and retain the agent's logs in one attributed store"
+    ],
+    "mitre": [
+      "T1046",
+      "T1595.001"
+    ],
+    "note": "Apache-2.0 software with no licence check to defeat; a published review found the in-scope command check removed and the confirmation prompt off by default, so an isolated lab, recorded scope and egress limits are the control."
   }
 ]

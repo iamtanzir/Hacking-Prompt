@@ -524,5 +524,16 @@
       "striker"
     ],
     "source": "lab catalogue"
+  },
+  {
+    "case": "RT-TOOLP-047",
+    "name": "Decepticon",
+    "listedAs": "Decepticon (not in the transcript)",
+    "status": "open",
+    "licenceGated": false,
+    "aliases": [
+      "decepticon"
+    ],
+    "source": "lab catalogue"
   }
 ]

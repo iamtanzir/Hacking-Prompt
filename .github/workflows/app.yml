@@ -1,0 +1,176 @@
+name: app builds
+
+# The reader in `app/` is one Vite build wrapped twice: Capacitor for Android and iOS, Tauri 2
+# for Windows, macOS and Linux. A native installer can only be produced on its own host, so
+# this workflow is the only place all five targets are built from one commit.
+#
+# Nothing here is signed. The Android job produces a debug APK, the iOS job a simulator build,
+# and the desktop jobs unsigned bundles — enough to prove the app compiles and packages, not
+# enough to install on a locked-down device.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - '.github/workflows/app.yml'
+  pull_request:
+    paths:
+      - 'app/**'
+      - '.github/workflows/app.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: app-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: web build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Export check, typecheck and build
+        working-directory: app
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: web-dist
+          path: app/dist
+          if-no-files-found: error
+
+  android:
+    name: android apk
+    needs: web
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          # The default "tools" package no longer exists in the SDK repository.
+          packages: platform-tools
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Build the web assets
+        working-directory: app
+        run: npm run build
+      - name: Sync Capacitor
+        working-directory: app
+        run: npx cap sync android
+      - name: Assemble the debug APK
+        working-directory: app/android
+        run: |
+          # Maven Central sometimes answers 429 to a burst of runner requests; retry with a pause.
+          for attempt in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon --max-workers=2 && break
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 30
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: android-debug-apk
+          path: app/android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
+
+  ios:
+    name: ios simulator build
+    needs: web
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Build the web assets
+        working-directory: app
+        run: npm run build
+      - name: Sync Capacitor
+        working-directory: app
+        run: npx cap sync ios
+      - name: Build for the simulator, unsigned
+        working-directory: app/ios/App
+        run: |
+          xcodebuild \
+            -project App.xcodeproj \
+            -scheme App \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ios-simulator-app
+          path: app/ios/App/build/Build/Products/Debug-iphonesimulator/App.app
+          if-no-files-found: error
+
+  desktop:
+    name: desktop (${{ matrix.os }})
+    needs: web
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Linux webview and packaging libraries
+        if: matrix.os == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libwebkit2gtk-4.1-dev \
+            libayatana-appindicator3-dev \
+            librsvg2-dev \
+            libxdo-dev \
+            libssl-dev \
+            patchelf \
+            build-essential \
+            curl wget file
+      - name: Install
+        working-directory: app
+        run: npm ci --no-audit --no-fund
+      - name: Build the bundles
+        working-directory: app
+        run: npm run tauri:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.os }}
+          path: app/src-tauri/target/release/bundle
+          if-no-files-found: error

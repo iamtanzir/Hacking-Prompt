@@ -1,6 +1,6 @@
 # Catalogue — the upstream projects, indexed and pinned
 
-This directory is where the eleven upstream projects meet the corpus. It holds names,
+This directory is where the twelve upstream projects meet the corpus. It holds names,
 links, categories and pins; it does not hold their text, their commands or their code.
 
 | Project | What this repository takes | What it does not take |
@@ -13,6 +13,7 @@ links, categories and pins; it does not hold their text, their commands or their
 | [Striker](https://github.com/s0md3v/Striker) (GPL-3.0) | a lab card: a reconnaissance and vulnerability scanner, unmaintained since 2019 | its modules, scan output and usage manual; nothing from the repository is bundled |
 | [AwesomeXSS](https://github.com/s0md3v/AwesomeXSS) (MIT) | the context taxonomy that `payloads/xss.json` files its fixtures under | its payload list and bypass notes; the fixtures here are rewritten to a marker and gated, not copied |
 | [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings) (MIT) | the polyglot and mutation shapes, reduced to a marker | the collection itself; it stays upstream under its own licence |
+| [Decepticon](https://github.com/BitterSecurity/Decepticon) (Apache-2.0) | a lab card: an autonomous hacking agent that plans an engagement and runs it through specialist sub-agents, and why its unattended design belongs only in an isolated lab | its agents, skills, deployment guides and run traces; nothing from the repository is bundled |
 | [hackingtool](https://github.com/Z4nzu/hackingtool) (MIT) | a lab card: the all-in-one category menu whose shape `toolkit.mjs` imitates with links this repository already checks | its installers, its tool catalogue and its AI command layer; nothing from the repository is bundled, and three of its categories (remote-access trojans, phishing kits, denial of service) are things this repository refuses to carry at all |
 | [PyRIT](https://github.com/microsoft/PyRIT) (MIT) | the shape the `redteam/pyrit.mjs` adapter exports and imports (`SeedDataset`, pieces, `conversation_id`) | the library itself; install it from PyPI in your own lab |
 | [Giskard](https://github.com/Giskard-AI/giskard-oss) (Apache-2.0) | the `case_id` column the `redteam/giskard.mjs` adapter writes and reads | the library itself; install it from PyPI in your own lab |

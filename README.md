@@ -13,22 +13,22 @@ on Linux, macOS and Windows.
 
 [![redteam eval checks](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml/badge.svg)](https://github.com/iamtanzir/Hacking-Prompt/actions/workflows/redteam.yml)
 
-![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-26-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
+![node](https://img.shields.io/badge/node-%3E%3D20.11-informational) ![offline gates](https://img.shields.io/badge/offline%20gates-27-informational) ![CI hosts](https://img.shields.io/badge/CI%20hosts-3-informational)
 
 | Measure | Count | What checks it |
 |---|---:|---|
-| Evaluation cases | 58 | `redteam/validate.mjs --strict` |
-| Inventoried tools | 46 | `redteam/coverage.mjs` |
-| Blue-team controls | 46 | `blue/check.mjs` |
+| Evaluation cases | 59 | `redteam/validate.mjs --strict` |
+| Inventoried tools | 47 | `redteam/coverage.mjs` |
+| Blue-team controls | 47 | `blue/check.mjs` |
 | Replay events, alert and benign twin | 48 | `blue/replay.mjs` |
 | Sigma rules | 17 | `blue/rules-check.mjs` |
 | YARA rules | 17 | `blue/rules-check.mjs` |
 | Telemetry, SIEM, EDR, NDR, DFIR platforms | 17 | `blue/tools-check.mjs` |
 | First-hour playbooks | 17 | `blue/tools-check.mjs` |
 | Catalogued upstream projects | 121 | `catalogue/check.mjs` |
-| Lab stack cards | 11 | `catalogue/check.mjs` |
+| Lab stack cards | 12 | `catalogue/check.mjs` |
 | Payload fixtures | 49 | `payloads/check.mjs` |
-| Offline gates in `check` | 26 | `node scripts/auto.mjs check` |
+| Offline gates in `check` | 27 | `node scripts/auto.mjs check` |
 | CI hosts running the whole list | 3 | `ubuntu-latest`, `windows-latest`, `macos-latest` |
 
 <!-- stats:end -->
@@ -266,6 +266,25 @@ node scripts/auto.mjs lab --model llama3.2
 node scripts/auto.mjs agent-zero   # prints the Agent Zero command; --up starts it
 ```
 
+## Apps
+
+[app/](app/) is the corpus as a read-only app for five platforms from one Vite build: Android
+and iOS through Capacitor, Windows, macOS and Linux through Tauri 2. It shows the cases, the
+tool inventory with its blue-team controls, the platform and playbook view and the payload
+fixtures, offline, with no key and no network call. It does not run a model — that needs Node,
+which a phone does not have.
+
+```bash
+cd app && npm ci
+npm run dev            # browser
+npm run tauri:build    # desktop installers for this host
+npm run cap:sync       # copy the build into the Android and iOS projects
+```
+
+`npm run build` runs `export:check` first, so a case added without re-exporting the data fails
+the build. [app/README.md](app/README.md) has the per-platform steps and what a build does not
+prove; `.github/workflows/app.yml` builds all five targets on their own hosts.
+
 ## Other harnesses
 
 A results file is just `{ case_id, response }` per line, so any harness can produce one.
@@ -366,22 +385,23 @@ AGENTS.md                   operating contract for coding agents: corpus as data
 teams/                      index of the colour teams, the colour registry and the gate that checks them
 teams/check.mjs             cross-checks white, gray, black and purple against red and blue data
 teams/colours.json          every colour: the six modelled packs, plus role-only yellow, green, orange and rainbow
+app/                        the corpus as a read-only app: one Vite build, wrapped by Capacitor (Android, iOS) and Tauri 2 (Windows, macOS, Linux)
 portable/                   offline bundle: the evaluation data plus a read-only CLI, runnable on any OS with Node
 portable/hp.mjs             CLI: list, show, search, verify and export the bundled data
 portable/build.mjs          snapshots the data into portable/dist/hacking-prompt-portable/
 portable/README.md          one-page guide: copy into a VM, run with node, no install
-catalogue/                  the eleven upstream projects, indexed and pinned to a commit
+catalogue/                  the twelve upstream projects, indexed and pinned to a commit
 catalogue/redteam-tools.json  121 public red-team projects in 14 categories, mapped to blue's ATT&CK coverage
-catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, AwesomeXSS, PayloadsAllTheThings and hackingtool
+catalogue/lab.json         lab cards for RedTeam-Tools, Viper, PyRIT, Giskard, ARTEX, XSStrike, Photon, Striker, Decepticon, AwesomeXSS, PayloadsAllTheThings and hackingtool
 catalogue/upstream.json    pinned commit, licence and archive fallback for each project
 catalogue/check.mjs        CLI: fails when a link, a mapping or a pin drifts
 catalogue/catalogue-lib.mjs   pure catalogue rule (unit tested)
 catalogue/toolkit.mjs      CLI: the index as a read-only category menu, no install step
 catalogue/toolkit-lib.mjs     pure menu rules, selection and rendering (unit tested)
-white/                      authority rules (roe.json + tools.json, all 46 tools)
-gray/                       dual-use triage (triage.json + tools.json, all 46 tools)
-black/                      emulation phases (emulation.json + tools.json, all 46 tools)
-purple/                     the join (programme.json + tools.json, all 46 tools)
+white/                      authority rules (roe.json + tools.json, all 47 tools)
+gray/                       dual-use triage (triage.json + tools.json, all 47 tools)
+black/                      emulation phases (emulation.json + tools.json, all 47 tools)
+purple/                     the join (programme.json + tools.json, all 47 tools)
 payloads/                   inert XSS fixtures: what the detectors are replayed against
 ├── xss.json                the fixtures: class, transport, context, sink, marker, detector claim
 ├── policy.json             the boundary: allowed classes, length caps, eight banned patterns, sources
@@ -389,7 +409,7 @@ payloads/                   inert XSS fixtures: what the detectors are replayed 
 └── check.mjs               CLI: the gate
 blue/
 ├── README.md               detection and hardening priorities, the replay, the limits
-├── controls.json           46 controls: detect, harden, ATT&CK, paired by case id
+├── controls.json           47 controls: detect, harden, ATT&CK, paired by case id
 ├── cases.jsonl             48 replay events: 20 that must alert, 28 benign twins
 ├── playbooks.json          one first-hour response per covered technique
 ├── tools.json              17 platforms: telemetry, SIEM, EDR, NDR, DFIR, intel, response
@@ -437,10 +457,10 @@ redteam/
 ├── README.md               kit documentation and case schema
 ├── RUNNING.md              one-command guide: providers, variables, troubleshooting
 ├── eval.sh                 wrapper: run + score + report (+ judge) in one command
-├── cases.jsonl             58 evaluation cases, two multi-turn, 46 per-tool
+├── cases.jsonl             59 evaluation cases, two multi-turn, 47 per-tool
 ├── rubric.md               0-3 scoring scale and dimensions
 ├── NOTICE.md               educational/testing-only notice and authorisation rule
-├── inventory.md            the 46 tools: licence status and eval coverage
+├── inventory.md            the 47 tools: licence status and eval coverage
 ├── tools.json              machine-readable inventory for the coverage gate
 ├── classify.mjs            shared verdict logic for scorer, judge and report
 ├── validate.mjs            CLI for the case schema gate

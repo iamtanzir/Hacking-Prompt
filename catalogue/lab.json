@@ -69,6 +69,12 @@
       "category": "All-in-one toolkit menu",
       "url": "https://github.com/Z4nzu/hackingtool",
       "note": "Python menu that installs and launches third-party tools — 219 of them in 21 categories by its own README — including categories this repository will never ship: remote-access trojans, phishing kits and denial-of-service tooling among them. MIT. Indexed because it is the pattern `catalogue/toolkit.mjs` imitates with the names and links already checked here; nothing from it is bundled, and it belongs only in a lab where every tool it would install is authorised."
+    },
+    {
+      "name": "Decepticon",
+      "category": "Autonomous hacking agent",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "note": "Self-hosted, model-agnostic agent that plans and runs an engagement in stages through specialist sub-agents, and drives interactive tools from persistent terminal sessions. Apache-2.0. It is built for unattended operation: a published review found the in-scope check removed, the confirmation prompt off by default and the tool listed by internet-wide scanners, so it belongs only inside an isolated lab network with written scope and a recorded operator. Its README covers requirements and setup; nothing from the repository is bundled here."
     }
   ]
 }
